@@ -12630,12 +12630,57 @@
       "language": "en",
       "license": "CC0-1.0",
       "recordings": {
+        "anthony-green-2026": {
+          "abridged": false,
+          "added_at": "2026-11-28",
+          "asin": [
+            {
+              "asin": "B08WT8FB74",
+              "region": "ca"
+            },
+            {
+              "asin": "B08WRMSHKM",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/71A5af-e9gL.jpg",
+          "id": "anthony-green-2026",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "anthony-green"
+          ],
+          "publisher": "Byrd publishing",
+          "release_date": "2026-11-22",
+          "runtime_min": 481,
+          "sources": [
+            {
+              "imported_at": "2026-11-28",
+              "ref": "B08WT8FB74",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-28",
+              "ref": "B08WRMSHKM",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-off-limits-rule"
+        },
         "rusty-mewha-2021": {
           "abridged": false,
           "added_at": "2026-07-29",
           "asin": [
             {
               "asin": "1662084838",
+              "region": "us"
+            },
+            {
+              "asin": "B0D9HNQHWL",
+              "region": "ca"
+            },
+            {
+              "asin": "B0D9HPXLF3",
               "region": "us"
             }
           ],
@@ -12846,6 +12891,16 @@
             {
               "imported_at": "2026-07-29",
               "ref": "1662084838",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-28",
+              "ref": "B0D9HNQHWL",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-28",
+              "ref": "B0D9HPXLF3",
               "type": "libex-import"
             }
           ],
