@@ -14213,6 +14213,7 @@
           ],
           "publisher": "Orbit",
           "release_date": "2027-05-25",
+          "runtime_min": 720,
           "sources": [
             {
               "imported_at": "2026-11-25",
@@ -14266,6 +14267,14 @@
             {
               "asin": "B07DNVV92D",
               "region": "jp"
+            },
+            {
+              "asin": "B079CNP6CR",
+              "region": "de"
+            },
+            {
+              "asin": "B071YTGDHS",
+              "region": "ca"
             }
           ],
           "chapters": [
@@ -14368,6 +14377,16 @@
               "imported_at": "2026-11-25",
               "ref": "https://www.hachettebookgroup.com/titles/andrzej-sapkowski/baptism-of-fire/9781478904748/",
               "type": "store-listing"
+            },
+            {
+              "imported_at": "2026-11-29",
+              "ref": "B079CNP6CR",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-29",
+              "ref": "B071YTGDHS",
+              "type": "libex-import"
             }
           ],
           "work": "baptism-of-fire"

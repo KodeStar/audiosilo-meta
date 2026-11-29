@@ -12502,6 +12502,7 @@
           ],
           "publisher": "Orbit",
           "release_date": "2027-07-27",
+          "runtime_min": 720,
           "sources": [
             {
               "imported_at": "2026-11-25",
@@ -12555,6 +12556,14 @@
             {
               "asin": "B07DNTVD9T",
               "region": "jp"
+            },
+            {
+              "asin": "B079BCGP86",
+              "region": "de"
+            },
+            {
+              "asin": "B07259KGR9",
+              "region": "ca"
             }
           ],
           "chapters": [
@@ -12647,6 +12656,16 @@
               "imported_at": "2026-11-25",
               "ref": "https://www.hachettebookgroup.com/titles/andrzej-sapkowski/the-time-of-contempt/9781478904731/",
               "type": "store-listing"
+            },
+            {
+              "imported_at": "2026-11-29",
+              "ref": "B079BCGP86",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-29",
+              "ref": "B07259KGR9",
+              "type": "libex-import"
             }
           ],
           "work": "time-of-contempt"
