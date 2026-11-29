@@ -874,6 +874,7 @@
           ],
           "publisher": "Orbit",
           "release_date": "2027-08-24",
+          "runtime_min": 720,
           "sources": [
             {
               "imported_at": "2026-11-25",
@@ -927,6 +928,14 @@
             {
               "asin": "B07DNRRF8C",
               "region": "jp"
+            },
+            {
+              "asin": "B079CD94VV",
+              "region": "de"
+            },
+            {
+              "asin": "B07148GB8W",
+              "region": "ca"
             }
           ],
           "chapters": [
@@ -1039,6 +1048,16 @@
               "imported_at": "2026-11-25",
               "ref": "https://www.hachettebookgroup.com/titles/andrzej-sapkowski/the-tower-of-swallows/9781478938743/",
               "type": "store-listing"
+            },
+            {
+              "imported_at": "2026-11-29",
+              "ref": "B079CD94VV",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-29",
+              "ref": "B07148GB8W",
+              "type": "libex-import"
             }
           ],
           "work": "the-tower-of-the-swallow"
