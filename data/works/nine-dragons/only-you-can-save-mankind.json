@@ -10990,14 +10990,6 @@
           "added_at": "2026-07-30T14:42:56+01:00",
           "asin": [
             {
-              "asin": "B0DWZBBV2W",
-              "region": "us"
-            },
-            {
-              "asin": "B0DWZDJXP9",
-              "region": "de"
-            },
-            {
               "asin": "B0F6G83NST",
               "region": "us"
             },
@@ -11068,12 +11060,24 @@
               "title": "End Credits"
             }
           ],
-          "cover_url": "https://m.media-amazon.com/images/I/91+9jDH4SAL.jpg",
+          "cover_url": "https://m.media-amazon.com/images/I/51I9Z8QbljL.jpg",
           "id": "gabriel-michael-2025",
+          "isbn": [
+            "9798890559777"
+          ],
           "language": "en",
           "license": "CC0-1.0",
+          "links": {
+            "graphicaudio": "https://www.graphicaudio.net/the-empyrean-3-onyx-storm-2-of-2.html"
+          },
           "narrators": [
+            "belsheber-junior-rusape",
+            "danny-gavigan",
+            "full-cast",
             "gabriel-michael",
+            "henry-w-kramer",
+            "james-j-johnson",
+            "jessica-schly",
             "khaya-fraites",
             "klai-rivera",
             "lamont-ridgell",
@@ -11081,17 +11085,139 @@
             "megan-poppy",
             "rayner-gabriel",
             "robb-moreira",
+            "su-ling-chan",
             "taylor-coan",
             "torian-brackett",
-            "troy-allan",
+            "troy-allan"
+          ],
+          "publisher": "Graphic Audio LLC",
+          "release_date": "2025-07-02",
+          "runtime_min": 617,
+          "sources": [
+            {
+              "imported_at": "2026-08-02",
+              "ref": "B0F6G83NST",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-08-02",
+              "ref": "B0F6GT9NJ4",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-01",
+              "ref": "B0F6G83NST",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-01",
+              "ref": "https://www.graphicaudio.net/the-empyrean-3-onyx-storm-2-of-2.html",
+              "type": "user"
+            }
+          ],
+          "work": "onyx-storm"
+        },
+        "gabriel-michael-2025-part-1": {
+          "abridged": false,
+          "added_at": "2026-12-01",
+          "asin": [
+            {
+              "asin": "B0DWZBBV2W",
+              "region": "us"
+            },
+            {
+              "asin": "B0DWZDJXP9",
+              "region": "de"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 35043,
+              "start_ms": 0,
+              "title": "Opening Credits "
+            },
+            {
+              "length_ms": 3599483,
+              "start_ms": 35043,
+              "title": "Part 1"
+            },
+            {
+              "length_ms": 3743985,
+              "start_ms": 3634526,
+              "title": "Part 2"
+            },
+            {
+              "length_ms": 3828784,
+              "start_ms": 7378511,
+              "title": "Part 3"
+            },
+            {
+              "length_ms": 3938986,
+              "start_ms": 11207295,
+              "title": "Part 4"
+            },
+            {
+              "length_ms": 3984033,
+              "start_ms": 15146281,
+              "title": "Part 5"
+            },
+            {
+              "length_ms": 3940472,
+              "start_ms": 19130314,
+              "title": "Part 6"
+            },
+            {
+              "length_ms": 3965318,
+              "start_ms": 23070786,
+              "title": "Part 7"
+            },
+            {
+              "length_ms": 3884234,
+              "start_ms": 27036104,
+              "title": "Part 8"
+            },
+            {
+              "length_ms": 3904000,
+              "start_ms": 30920338,
+              "title": "Part 9"
+            },
+            {
+              "length_ms": 67632,
+              "start_ms": 34824338,
+              "title": "End Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91+9jDH4SAL.jpg",
+          "id": "gabriel-michael-2025-part-1",
+          "isbn": [
+            "9798890559753"
+          ],
+          "language": "en",
+          "license": "CC0-1.0",
+          "links": {
+            "graphicaudio": "https://www.graphicaudio.net/the-empyrean-3-onyx-storm-1-of-2.html"
+          },
+          "narrators": [
             "danny-gavigan",
             "full-cast",
+            "gabriel-michael",
+            "henry-w-kramer",
             "jessica-schly",
-            "su-ling-chan"
+            "khaya-fraites",
+            "klai-rivera",
+            "lamont-ridgell",
+            "laura-c-harris",
+            "megan-poppy",
+            "rayner-gabriel",
+            "robb-moreira",
+            "su-ling-chan",
+            "taylor-coan",
+            "torian-brackett",
+            "troy-allan"
           ],
           "publisher": "Graphic Audio LLC",
           "release_date": "2025-05-07",
-          "runtime_min": 617,
+          "runtime_min": 581,
           "sources": [
             {
               "imported_at": "2026-07-30",
@@ -11104,14 +11230,14 @@
               "type": "libex-import"
             },
             {
-              "imported_at": "2026-08-02",
-              "ref": "B0F6G83NST",
-              "type": "libex-import"
+              "imported_at": "2026-12-01",
+              "ref": "B0DWZBBV2W",
+              "type": "audible-lookup"
             },
             {
-              "imported_at": "2026-08-02",
-              "ref": "B0F6GT9NJ4",
-              "type": "libex-import"
+              "imported_at": "2026-12-01",
+              "ref": "https://www.graphicaudio.net/the-empyrean-3-onyx-storm-1-of-2.html",
+              "type": "user"
             }
           ],
           "work": "onyx-storm"
