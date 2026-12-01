@@ -11528,6 +11528,9 @@
       ]
     },
     "a-good-girls-guide-to-murder": {
+      "authors": [
+        "holly-jackson"
+      ],
       "id": "a-good-girls-guide-to-murder",
       "license": "CC0-1.0",
       "name": "A Good Girl's Guide to Murder",
@@ -11536,7 +11539,15 @@
           "imported_at": "2026-08-02",
           "ref": "B0FNN7QF8T",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://bastei-luebbe.de/Buchreihen/A-Good-Girl-s-Guide-to-Murder/AGGGTM",
+          "type": "user"
         }
+      ],
+      "translation_of": [
+        "a-good-girls-guide-to-murder-english"
       ],
       "works": [
         {
@@ -11554,6 +11565,48 @@
         {
           "position": "4",
           "work": "kill-joy-german-edition"
+        }
+      ]
+    },
+    "a-good-girls-guide-to-murder-english": {
+      "authors": [
+        "holly-jackson"
+      ],
+      "id": "a-good-girls-guide-to-murder-english",
+      "license": "CC0-1.0",
+      "name": "A Good Girl's Guide to Murder",
+      "sources": [
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://www.audible.com/series/A-Good-Girls-Guide-to-Murder-Audiobooks/B08G55Q3YH",
+          "type": "user"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://www.penguinrandomhouse.com/books/828816/a-good-girls-guide-to-murder--kill-joy-audio-collection-by-holly-jackson/",
+          "type": "user"
+        }
+      ],
+      "works": [
+        {
+          "position": "0.5",
+          "work": "kill-joy"
+        },
+        {
+          "position": "1",
+          "work": "a-good-girls-guide-to-murder"
+        },
+        {
+          "position": "2",
+          "work": "good-girl-bad-blood"
+        },
+        {
+          "position": "3",
+          "work": "as-good-as-dead-holly-jackson"
+        },
+        {
+          "position": "0.5-1",
+          "work": "a-good-girls-guide-to-murder-kill-joy-audio-collection"
         }
       ]
     },

@@ -4647,6 +4647,9 @@
       ]
     },
     "jurassic-park": {
+      "authors": [
+        "michael-crichton"
+      ],
       "id": "jurassic-park",
       "license": "CC0-1.0",
       "name": "Jurassic Park",
@@ -4655,27 +4658,53 @@
           "imported_at": "2026-07-25",
           "ref": "B00U7UORMU",
           "type": "audiosilo-books-import"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "B002V1CO82",
+          "type": "audible-lookup"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "B019YMZY9Q",
+          "type": "audible-lookup"
         }
       ],
       "works": [
         {
           "position": "1",
           "work": "jurassic-park"
+        },
+        {
+          "position": "2",
+          "work": "the-lost-world-michael-crichton"
         }
       ]
     },
     "jurassic-park-2": {
+      "authors": [
+        "michael-crichton"
+      ],
       "id": "jurassic-park-2",
       "license": "CC0-1.0",
       "name": "Jurassic Park",
       "sources": [
         {
-          "imported_at": "2026-07-25",
-          "ref": "B00U7UORMU",
-          "type": "audiosilo-books-import"
+          "imported_at": "2026-12-01",
+          "ref": "B0B3Y2BKZK",
+          "type": "audible-lookup"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "B0B97QRV46",
+          "type": "audible-lookup"
         }
       ],
       "works": [
+        {
+          "position": "1",
+          "work": "jurassic-park-1"
+        },
         {
           "position": "2",
           "work": "le-monde-perdu"
