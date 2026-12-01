@@ -3783,17 +3783,29 @@
       ]
     },
     "adelheid": {
+      "authors": [
+        "d-c-haenlien"
+      ],
       "id": "adelheid",
       "license": "CC0-1.0",
       "name": "Adelheid",
       "sources": [
         {
-          "imported_at": "2026-08-01",
-          "ref": "B00ATEEVGG",
-          "type": "libex-import"
+          "imported_at": "2026-12-01",
+          "ref": "B0B5VM4M69",
+          "type": "audible-lookup"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "B0BS1T6T63",
+          "type": "audible-lookup"
         }
       ],
       "works": [
+        {
+          "position": "1",
+          "work": "the-seventh-princess"
+        },
         {
           "position": "2",
           "work": "the-reginnaglar-ceremony"
@@ -3809,6 +3821,9 @@
       ]
     },
     "adelheid-2": {
+      "authors": [
+        "mia-darien"
+      ],
       "id": "adelheid-2",
       "license": "CC0-1.0",
       "name": "Adelheid",
@@ -3817,6 +3832,11 @@
           "imported_at": "2026-09-25",
           "ref": "B09NQGGJQ7",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "B00ATEEVGG",
+          "type": "audible-lookup"
         }
       ],
       "works": [
