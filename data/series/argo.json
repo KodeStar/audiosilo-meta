@@ -17410,20 +17410,69 @@
       ]
     },
     "bakemonogatari": {
+      "authors": [
+        "nisioisin"
+      ],
       "id": "bakemonogatari",
       "license": "CC0-1.0",
-      "name": "Bakemonogatari",
+      "name": "Monogatari",
       "sources": [
         {
           "imported_at": "2026-08-02",
           "ref": "B01EJY9PMG",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://kodansha.us/series/monogatari/",
+          "type": "user"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://kodansha.us/series/monogatari/volume-4/",
+          "type": "user"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://kodansha.us/series/monogatari/volume-1/",
+          "type": "user"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://kodansha.us/series/monogatari/volume-2/",
+          "type": "user"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://kodansha.us/series/monogatari/volume-3/",
+          "type": "user"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://kodansha.us/series/monogatari/volume-8/",
+          "type": "user"
         }
       ],
       "works": [
         {
+          "position": "1",
+          "work": "bakemonogatari-part-1"
+        },
+        {
           "position": "2",
+          "work": "bakemonogatari-part-2"
+        },
+        {
+          "position": "3",
+          "work": "bakemonogatari-part-3"
+        },
+        {
+          "position": "4",
           "work": "kizumonogatari"
+        },
+        {
+          "position": "8",
+          "work": "nekomonogatari-white"
         }
       ]
     },
