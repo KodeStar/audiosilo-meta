@@ -4220,17 +4220,26 @@
         }
       ]
     },
-    "s-c-lee-a-k-a-drdoritosmd": {
-      "id": "s-c-lee-a-k-a-drdoritosmd",
+    "s-c-lee": {
+      "description": "S. C. Lee also writes as DrDoritosMD.",
+      "id": "s-c-lee",
       "license": "CC0-1.0",
-      "name": "S. C. Lee (A.K.A. DrDoritosMD)",
+      "name": "S. C. Lee",
       "sources": [
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://portal-books.com/lock-and-load-manifest-fantasy-book-one-by-s-c-lee-is-out-today/",
+          "type": "user"
+        },
         {
           "imported_at": "2026-08-02",
           "ref": "B0GVTH53X1",
           "type": "libex-import"
         }
-      ]
+      ],
+      "xref": {
+        "audible": "B0GVWTBNJC"
+      }
     },
     "s-c-lewis": {
       "id": "s-c-lewis",
