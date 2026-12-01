@@ -1943,12 +1943,13 @@
     "manifest-fantasy-book-one": {
       "added_at": "2026-08-02",
       "authors": [
-        "s-c-lee-a-k-a-drdoritosmd"
+        "s-c-lee"
       ],
       "genres": [
+        "action-adventure",
         "fantasy",
-        "military-history",
-        "military-science-fiction"
+        "military-science-fiction",
+        "science-fiction"
       ],
       "id": "manifest-fantasy-book-one",
       "language": "en",
@@ -2246,6 +2247,11 @@
           "imported_at": "2026-08-02",
           "ref": "B0GVTH53X1",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "B0GVTH53X1",
+          "type": "audible-lookup"
         }
       ],
       "title": "Manifest Fantasy, Book One"
@@ -2253,11 +2259,11 @@
     "manifest-fantasy-book-two-a-military-isekai-adventure": {
       "added_at": "2026-11-18",
       "authors": [
-        "s-c-lee-a-k-a-drdoritosmd"
+        "s-c-lee"
       ],
       "genres": [
+        "action-adventure",
         "fantasy",
-        "military-history",
         "military-science-fiction",
         "science-fiction"
       ],
@@ -2544,9 +2550,14 @@
           "imported_at": "2026-11-18",
           "ref": "B0HRHV7R5K",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "B0HRHV7R5K",
+          "type": "audible-lookup"
         }
       ],
-      "title": "Manifest Fantasy: Book Two - A Military Isekai Adventure"
+      "title": "Manifest Fantasy, Book Two"
     },
     "manifest-in-5-easy-steps": {
       "added_at": "2026-07-29",
