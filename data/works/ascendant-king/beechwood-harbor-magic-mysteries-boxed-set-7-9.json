@@ -1481,13 +1481,16 @@
     "beef-stew-and-the-unexplored-labyrinth": {
       "added_at": "2026-08-02",
       "authors": [
-        "ren-eguchi",
-        "kevin-chen"
+        "ren-eguchi"
       ],
       "credits": [
         {
           "person": "kevin-chen",
           "role": "translator"
+        },
+        {
+          "person": "masa",
+          "role": "illustrator"
         }
       ],
       "genres": [
@@ -1570,6 +1573,9 @@
           ],
           "cover_url": "https://m.media-amazon.com/images/I/91g2jsbA+yL.jpg",
           "id": "jason-vu-2025",
+          "isbn": [
+            "9798349104275"
+          ],
           "language": "en",
           "license": "CC0-1.0",
           "narrators": [
@@ -1588,6 +1594,11 @@
               "imported_at": "2026-10-09",
               "ref": "B0FWM32S71",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-01",
+              "ref": "https://www.kobo.com/us/en/audiobook/campfire-cooking-in-another-world-with-my-absurd-skill-volume-3-1",
+              "type": "user"
             }
           ],
           "work": "beef-stew-and-the-unexplored-labyrinth"
@@ -1598,9 +1609,20 @@
           "imported_at": "2026-08-02",
           "ref": "B0FWLTJXCV",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "B0FWLTJXCV",
+          "type": "audible-lookup"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://j-novel.club/series/campfire-cooking-in-another-world-with-my-absurd-skill",
+          "type": "user"
         }
       ],
-      "title": "Beef Stew and the Unexplored Labyrinth"
+      "subtitle": "Beef Stew and the Unexplored Labyrinth",
+      "title": "Campfire Cooking in Another World with My Absurd Skill, Vol. 3"
     },
     "beekeeping": {
       "added_at": "2026-07-29",
