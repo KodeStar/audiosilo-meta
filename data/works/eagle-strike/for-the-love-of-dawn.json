@@ -3879,8 +3879,153 @@
               "region": "uk"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 30139,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 9613,
+              "start_ms": 30139,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 791568,
+              "start_ms": 39752,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 936275,
+              "start_ms": 831320,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 867543,
+              "start_ms": 1767595,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 784091,
+              "start_ms": 2635138,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 898705,
+              "start_ms": 3419229,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 790360,
+              "start_ms": 4317934,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 1703833,
+              "start_ms": 5108294,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 1906311,
+              "start_ms": 6812127,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 1458259,
+              "start_ms": 8718438,
+              "title": "Chapter 11"
+            },
+            {
+              "length_ms": 2204270,
+              "start_ms": 10176697,
+              "title": "Chapter 12"
+            },
+            {
+              "length_ms": 1471541,
+              "start_ms": 12380967,
+              "title": "Chapter 13"
+            },
+            {
+              "length_ms": 829231,
+              "start_ms": 13852508,
+              "title": "Chapter 14"
+            },
+            {
+              "length_ms": 1372160,
+              "start_ms": 14681739,
+              "title": "Chapter 15"
+            },
+            {
+              "length_ms": 880547,
+              "start_ms": 16053899,
+              "title": "Chapter 16"
+            },
+            {
+              "length_ms": 1422361,
+              "start_ms": 16934446,
+              "title": "Chapter 17"
+            },
+            {
+              "length_ms": 1225224,
+              "start_ms": 18356807,
+              "title": "Chapter 18"
+            },
+            {
+              "length_ms": 1340859,
+              "start_ms": 19582031,
+              "title": "Chapter 19"
+            },
+            {
+              "length_ms": 984340,
+              "start_ms": 20922890,
+              "title": "Chapter 20"
+            },
+            {
+              "length_ms": 1360132,
+              "start_ms": 21907230,
+              "title": "Chapter 21"
+            },
+            {
+              "length_ms": 712434,
+              "start_ms": 23267362,
+              "title": "Chapter 22"
+            },
+            {
+              "length_ms": 1351865,
+              "start_ms": 23979796,
+              "title": "Chapter 23"
+            },
+            {
+              "length_ms": 960981,
+              "start_ms": 25331661,
+              "title": "Chapter 24"
+            },
+            {
+              "length_ms": 927358,
+              "start_ms": 26292642,
+              "title": "Chapter 25"
+            },
+            {
+              "length_ms": 285373,
+              "start_ms": 27220000,
+              "title": "Chapter 26"
+            },
+            {
+              "length_ms": 49272,
+              "start_ms": 27505373,
+              "title": "Chapter 27"
+            },
+            {
+              "length_ms": 18482,
+              "start_ms": 27554645,
+              "title": "Chapter 28"
+            }
+          ],
           "cover_url": "https://m.media-amazon.com/images/I/81NJp7xLLHL.jpg",
           "id": "sara-hall-2026",
+          "isbn": [
+            "9781250445605"
+          ],
           "language": "en",
           "license": "CC0-1.0",
           "narrators": [
@@ -3899,6 +4044,16 @@
               "imported_at": "2026-10-09",
               "ref": "B0FN8HMKQF",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-01",
+              "ref": "https://us.macmillan.com/books/9781250445605/fortheloveofthegrind/",
+              "type": "user"
+            },
+            {
+              "imported_at": "2026-12-01",
+              "ref": "B0FN8FSMRM",
+              "type": "audible-lookup"
             }
           ],
           "work": "for-the-love-of-the-grind"
@@ -3909,8 +4064,14 @@
           "imported_at": "2026-07-29",
           "ref": "B0FN8FSMRM",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://us.macmillan.com/books/9781250445605/fortheloveofthegrind/",
+          "type": "user"
         }
       ],
+      "subtitle": "A Memoir",
       "title": "For the Love of the Grind"
     },
     "for-the-love-of-tia-the-dragonlings-and-the-magic-four-leaf-clover": {
