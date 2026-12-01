@@ -7857,14 +7857,27 @@
       ]
     },
     "relentless": {
+      "authors": [
+        "ryan-kirk"
+      ],
       "id": "relentless",
       "license": "CC0-1.0",
-      "name": "Relentless",
+      "name": "Relentless (Kirk)",
       "sources": [
         {
           "imported_at": "2026-08-01",
           "ref": "B07PWNNGLB",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://www.karenlynchnl.com/relentless-series",
+          "type": "user"
+        },
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://ryankirkauthor.com/products/relentless-the-complete-series",
+          "type": "user"
         }
       ],
       "works": [
@@ -7881,24 +7894,8 @@
           "work": "their-spirit-unbroken"
         },
         {
-          "position": "8",
-          "work": "tempest-relentless-book-8"
-        },
-        {
-          "position": "4",
-          "work": "warrior-karen-lynch"
-        },
-        {
-          "position": "5",
-          "work": "haven"
-        },
-        {
-          "position": "6",
-          "work": "fated-karen-lynch"
-        },
-        {
-          "position": "7",
-          "work": "hellion-karen-lynch"
+          "position": "1-3",
+          "work": "relentless-trilogy"
         }
       ]
     },
@@ -7921,6 +7918,55 @@
         {
           "position": "2",
           "work": "the-invictus"
+        }
+      ]
+    },
+    "relentless-karen-lynch": {
+      "authors": [
+        "karen-lynch"
+      ],
+      "id": "relentless-karen-lynch",
+      "license": "CC0-1.0",
+      "name": "Relentless (Lynch)",
+      "sources": [
+        {
+          "imported_at": "2026-12-01",
+          "ref": "https://www.karenlynchnl.com/relentless-series",
+          "type": "user"
+        }
+      ],
+      "works": [
+        {
+          "position": "1",
+          "work": "relentless-karen-lynch"
+        },
+        {
+          "position": "2",
+          "work": "refuge-karen-lynch"
+        },
+        {
+          "position": "3",
+          "work": "rogue-relentless-book-3"
+        },
+        {
+          "position": "4",
+          "work": "warrior-karen-lynch"
+        },
+        {
+          "position": "5",
+          "work": "haven"
+        },
+        {
+          "position": "6",
+          "work": "fated-karen-lynch"
+        },
+        {
+          "position": "7",
+          "work": "hellion-karen-lynch"
+        },
+        {
+          "position": "8",
+          "work": "tempest-relentless-book-8"
         }
       ]
     },
