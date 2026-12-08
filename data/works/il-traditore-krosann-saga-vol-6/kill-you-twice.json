@@ -4016,12 +4016,25 @@
             {
               "asin": "B0GSBP8BG5",
               "region": "in"
+            },
+            {
+              "asin": "B0GSBTL3TJ",
+              "region": "es"
+            },
+            {
+              "asin": "B0GSBYGBW1",
+              "region": "it"
             }
           ],
           "chapters": [
             {
-              "length_ms": 1275541,
+              "length_ms": 16970,
               "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 1258571,
+              "start_ms": 16970,
               "title": "Chapter 1"
             },
             {
@@ -4147,10 +4160,10 @@
             {
               "length_ms": 52754,
               "start_ms": 41092363,
-              "title": "Chapter 26"
+              "title": "End Credits"
             }
           ],
-          "cover_url": "https://m.media-amazon.com/images/I/71AnZUuqhmL.jpg",
+          "cover_url": "https://m.media-amazon.com/images/I/919jMPhMZ2L.jpg",
           "id": "susan-bennett-2026",
           "language": "en",
           "license": "CC0-1.0",
@@ -4204,6 +4217,21 @@
             {
               "imported_at": "2026-11-24",
               "ref": "B0GSBP8BG5",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-08",
+              "ref": "B0GSBTL3TJ",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-08",
+              "ref": "B0GSBYGBW1",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-08",
+              "ref": "B0GSBX9RHM",
               "type": "libex-import"
             }
           ],
