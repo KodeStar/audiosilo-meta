@@ -7580,9 +7580,209 @@
             {
               "asin": "B0GZ4FYW1M",
               "region": "in"
+            },
+            {
+              "asin": "B0GZ4SY9V5",
+              "region": "es"
+            },
+            {
+              "asin": "B0GZ4HQ7GP",
+              "region": "it"
             }
           ],
-          "cover_url": "https://m.media-amazon.com/images/I/715cxFDrEGL.jpg",
+          "chapters": [
+            {
+              "length_ms": 1369372,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 1150897,
+              "start_ms": 1369372,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 889022,
+              "start_ms": 2520269,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 598563,
+              "start_ms": 3409291,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 780863,
+              "start_ms": 4007854,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 752372,
+              "start_ms": 4788717,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 980648,
+              "start_ms": 5541089,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 524794,
+              "start_ms": 6521737,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 1221485,
+              "start_ms": 7046531,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 1271942,
+              "start_ms": 8268016,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 791614,
+              "start_ms": 9539958,
+              "title": "Chapter 11"
+            },
+            {
+              "length_ms": 902489,
+              "start_ms": 10331572,
+              "title": "Chapter 12"
+            },
+            {
+              "length_ms": 1806930,
+              "start_ms": 11234061,
+              "title": "Chapter 13"
+            },
+            {
+              "length_ms": 410760,
+              "start_ms": 13040991,
+              "title": "Chapter 14"
+            },
+            {
+              "length_ms": 1076477,
+              "start_ms": 13451751,
+              "title": "Chapter 15"
+            },
+            {
+              "length_ms": 1264721,
+              "start_ms": 14528228,
+              "title": "Chapter 16"
+            },
+            {
+              "length_ms": 631211,
+              "start_ms": 15792949,
+              "title": "Chapter 17"
+            },
+            {
+              "length_ms": 1005354,
+              "start_ms": 16424160,
+              "title": "Chapter 18"
+            },
+            {
+              "length_ms": 1279744,
+              "start_ms": 17429514,
+              "title": "Chapter 19"
+            },
+            {
+              "length_ms": 1144952,
+              "start_ms": 18709258,
+              "title": "Chapter 20"
+            },
+            {
+              "length_ms": 605367,
+              "start_ms": 19854210,
+              "title": "Chapter 21"
+            },
+            {
+              "length_ms": 801018,
+              "start_ms": 20459577,
+              "title": "Chapter 22"
+            },
+            {
+              "length_ms": 593107,
+              "start_ms": 21260595,
+              "title": "Chapter 23"
+            },
+            {
+              "length_ms": 430219,
+              "start_ms": 21853702,
+              "title": "Chapter 24"
+            },
+            {
+              "length_ms": 786018,
+              "start_ms": 22283921,
+              "title": "Chapter 25"
+            },
+            {
+              "length_ms": 1534444,
+              "start_ms": 23069939,
+              "title": "Chapter 26"
+            },
+            {
+              "length_ms": 896545,
+              "start_ms": 24604383,
+              "title": "Chapter 27"
+            },
+            {
+              "length_ms": 568935,
+              "start_ms": 25500928,
+              "title": "Chapter 28"
+            },
+            {
+              "length_ms": 647883,
+              "start_ms": 26069863,
+              "title": "Chapter 29"
+            },
+            {
+              "length_ms": 264544,
+              "start_ms": 26717746,
+              "title": "Chapter 30"
+            },
+            {
+              "length_ms": 458965,
+              "start_ms": 26982290,
+              "title": "Chapter 31"
+            },
+            {
+              "length_ms": 506334,
+              "start_ms": 27441255,
+              "title": "Chapter 32"
+            },
+            {
+              "length_ms": 680832,
+              "start_ms": 27947589,
+              "title": "Chapter 33"
+            },
+            {
+              "length_ms": 592550,
+              "start_ms": 28628421,
+              "title": "Chapter 34"
+            },
+            {
+              "length_ms": 512348,
+              "start_ms": 29220971,
+              "title": "Chapter 35"
+            },
+            {
+              "length_ms": 563037,
+              "start_ms": 29733319,
+              "title": "Chapter 36"
+            },
+            {
+              "length_ms": 559531,
+              "start_ms": 30296356,
+              "title": "Chapter 37"
+            },
+            {
+              "length_ms": 722789,
+              "start_ms": 30855887,
+              "title": "Chapter 38"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91KQXiYmurL.jpg",
           "id": "griswold-addams-2026",
           "language": "en",
           "license": "CC0-1.0",
@@ -7637,6 +7837,21 @@
             {
               "imported_at": "2026-11-24",
               "ref": "B0GZ4FYW1M",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-08",
+              "ref": "B0GZ4SY9V5",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-08",
+              "ref": "B0GZ4HQ7GP",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-08",
+              "ref": "B0GZ4K24XP",
               "type": "libex-import"
             }
           ],
