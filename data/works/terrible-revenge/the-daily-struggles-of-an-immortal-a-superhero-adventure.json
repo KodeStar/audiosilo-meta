@@ -5615,6 +5615,28 @@
               "region": "in"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 22151,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 3298928,
+              "start_ms": 22151,
+              "title": "1"
+            },
+            {
+              "length_ms": 3920550,
+              "start_ms": 3321079,
+              "title": "2"
+            },
+            {
+              "length_ms": 51478,
+              "start_ms": 7241629,
+              "title": "Closing Credits"
+            }
+          ],
           "cover_url": "https://m.media-amazon.com/images/I/81VGMM2TjsL.jpg",
           "id": "scott-brick-2026",
           "language": "en",
@@ -5674,6 +5696,11 @@
             {
               "imported_at": "2026-11-29",
               "ref": "B0HQCV569T",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-10",
+              "ref": "B0HQCS8Q2G",
               "type": "libex-import"
             }
           ],
