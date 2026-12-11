@@ -5756,6 +5756,14 @@
             {
               "asin": "B0H7K88LSM",
               "region": "br"
+            },
+            {
+              "asin": "B0H7K5C1ZW",
+              "region": "es"
+            },
+            {
+              "asin": "B0H7K1J896",
+              "region": "in"
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/91ooypnBBkL.jpg",
@@ -5768,11 +5776,21 @@
           ],
           "publisher": "W. F. Howes Ltd",
           "release_date": "2026-12-01",
-          "runtime_min": 812,
+          "runtime_min": 832,
           "sources": [
             {
               "imported_at": "2026-10-27",
               "ref": "B0H7K88LSM",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-11",
+              "ref": "B0H7K5C1ZW",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-11",
+              "ref": "B0H7K1J896",
               "type": "libex-import"
             }
           ],
