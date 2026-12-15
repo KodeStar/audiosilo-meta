@@ -10229,6 +10229,42 @@
         }
       ]
     },
+    "my-dwarven-workshop": {
+      "id": "my-dwarven-workshop",
+      "license": "CC0-1.0",
+      "name": "My Dwarven Workshop",
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0HNKN93FV?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+          "type": "audible-lookup"
+        }
+      ],
+      "works": [
+        {
+          "position": "1",
+          "work": "my-dwarven-workshop-1"
+        }
+      ]
+    },
+    "my-eyes-glow-red": {
+      "id": "my-eyes-glow-red",
+      "license": "CC0-1.0",
+      "name": "My Eyes Glow Red",
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0F99V3X93?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+          "type": "audible-lookup"
+        }
+      ],
+      "works": [
+        {
+          "position": "1",
+          "work": "my-eyes-glow-red"
+        }
+      ]
+    },
     "my-fallen-angel": {
       "id": "my-fallen-angel",
       "license": "CC0-1.0",

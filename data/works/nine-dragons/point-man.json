@@ -4999,6 +4999,62 @@
       ],
       "title": "Point of Origin"
     },
+    "point-of-origin-rebecca-yarros": {
+      "added_at": "2026-12-15",
+      "authors": [
+        "rebecca-yarros"
+      ],
+      "genres": [
+        "romance"
+      ],
+      "id": "point-of-origin-rebecca-yarros",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "meg-sylvan-and-tim-paige-2023": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0CHDFCFJJ",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91xi+X9bNgL._SL2400_.jpg",
+          "id": "meg-sylvan-and-tim-paige-2023",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "meg-sylvan",
+            "tim-paige"
+          ],
+          "publisher": "Tantor Media",
+          "release_date": "2023-10-24",
+          "runtime_min": 260,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B0CHDFCFJJ?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+              "type": "audible-lookup"
+            }
+          ],
+          "work": "point-of-origin-rebecca-yarros"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0CHDFCFJJ?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+          "type": "audible-lookup"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B0CHDFCFJJ",
+          "type": "audible-lookup"
+        }
+      ],
+      "title": "Point of Origin"
+    },
     "point-of-proximity": {
       "added_at": "2026-08-02",
       "authors": [

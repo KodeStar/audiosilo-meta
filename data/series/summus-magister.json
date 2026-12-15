@@ -7508,6 +7508,11 @@
         {
           "ref": "https://yenpress.com/series/sword-art-online-audio",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://yenpress.com/titles/9798855434156-sword-art-online-25",
+          "type": "store-listing"
         }
       ],
       "works": [
@@ -7606,6 +7611,10 @@
         {
           "position": "24",
           "work": "sword-art-online-vol-24"
+        },
+        {
+          "position": "25",
+          "work": "sword-art-online-vol-25"
         }
       ]
     },
@@ -8329,12 +8338,21 @@
           "imported_at": "2026-08-02",
           "ref": "B0CQ3GTBDN",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://www.audible.com/pd/B0CRMC5KLZ",
+          "type": "store-listing"
         }
       ],
       "works": [
         {
           "position": "1",
           "work": "primordial-ascension"
+        },
+        {
+          "position": "2",
+          "work": "soulblade-azrie"
         }
       ]
     },
@@ -9465,6 +9483,24 @@
         {
           "position": "3",
           "work": "fracturing-the-apocalypse-a-litrpg-adventure-system-reset-book-3"
+        }
+      ]
+    },
+    "system-seas": {
+      "id": "system-seas",
+      "license": "CC0-1.0",
+      "name": "System Seas",
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0HHMQVB8D?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+          "type": "audible-lookup"
+        }
+      ],
+      "works": [
+        {
+          "position": "1",
+          "work": "the-system-seas"
         }
       ]
     },

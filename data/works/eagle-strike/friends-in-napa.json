@@ -12169,6 +12169,62 @@
       ],
       "title": "Frigid Magic"
     },
+    "frigid-relations": {
+      "added_at": "2026-12-15",
+      "authors": [
+        "tao-wong"
+      ],
+      "genres": [
+        "action-adventure",
+        "fantasy"
+      ],
+      "id": "frigid-relations",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "rylee-kuberra-2024": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0DBVZTK55",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81wT5MTlvML._SL2400_.jpg",
+          "id": "rylee-kuberra-2024",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "rylee-kuberra"
+          ],
+          "publisher": "Starlit Publishing",
+          "release_date": "2024-08-01",
+          "runtime_min": 17,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B0DBVZTK55?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+              "type": "store-listing"
+            }
+          ],
+          "work": "frigid-relations"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0DBVZTK55?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B0DBVZTK55",
+          "type": "audible-lookup"
+        }
+      ],
+      "title": "Frigid Relations"
+    },
     "friiight-night": {
       "added_at": "2026-07-25T17:12:12+01:00",
       "authors": [
