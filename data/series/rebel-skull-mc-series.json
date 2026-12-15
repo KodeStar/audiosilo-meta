@@ -705,6 +705,11 @@
           "imported_at": "2026-08-02",
           "ref": "B0CB72GBDF",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0HCBMLNW1?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+          "type": "store-listing"
         }
       ],
       "works": [
@@ -719,6 +724,10 @@
         {
           "position": "3",
           "work": "reborn-a-savior-asher-merrick"
+        },
+        {
+          "position": "4",
+          "work": "reborn-a-slayer-asher-merrick"
         }
       ]
     },
@@ -1105,6 +1114,28 @@
         {
           "position": "3",
           "work": "to-lead-light-novel"
+        }
+      ]
+    },
+    "reborn-mercenary": {
+      "id": "reborn-mercenary",
+      "license": "CC0-1.0",
+      "name": "Reborn Mercenary",
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://www.audible.com/series/Reborn-Mercenary-Audiobooks/B0H12WLNHP",
+          "type": "store-listing"
+        }
+      ],
+      "works": [
+        {
+          "position": "1",
+          "work": "reborn-mercenary"
+        },
+        {
+          "position": "2",
+          "work": "reborn-mercenary-2"
         }
       ]
     },
@@ -11871,12 +11902,30 @@
           "imported_at": "2026-07-11",
           "ref": "B0CQPWYHML",
           "type": "openaudible-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://www.audible.com/pd/B0HLR5RWLZ",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://www.audible.com/pd/B0HVN5BST6",
+          "type": "store-listing"
         }
       ],
       "works": [
         {
           "position": "1",
           "work": "return-of-the-runebound-professor"
+        },
+        {
+          "position": "10",
+          "work": "return-of-the-runebound-professor-10"
+        },
+        {
+          "position": "11",
+          "work": "return-of-the-runebound-professor-11"
         },
         {
           "position": "2",

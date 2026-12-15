@@ -6546,6 +6546,57 @@
             }
           ],
           "work": "a-preface-to-paradise-lost"
+        },
+        "mark-bowen-2025": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0F3JSBWDD",
+              "region": "ca"
+            },
+            {
+              "asin": "B0F3JPWMXW",
+              "region": "in"
+            },
+            {
+              "asin": "B0F3JPXVS7",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/818xIt+-euL._SL2400_.jpg",
+          "id": "mark-bowen-2025",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "mark-bowen"
+          ],
+          "publisher": "Strelbytskyy Multimedia Publishing",
+          "release_date": "2025-04-04",
+          "runtime_min": 350,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B0F3JPXVS7?response_groups=contributors%2Cseries%2Csku%2Cmedia%2Cproduct_attrs%2Cproduct_extended_attrs%2Cproduct_desc%2Cproduct_details&image_sizes=2400",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.ca/1.0/catalog/products/B0F3JSBWDD?response_groups=contributors%2Cseries%2Csku%2Cmedia%2Cproduct_attrs%2Cproduct_extended_attrs%2Cproduct_desc%2Cproduct_details&image_sizes=500%2C1000%2C2400",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.in/1.0/catalog/products/B0F3JPWMXW?response_groups=contributors%2Cseries%2Csku%2Cmedia%2Cproduct_attrs%2Cproduct_extended_attrs%2Cproduct_desc%2Cproduct_details&image_sizes=500%2C1000%2C2400",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B0F3JPXVS7?response_groups=contributors%2Cseries%2Csku%2Cmedia%2Cproduct_attrs%2Cproduct_extended_attrs%2Cproduct_desc%2Cproduct_details&image_sizes=500%2C1000%2C2400",
+              "type": "audible-lookup"
+            }
+          ],
+          "work": "a-preface-to-paradise-lost"
         }
       },
       "sources": [

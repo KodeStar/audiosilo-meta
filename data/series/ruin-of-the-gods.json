@@ -3228,6 +3228,11 @@
           "imported_at": "2026-08-02",
           "ref": "B0GSSV33LJ",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0HB7891GK?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+          "type": "store-listing"
         }
       ],
       "works": [
@@ -3242,6 +3247,10 @@
         {
           "position": "3",
           "work": "rv-mage-3"
+        },
+        {
+          "position": "4",
+          "work": "rv-mage-4"
         },
         {
           "position": "1-4",

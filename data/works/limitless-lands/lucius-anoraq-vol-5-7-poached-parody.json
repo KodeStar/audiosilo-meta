@@ -11795,6 +11795,64 @@
       ],
       "title": "Lucky in Love"
     },
+    "lucky-inn-love": {
+      "added_at": "2026-12-15",
+      "authors": [
+        "virgil-knightley",
+        "maxwell-flare"
+      ],
+      "genres": [
+        "action-adventure",
+        "fantasy"
+      ],
+      "id": "lucky-inn-love",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "dylan-wheeler-and-aurora-bliss-2026": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0HHNN9XNH",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91ndMeZSZGL._SL2400_.jpg",
+          "id": "dylan-wheeler-and-aurora-bliss-2026",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "dylan-wheeler",
+            "aurora-bliss"
+          ],
+          "publisher": "Royal Guard Publishing LLC",
+          "release_date": "2026-09-07",
+          "runtime_min": 680,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B0HHNN9XNH?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+              "type": "audible-lookup"
+            }
+          ],
+          "work": "lucky-inn-love"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0HHNN9XNH?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+          "type": "audible-lookup"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B0HHNN9XNH",
+          "type": "audible-lookup"
+        }
+      ],
+      "title": "Lucky Inn Love"
+    },
     "lucky-jackie-collins": {
       "added_at": "2026-07-29",
       "authors": [

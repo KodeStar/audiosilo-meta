@@ -7623,6 +7623,99 @@
       ],
       "title": "Buttermilk Graffiti"
     },
+    "button-button-uncanny-stories": {
+      "added_at": "2026-12-15",
+      "alternate_titles": [
+        "The Box",
+        "The Box: Uncanny Stories"
+      ],
+      "authors": [
+        "richard-matheson"
+      ],
+      "genres": [
+        "fantasy",
+        "horror"
+      ],
+      "id": "button-button-uncanny-stories",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "grover-gardner-2009": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B002V8LAF8",
+              "region": "us"
+            },
+            {
+              "asin": "B07259F36S",
+              "region": "ca"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81TNtbCsqeL._SL2400_.jpg",
+          "id": "grover-gardner-2009",
+          "isbn": [
+            "9781427205629"
+          ],
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "grover-gardner"
+          ],
+          "publisher": "Macmillan Audio",
+          "release_date": "2009-09-15",
+          "runtime_min": 273,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://us.macmillan.com/books/9780765321718/thebox/",
+              "type": "store-listing"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B002V8LAF8?response_groups=media,contributors,product_attrs,product_desc,sku&image_sizes=500,1000,2400",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B002V8LAF8?response_groups=contributors%2Cproduct_attrs%2Cseries%2Csku%2Cmedia%2Cproduct_extended_attrs&image_sizes=500%2C1000%2C2400",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.ca/1.0/catalog/products/B07259F36S?response_groups=contributors%2Cproduct_attrs%2Cseries%2Csku%2Cmedia%2Cproduct_extended_attrs&image_sizes=500%2C1000%2C2400",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://usu.overdrive.com/media/266315",
+              "type": "store-listing"
+            }
+          ],
+          "work": "button-button-uncanny-stories"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://us.macmillan.com/books/9780765321718/thebox/",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://us.macmillan.com/books/9780765312570/buttonbutton/",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B002V8LAF8",
+          "type": "audible-lookup"
+        }
+      ],
+      "subtitle": "Uncanny Stories",
+      "title": "Button, Button"
+    },
     "button-man": {
       "added_at": "2026-07-29",
       "authors": [
