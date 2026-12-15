@@ -3811,6 +3811,67 @@
       ],
       "title": "Just an Illusion: Side A"
     },
+    "just-an-ordinary-day": {
+      "added_at": "2026-12-15",
+      "authors": [
+        "shirley-jackson"
+      ],
+      "genres": [
+        "horror",
+        "literary-fiction"
+      ],
+      "id": "just-an-ordinary-day",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "kirsten-potter-2022": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B09HVF5KD8",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81KolI7JoFL._SL2400_.jpg",
+          "id": "kirsten-potter-2022",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "kirsten-potter",
+            "mark-deakins",
+            "kimberly-farr",
+            "linda-jones",
+            "karissa-vacker",
+            "gary-bennett"
+          ],
+          "publisher": "Random House Audio",
+          "release_date": "2022-03-15",
+          "runtime_min": 1062,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B09HVF5KD8?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+              "type": "store-listing"
+            }
+          ],
+          "work": "just-an-ordinary-day"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B09HVF5KD8?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B09HVF5KD8",
+          "type": "audible-lookup"
+        }
+      ],
+      "title": "Just an Ordinary Day"
+    },
     "just-an-ordinary-family": {
       "added_at": "2026-07-29",
       "authors": [

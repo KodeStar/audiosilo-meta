@@ -4251,6 +4251,62 @@
       ],
       "title": "Soulblade"
     },
+    "soulblade-azrie": {
+      "added_at": "2026-12-15",
+      "authors": [
+        "azrie"
+      ],
+      "genres": [
+        "action-adventure",
+        "fantasy"
+      ],
+      "id": "soulblade-azrie",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "tina-wolstencroft-2024": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0CRMC5KLZ",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91O5PBcbdYL._SL2400_.jpg",
+          "id": "tina-wolstencroft-2024",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "tina-wolstencroft"
+          ],
+          "publisher": "Tantor Audio",
+          "release_date": "2024-01-23",
+          "runtime_min": 1281,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://www.audible.com/pd/B0CRMC5KLZ",
+              "type": "store-listing"
+            }
+          ],
+          "work": "soulblade-azrie"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://www.audible.com/pd/B0CRMC5KLZ",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B0CRMC5KLZ",
+          "type": "audible-lookup"
+        }
+      ],
+      "title": "Soulblade"
+    },
     "soulblade-surgecaller-book-8": {
       "added_at": "2026-08-02",
       "authors": [
@@ -6629,6 +6685,67 @@
         }
       ],
       "title": "Soulbound"
+    },
+    "soulbound-steel": {
+      "added_at": "2026-12-15",
+      "authors": [
+        "lanaeus"
+      ],
+      "genres": [
+        "action-adventure",
+        "fantasy"
+      ],
+      "id": "soulbound-steel",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "boise-blue-2026": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0H9ZLBSM2",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81eLQtJReOL._SL2400_.jpg",
+          "id": "boise-blue-2026",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "boise-blue"
+          ],
+          "publisher": "Royal Guard Publishing LLC",
+          "release_date": "2026-08-12",
+          "runtime_min": 1142,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B0H9ZLBSM2?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+              "type": "store-listing"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0H9ZLBSM2",
+              "type": "audible-lookup"
+            }
+          ],
+          "work": "soulbound-steel"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0H9ZLBSM2?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B0H9ZLBSM2",
+          "type": "audible-lookup"
+        }
+      ],
+      "title": "Soulbound Steel"
     },
     "soulbound-to-a-dragon": {
       "added_at": "2026-07-29",

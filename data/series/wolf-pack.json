@@ -9240,6 +9240,11 @@
           "imported_at": "2026-08-02",
           "ref": "B0DLX5HP9Z",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0HCDHTCWD?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+          "type": "audible-lookup"
         }
       ],
       "works": [
@@ -9254,6 +9259,10 @@
         {
           "position": "3",
           "work": "x-treme-american-dungeon-league-3"
+        },
+        {
+          "position": "4",
+          "work": "x-treme-american-dungeon-league-4"
         }
       ]
     },

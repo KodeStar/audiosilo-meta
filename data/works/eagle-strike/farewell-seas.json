@@ -6372,9 +6372,14 @@
           "imported_at": "2026-08-02",
           "ref": "B0DHYNF7P1",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://www.audible.com/series/Farm-or-Die-Audiobooks/B0FWD31MG8",
+          "type": "store-listing"
         }
       ],
-      "title": "Farm or Die"
+      "title": "Farm or Die, Book 1"
     },
     "farm-or-die-book-2": {
       "added_at": "2026-08-02",
@@ -6520,9 +6525,163 @@
           "imported_at": "2026-08-02",
           "ref": "B0FW5RH365",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://www.audible.com/series/Farm-or-Die-Audiobooks/B0FWD31MG8",
+          "type": "store-listing"
         }
       ],
-      "title": "Farm or Die: Book 2"
+      "title": "Farm or Die, Book 2"
+    },
+    "farm-or-die-book-3": {
+      "added_at": "2026-12-15",
+      "authors": [
+        "montgomery-quinn"
+      ],
+      "genres": [
+        "action-adventure",
+        "fantasy"
+      ],
+      "id": "farm-or-die-book-3",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "boise-blue-2026": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0HC7BY6R4",
+              "region": "us"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 20990,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 1782224,
+              "start_ms": 20990,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 1820398,
+              "start_ms": 1803214,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 1768292,
+              "start_ms": 3623612,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 1815939,
+              "start_ms": 5391904,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 1596046,
+              "start_ms": 7207843,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 1734902,
+              "start_ms": 8803889,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 1873014,
+              "start_ms": 10538791,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 1897720,
+              "start_ms": 12411805,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 1939655,
+              "start_ms": 14309525,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 1780181,
+              "start_ms": 16249180,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 1662920,
+              "start_ms": 18029361,
+              "title": "Chapter 11"
+            },
+            {
+              "length_ms": 1886435,
+              "start_ms": 19692281,
+              "title": "Chapter 12"
+            },
+            {
+              "length_ms": 1904454,
+              "start_ms": 21578716,
+              "title": "Chapter 13"
+            },
+            {
+              "length_ms": 1646341,
+              "start_ms": 23483170,
+              "title": "Chapter 14"
+            },
+            {
+              "length_ms": 1653028,
+              "start_ms": 25129511,
+              "title": "Chapter 15"
+            },
+            {
+              "length_ms": 64179,
+              "start_ms": 26782539,
+              "title": "Closing Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/51xkKdVqvDL._SL500_.jpg",
+          "id": "boise-blue-2026",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "boise-blue",
+            "raya-kane"
+          ],
+          "publisher": "Royal Guard Publishing LLC",
+          "release_date": "2026-07-31",
+          "runtime_min": 447,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B0HC7BY6R4?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+              "type": "store-listing"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0HC7BY6R4",
+              "type": "audible-lookup"
+            }
+          ],
+          "work": "farm-or-die-book-3"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0HC7BY6R4?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B0HC7BY6R4",
+          "type": "audible-lookup"
+        }
+      ],
+      "title": "Farm or Die, Book 3"
     },
     "farmer": {
       "added_at": "2026-08-02",

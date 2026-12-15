@@ -1756,6 +1756,68 @@
       ],
       "title": "Fuzzy Math"
     },
+    "fuzzy-mud": {
+      "added_at": "2026-12-15",
+      "authors": [
+        "louis-sachar"
+      ],
+      "genres": [
+        "childrens",
+        "mystery"
+      ],
+      "id": "fuzzy-mud",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "kathleen-mcinerney-2015": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B00XP2VMAW",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91XlXunk7cL._SL2400_.jpg",
+          "id": "kathleen-mcinerney-2015",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "kathleen-mcinerney",
+            "louis-sachar"
+          ],
+          "publisher": "Listening Library",
+          "release_date": "2015-08-04",
+          "runtime_min": 244,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B00XP2VMAW?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+              "type": "store-listing"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B00XP2VMAW",
+              "type": "audible-lookup"
+            }
+          ],
+          "work": "fuzzy-mud"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B00XP2VMAW?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B00XP2VMAW",
+          "type": "audible-lookup"
+        }
+      ],
+      "title": "Fuzzy Mud"
+    },
     "fuzzy-nation": {
       "added_at": "2026-08-02",
       "authors": [

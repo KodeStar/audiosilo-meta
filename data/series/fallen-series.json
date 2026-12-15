@@ -3053,6 +3053,11 @@
           "imported_at": "2026-08-02",
           "ref": "B0DHYNF7P1",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0HC7BY6R4?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+          "type": "store-listing"
         }
       ],
       "works": [
@@ -3063,6 +3068,10 @@
         {
           "position": "2",
           "work": "farm-or-die-book-2"
+        },
+        {
+          "position": "3",
+          "work": "farm-or-die-book-3"
         }
       ]
     },

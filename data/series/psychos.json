@@ -8983,9 +8983,18 @@
           "imported_at": "2026-08-02",
           "ref": "B0F7RV88CH",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0DJDJ4QZM?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+          "type": "audible-lookup"
         }
       ],
       "works": [
+        {
+          "position": "1-3",
+          "work": "c-s-lewis-space-trilogy"
+        },
         {
           "position": "1",
           "work": "out-of-the-silent-planet"

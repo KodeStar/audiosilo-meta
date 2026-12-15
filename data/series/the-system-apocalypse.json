@@ -105,6 +105,11 @@
           "imported_at": "2026-08-01",
           "ref": "B08W9L32JC",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://play.google.com/store/audiobooks/series?id=CNkyHAAAABg7zM",
+          "type": "store-listing"
         }
       ],
       "works": [
@@ -125,8 +130,12 @@
           "work": "adventures-in-clothing"
         },
         {
-          "position": "5",
+          "position": "6",
           "work": "blue-screens-of-death"
+        },
+        {
+          "position": "5",
+          "work": "questing-for-titles"
         }
       ]
     },
@@ -11411,6 +11420,32 @@
         {
           "position": "3",
           "work": "burning-city"
+        }
+      ]
+    },
+    "the-undying-magician": {
+      "id": "the-undying-magician",
+      "license": "CC0-1.0",
+      "name": "The Undying Magician",
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://www.penguinrandomhouse.com/series/UMA/the-undying-magician/",
+          "type": "store-listing"
+        }
+      ],
+      "works": [
+        {
+          "position": "1",
+          "work": "the-arcane-academy"
+        },
+        {
+          "position": "2",
+          "work": "kingdom-of-the-fallen"
+        },
+        {
+          "position": "3",
+          "work": "the-undying-caverns"
         }
       ]
     },

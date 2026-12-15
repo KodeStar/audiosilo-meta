@@ -14248,12 +14248,21 @@
           "imported_at": "2026-09-25",
           "ref": "B0CHFBXHNX",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0CHFBXHNX?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs",
+          "type": "audible-lookup"
         }
       ],
       "works": [
         {
           "position": "0.75",
           "work": "ignite-a-legacy-novella"
+        },
+        {
+          "position": "0.5",
+          "work": "point-of-origin-rebecca-yarros"
         },
         {
           "position": "1",
