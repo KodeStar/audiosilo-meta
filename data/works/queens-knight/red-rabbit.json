@@ -5555,10 +5555,6 @@
             {
               "asin": "B0BVGTFDWN",
               "region": "us"
-            },
-            {
-              "asin": "B0C4LSXHPG",
-              "region": "us"
             }
           ],
           "chapters": [
@@ -5603,16 +5599,33 @@
               "title": "End Credits"
             }
           ],
-          "cover_url": "https://m.media-amazon.com/images/I/815MEwh6QDL.jpg",
+          "cover_url": "https://m.media-amazon.com/images/I/815MEwh6QDL._SL2400_.jpg",
           "id": "full-cast-2023",
+          "isbn": [
+            "9781685088781"
+          ],
           "language": "en",
           "license": "CC0-1.0",
+          "links": {
+            "graphicaudio": "https://www.graphicaudio.net/red-rising-saga-1-red-rising-1-of-2.html"
+          },
           "narrators": [
-            "full-cast"
+            "alejandro-ruiz",
+            "andrew-colford",
+            "bradley-foster-smith",
+            "full-cast",
+            "ian-russell",
+            "jenna-sharpe",
+            "john-kielty",
+            "jon-vertullo",
+            "kay-eluvian",
+            "richard-rohan",
+            "stephanie-nemeth-parker",
+            "stewart-crank"
           ],
           "publisher": "Graphic Audio LLC",
-          "release_date": "2023",
-          "runtime_min": 952,
+          "release_date": "2023-04-03",
+          "runtime_min": 451,
           "sources": [
             {
               "imported_at": "2026-07-25",
@@ -5633,6 +5646,81 @@
               "imported_at": "2026-07-30",
               "ref": "B0C4LSXHPG",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0BVGTFDWN",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://www.graphicaudio.net/red-rising-saga-1-red-rising-1-of-2.html",
+              "type": "user"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0C4LSXHPG",
+              "type": "audible-lookup"
+            }
+          ],
+          "work": "red-rising"
+        },
+        "full-cast-2023-part-2": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0C4LSXHPG",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81vZVv3jIeL._SL2400_.jpg",
+          "id": "full-cast-2023-part-2",
+          "isbn": [
+            "9781685088804"
+          ],
+          "language": "en",
+          "license": "CC0-1.0",
+          "links": {
+            "graphicaudio": "https://www.graphicaudio.net/red-rising-saga-1-red-rising-2-of-2.html"
+          },
+          "narrators": [
+            "alejandro-ruiz",
+            "andrew-colford",
+            "andrew-james-spooner",
+            "full-cast",
+            "ian-russell",
+            "jenna-sharpe",
+            "john-kielty",
+            "jon-vertullo",
+            "kay-eluvian",
+            "richard-rohan",
+            "stephanie-nemeth-parker",
+            "stewart-crank"
+          ],
+          "publisher": "Graphic Audio LLC",
+          "release_date": "2023-05-17",
+          "runtime_min": 499,
+          "sources": [
+            {
+              "imported_at": "2026-07-25",
+              "ref": "B0C4LSXHPG",
+              "type": "audiosilo-books-import"
+            },
+            {
+              "imported_at": "2026-07-30",
+              "ref": "B0C4LSXHPG",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0C4LSXHPG",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://www.graphicaudio.net/red-rising-saga-1-red-rising-2-of-2.html",
+              "type": "user"
             }
           ],
           "work": "red-rising"
