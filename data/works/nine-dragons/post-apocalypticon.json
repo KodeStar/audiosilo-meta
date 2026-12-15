@@ -12452,6 +12452,62 @@
       ],
       "title": "Potion macabre"
     },
+    "potion-master": {
+      "added_at": "2026-12-15",
+      "authors": [
+        "solomon-ignis"
+      ],
+      "genres": [
+        "action-adventure",
+        "fantasy"
+      ],
+      "id": "potion-master",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "sierra-kline-2024": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0DKG2NB3W",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81jpvvO5-hL._SL2400_.jpg",
+          "id": "sierra-kline-2024",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "sierra-kline"
+          ],
+          "publisher": "Glowstone Publishing",
+          "release_date": "2024-11-14",
+          "runtime_min": 405,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://api.audible.com/1.0/catalog/products/B0DKG2NB3W?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+              "type": "store-listing"
+            }
+          ],
+          "work": "potion-master"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "https://api.audible.com/1.0/catalog/products/B0DKG2NB3W?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+          "type": "store-listing"
+        },
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B0DKG2NB3W",
+          "type": "audible-lookup"
+        }
+      ],
+      "title": "Potion Master"
+    },
     "potion-politics": {
       "added_at": "2026-08-01",
       "authors": [
