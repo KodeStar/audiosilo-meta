@@ -7630,6 +7630,9 @@
           ],
           "cover_url": "https://m.media-amazon.com/images/I/810CaEybZhL.jpg",
           "id": "mark-deakins-2012",
+          "isbn": [
+            "9780449014356"
+          ],
           "language": "en",
           "license": "CC0-1.0",
           "narrators": [
@@ -7653,6 +7656,11 @@
               "imported_at": "2026-10-09",
               "ref": "B079B7KBFY",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://www.penguinrandomhouse.com/books/219617/the-kill-order-by-james-dashner/audio/",
+              "type": "user"
             }
           ],
           "work": "the-kill-order"
@@ -7672,6 +7680,22 @@
             {
               "asin": "B00CZCACM2",
               "region": "uk"
+            },
+            {
+              "asin": "B00FQFLGKM",
+              "region": "au"
+            },
+            {
+              "asin": "B084GCSZBG",
+              "region": "es"
+            },
+            {
+              "asin": "B00CZCBKQY",
+              "region": "fr"
+            },
+            {
+              "asin": "B07DTBVC8Y",
+              "region": "jp"
             }
           ],
           "chapters": [
@@ -8046,6 +8070,26 @@
               "imported_at": "2026-10-09",
               "ref": "B00CZCACM2",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B00FQFLGKM",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B084GCSZBG",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B00CZCBKQY",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B07DTBVC8Y",
+              "type": "audible-lookup"
             }
           ],
           "work": "the-kill-order"
