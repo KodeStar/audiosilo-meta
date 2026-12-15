@@ -10773,10 +10773,6 @@
               "region": "us"
             },
             {
-              "asin": "B0D5DKK1VS",
-              "region": "us"
-            },
-            {
               "asin": "B0CTW8VB2S",
               "region": "uk"
             },
@@ -10860,10 +10856,16 @@
               "title": "Chapter 9"
             }
           ],
-          "cover_url": "https://m.media-amazon.com/images/I/81WwfNnEq7L.jpg",
+          "cover_url": "https://m.media-amazon.com/images/I/81WwfNnEq7L._SL2400_.jpg",
           "id": "andrew-james-spooner-2024",
+          "isbn": [
+            "9798890550804"
+          ],
           "language": "en",
           "license": "CC0-1.0",
+          "links": {
+            "graphicaudio": "https://www.graphicaudio.net/red-rising-saga-3-morning-star-1-of-2.html"
+          },
           "narrators": [
             "andrew-james-spooner",
             "andy-brownstein",
@@ -10876,17 +10878,10 @@
             "jon-vertullo",
             "kimberly-gilbert",
             "laura-c-harris",
-            "stewart-crank",
-            "jeff-baker",
-            "john-kielty",
-            "julie-ann-elliott",
-            "karen-novak",
-            "kay-eluvian",
-            "nhea-durousseau"
+            "stewart-crank"
           ],
           "publisher": "Graphic Audio LLC",
           "release_date": "2024-02-08",
-          "runtime_min": 629,
           "sources": [
             {
               "imported_at": "2026-07-30",
@@ -10942,6 +10937,143 @@
               "imported_at": "2026-11-18",
               "ref": "B0CTWBCS1V",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0CTWQ44B4",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://www.graphicaudio.net/red-rising-saga-3-morning-star-1-of-2.html",
+              "type": "user"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0D5DKK1VS",
+              "type": "audible-lookup"
+            }
+          ],
+          "work": "morning-star"
+        },
+        "andrew-james-spooner-2024-part-2": {
+          "abridged": false,
+          "added_at": "2026-12-15",
+          "asin": [
+            {
+              "asin": "B0D5DKK1VS",
+              "region": "us"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 43924,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 4576544,
+              "start_ms": 43924,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 3921502,
+              "start_ms": 4620468,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 4496219,
+              "start_ms": 8541970,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 4045566,
+              "start_ms": 13038189,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 4318261,
+              "start_ms": 17083755,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 3951920,
+              "start_ms": 21402016,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 3470709,
+              "start_ms": 25353936,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 3226528,
+              "start_ms": 28824645,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 3301204,
+              "start_ms": 32051173,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 2008001,
+              "start_ms": 35352377,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 145000,
+              "start_ms": 37360378,
+              "title": "End Credits"
+            },
+            {
+              "length_ms": 250774,
+              "start_ms": 37505378,
+              "title": "Trailer"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81vfxiiVXSL._SL2400_.jpg",
+          "id": "andrew-james-spooner-2024-part-2",
+          "isbn": [
+            "9798890552075"
+          ],
+          "language": "en",
+          "license": "CC0-1.0",
+          "links": {
+            "graphicaudio": "https://www.graphicaudio.net/red-rising-saga-3-morning-star-2-of-2.html"
+          },
+          "narrators": [
+            "andrew-james-spooner",
+            "andy-brownstein",
+            "full-cast",
+            "jeff-baker",
+            "jenna-sharpe",
+            "john-kielty",
+            "jon-vertullo",
+            "julie-ann-elliott",
+            "karen-novak",
+            "kay-eluvian",
+            "nhea-durousseau",
+            "stewart-crank"
+          ],
+          "publisher": "Graphic Audio LLC",
+          "release_date": "2024-05-29",
+          "runtime_min": 629,
+          "sources": [
+            {
+              "imported_at": "2026-08-02",
+              "ref": "B0D5DKK1VS",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0D5DKK1VS",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "https://www.graphicaudio.net/red-rising-saga-3-morning-star-2-of-2.html",
+              "type": "user"
             }
           ],
           "work": "morning-star"
