@@ -2873,6 +2873,43 @@
               "region": "br"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 3637591,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 3541786,
+              "start_ms": 3637591,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 3610424,
+              "start_ms": 7179377,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 3837654,
+              "start_ms": 10789801,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 3532335,
+              "start_ms": 14627455,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 3587854,
+              "start_ms": 18159790,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 2435958,
+              "start_ms": 21747644,
+              "title": "Chapter 7"
+            }
+          ],
           "cover_url": "https://m.media-amazon.com/images/I/91rnUD3vnQL.jpg",
           "id": "khristine-hvam-2026",
           "language": "en",
@@ -2882,7 +2919,7 @@
           ],
           "publisher": "Audible Studios",
           "release_date": "2026-12-15",
-          "runtime_min": 426,
+          "runtime_min": 402,
           "sources": [
             {
               "imported_at": "2026-10-22",
@@ -2922,6 +2959,11 @@
             {
               "imported_at": "2026-10-22",
               "ref": "B0HNR3JT28",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-17",
+              "ref": "B0HNRBFXFL",
               "type": "libex-import"
             }
           ],
