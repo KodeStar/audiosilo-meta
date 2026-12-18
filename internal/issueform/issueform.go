@@ -153,6 +153,11 @@ type Options struct {
 	// SeriesLookupLimit bounds those lookups per submission; 0 takes the
 	// importer's own default cap.
 	SeriesLookupLimit int
+	// ContentTypes is asked, on the two add forms (add-work, add-recording),
+	// what kind of product each submitted ASIN is; one listed as anything but a
+	// book is refused `invalid` (contenttype.go). nil is off, and every other
+	// template ignores it.
+	ContentTypes ContentTypeLookup
 }
 
 // recRef locates a recording by its work and recording slugs. It is the
@@ -178,6 +183,8 @@ type composer struct {
 	// IMPORT path alone (Options.SeriesLookup). nil is off.
 	seriesLookup      importer.SeriesPositionLookup
 	seriesLookupLimit int
+	// contentTypes is Options.ContentTypes, read by refuseNonBook. nil is off.
+	contentTypes ContentTypeLookup
 	// store is the write layer: composed records land as pack entries and
 	// nothing reaches disk until flush. Its reads are queued-write-first, so a
 	// submission that writes a work and then its first recording composes both
@@ -348,6 +355,7 @@ func process(opts Options) Result {
 
 		seriesLookup:      opts.SeriesLookup,
 		seriesLookupLimit: opts.SeriesLookupLimit,
+		contentTypes:      opts.ContentTypes,
 	}
 	// The artifact is opened only where it is the answer to a question the tree
 	// cannot answer, so a core run never touches it (see Options.WorksDB).

@@ -7,6 +7,7 @@
 //
 //	metaissue (--template <id> | --labels <json-array>) --body <file|-> [--data data] [--date YYYY-MM-DD]
 //	          [--profile all|core|community] [--works-db meta.sqlite] [--series-lookup]
+//	          [--content-check]
 //
 // --template is the issue-form template id (add-work, add-recording,
 // correct-data, correction-batch, characters, recaps, import; a leading "data:" is accepted so a
@@ -37,6 +38,12 @@
 // the SAME series. It is off by default because it reaches the network, and
 // best-effort when on - a libex outage leaves the warnings exactly as they were.
 // --series-lookup-limit caps the lookups per submission.
+//
+// --content-check applies to the two ADD forms (add-work, add-recording): each
+// submitted ASIN is looked up on the live libex service, and one whose listing
+// states a content type other than a book (a podcast episode, a periodical
+// issue) refuses the submission as invalid. A listing stating no type, an ASIN
+// libex does not hold and a libex outage all leave the verdict unchanged.
 //
 // It writes a machine-readable JSON result to stdout so the intake workflow can
 // branch on it:
@@ -79,7 +86,8 @@ func main() {
 	worksDB := flag.String("works-db", "", "path to a built meta.sqlite release artifact, used to verify a sidecar's work slug against the core catalogue (required under --profile community)")
 	seriesLookup := flag.Bool("series-lookup", false, "on an import submission, fill a series position the export did not state by looking the row's ASIN up on the live libex service")
 	seriesLookupLimit := flag.Int("series-lookup-limit", 0, "cap those lookups per submission, counting only the rows that need one (0 = the default cap)")
-	libexBase := flag.String("libex", importer.LibexBase, "libex base URL for --series-lookup")
+	contentCheck := flag.Bool("content-check", false, "on an add-work or add-recording submission, refuse an ASIN whose live libex listing is not a book (a podcast episode, a periodical issue)")
+	libexBase := flag.String("libex", importer.LibexBase, "libex base URL for --series-lookup and --content-check")
 	flag.Parse()
 
 	if *date != "" && !dateRE.MatchString(*date) {
@@ -140,12 +148,17 @@ func main() {
 	}
 	// Built here rather than inside issueform so the network client is the CLI's
 	// decision and the library keeps taking an interface (a test passes a map).
-	// It reaches the IMPORT template alone; every other form ignores it.
+	// The series lookup reaches the IMPORT template alone and the content check
+	// the two add forms alone, so one client serves both. Building it makes no
+	// request.
+	client := importer.NewLibexClient()
+	client.BaseURL = *libexBase
 	if *seriesLookup {
-		client := importer.NewLibexClient()
-		client.BaseURL = *libexBase
 		opts.SeriesLookup = client
 		opts.SeriesLookupLimit = *seriesLookupLimit
+	}
+	if *contentCheck {
+		opts.ContentTypes = client
 	}
 
 	emitResult(issueform.Process(opts))

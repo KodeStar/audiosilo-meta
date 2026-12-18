@@ -118,6 +118,9 @@ Two automations sit in front of the human review step. Neither bypasses it.
   `bot-intake` pull request on branch `intake/issue-<n>` crediting the submitter
   and naming the license layer; a submission that is a duplicate, needs a human,
   or is invalid is commented back on the issue instead (with a matching label).
+  An Add a work or Add a recording submission whose ASIN libex lists as anything
+  but a book (`SinglePartBook` or `MultiPartBook`, the sync lane's rule below),
+  such as a podcast episode, is invalid; a listing stating no type is not refused.
   The bot only *drafts* the change - it runs the same untrusted-data-only,
   no-fork-execution security model as the rest of CI (`intake.yml` treats the
   issue body and attachments strictly as data).

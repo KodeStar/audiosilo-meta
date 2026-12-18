@@ -81,5 +81,10 @@ func (c *composer) addRecording(s sections) {
 		}
 	}
 
+	// Asked once every local gate has passed, so a duplicate spends no lookup.
+	if c.refuseNonBook(asins) {
+		return
+	}
+
 	c.emitRecording(workSlug, work.Language, narratorSlugs, asins, isbns, publishers, s, sourceRef)
 }

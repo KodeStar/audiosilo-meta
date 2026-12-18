@@ -220,6 +220,12 @@ jobs:
         # outage leaves the warnings exactly as they are today, so it can never
         # fail an otherwise good submission.
         #
+        # --content-check reaches the two ADD forms alone. Each submitted ASIN is
+        # looked up on libex, and a listing whose content type is not a book (a
+        # podcast episode, meta#3582) refuses the submission as invalid. A listing
+        # stating no type, an ASIN libex does not hold and an outage leave the
+        # verdict as it was.
+        #
         # A called run (route.yml) routes on the label its caller applied
         # (CALL_TEMPLATE), since the payload's label set predates it.
         env:
@@ -230,7 +236,7 @@ jobs:
             LABELS="$(jq -cn --arg t "$CALL_TEMPLATE" '[$t]')"
           fi
           go run ./cmd/metaissue --labels "$LABELS" --body issue-body.md --data data --profile core \
-            --series-lookup > result.json || {
+            --series-lookup --content-check > result.json || {
             echo '{"status":"invalid","files":[],"messages":["metaissue failed to run"]}' > result.json
           }
           cat result.json

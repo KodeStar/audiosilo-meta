@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
-	"time"
 
 	"github.com/kodestar/audiosilo-meta/internal/titlerule"
 )
@@ -417,12 +416,8 @@ func (p *planner) reportSeriesPositionLookups() {
 // inside the planner, with no loop to be first in, and one pause per lookup is
 // what keeps a run polite at the service's own rate.
 func (c *LibexClient) SeriesRefs(ctx context.Context, asin string) ([]SeriesPosition, error) {
-	if c.Pause > 0 {
-		select {
-		case <-ctx.Done():
-			return nil, ctx.Err()
-		case <-time.After(c.Pause):
-		}
+	if err := c.pauseFirst(ctx); err != nil {
+		return nil, err
 	}
 	rec, err := c.fetchOne(ctx, asin)
 	if errors.Is(err, errLibexNotFound) {
