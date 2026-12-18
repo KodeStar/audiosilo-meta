@@ -152,6 +152,23 @@ func TestCreateRomanNumberedSeriesPrefix(t *testing.T) {
 	}
 }
 
+// After a one-word series name the letter is as often part of the name as a
+// volume: Striker's five books are all "Striker V: ...", at positions 1 to 5. Read
+// as volume 5, the third would key apart from another spelling of itself.
+func TestCreateRefusesARomanLetterThatNamesTheSeries(t *testing.T) {
+	const author = `{"name":"Richard Lahey"}`
+	const series = `{"name":"Striker","position":"3"}`
+	dataDir := t.TempDir()
+	first := libexRow{asin: "B0STRIKE03", title: "Striker V: In Memory", authors: author, series: series}
+	if sum := runLibexInto(t, dataDir, rows(first)); sum.NewWorks != 1 {
+		t.Fatalf("seed: %+v", sum)
+	}
+	duplicate := libexRow{asin: "B0STRIKE33", title: "Striker 3: In Memory", authors: author, series: series}
+	if sum := runLibexInto(t, dataDir, rows(duplicate)); sum.NewWorks != 0 || sum.SkippedDuplicateIdentity != 1 {
+		t.Errorf("book 3 of Striker should be refused as a duplicate: %+v", sum)
+	}
+}
+
 // Nor may it refuse a different AUTHOR's book of the same name: the author-nesting
 // rule is what separates two books that share a title.
 func TestCreateAcceptsTheSameTitleByAnotherAuthor(t *testing.T) {

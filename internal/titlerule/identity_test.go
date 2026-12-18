@@ -469,12 +469,16 @@ func TestWriterPolicyLeavesOutOnlyTheWordNumberedDivision(t *testing.T) {
 		{"Apocalypse Mission I: Chaos, War, and the Antichrist", "Apocalypse Mission", 1},
 		{"Hell Divers II: Ghosts", "Hell Divers", 0},
 		{"Hell Divers C: Captives", "Hell Divers", 0},
-		{"Amaranthe I - III: Omnibus", "Amaranthe", 0},
+		{"Hell Divers I - III: Omnibus", "Hell Divers", 0},
+		// After a one-word series name the letter is as often part of the name.
+		{"Striker V: In Memory", "Striker", 0},
+		{"Amaranthe V: Riven", "Amaranthe", 0},
+		{"SPQR V: Saturnalia", "SPQR", 0},
 		// After a roman head an opening numeral reads as a range, the pronoun too:
 		// withholding the reading is the safe side.
-		{"Necroscope V: I, Vampire", "Necroscope", 0},
+		{"Dead Hunger V: I, Vampire", "Dead Hunger", 0},
 		{"Marius' Mules I: The Invasion of Gaul and Marius' Mules II: The Belgae", "Marius' Mules", 0},
-		{"SPQR V: Saturnalia [SPQR V: Saturnalia]", "SPQR", 5},
+		{"Wild Cards V: Down and Dirty [Wild Cards V: Down and Dirty]", "Wild Cards", 5},
 	} {
 		got, ok := WriterPolicy.Volume(c.title, c.series)
 		switch {

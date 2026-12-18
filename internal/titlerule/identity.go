@@ -316,7 +316,10 @@ func (p VolumePolicy) volumeOf(residual, title, series string) (float64, bool) {
 // three digits, or a roman numeral of a single letter. A longer numeral ("Hell
 // Divers II: Ghosts") is a significant token that stays in the key, so the sequel
 // already keys apart from volume 1 and a reading would only add a veto to the
-// writers' positive test.
+// writers' positive test. The roman letter is read only after a series name of at
+// least minRomanHeadSeriesWords significant words: after one word it is as often
+// part of the name as a volume ("Striker V: In Memory" is book 3 of Striker,
+// "Malcolm X"), and a wrong reading keys the book apart from its other spellings.
 //
 // The rest of the title can say the number is not one volume, and then nothing is
 // read: a rest opening with another number continues a range ("Sternkreuzer
@@ -342,6 +345,9 @@ func numberedSeriesHead(title, series string) (float64, bool) {
 		return 0, false
 	}
 	roman := !isAllDigits(number)
+	if roman && CountSignificantWords(series) < minRomanHeadSeriesWords {
+		return 0, false
+	}
 	if !slices.Contains(seriesFormsOf(series).lowered, lowerFold(strings.TrimSpace(head[:i]))) {
 		return 0, false
 	}
@@ -353,6 +359,11 @@ func numberedSeriesHead(title, series string) (float64, bool) {
 	}
 	return float64(v), true
 }
+
+// minRomanHeadSeriesWords is the significant-word floor for a series name a
+// single-letter roman head is read after (numberedSeriesHead). It is the floor
+// pkg/check and internal/audit put on a series name read inside free text.
+const minRomanHeadSeriesWords = 2
 
 // headNumber is the volume a numbered series head's last word states, when the
 // identity key drops that word with the series name (segmentIsSeriesOnly keeps only
