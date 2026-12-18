@@ -9,11 +9,10 @@ import (
 
 // fileTagCredits are the labels a file's author and narrator tags carry for no
 // particular contributor that neither of the importer's tables lists: a tagger's
-// stand-ins ("Unknown Artist", "Multiple Narrators", "VA") and a production's
+// stand-ins ("Unknown Artist", "Multiple Voices", "VA") and a production's
 // label in the reader's place ("GraphicAudio [Dramatized Adaptation]").
 var fileTagCredits = []string{
-	"", "Various Readers", "Various Voices", "Multiple Narrators", "Multiple Readers",
-	"Multiple Voices", "Unknown Narrator", "Unknown Artist", "Unknown Author", "Anon",
+	"", "Various Voices", "Multiple Voices", "Unknown Narrator", "Unknown Artist", "Anon",
 	"Narrator", "Narrators", "None", "VA", "GraphicAudio", "GraphicAudio LLC",
 	"GraphicAudio Dramatized Adaptation", "GraphicAudio Dramatised Adaptation",
 	"Dramatized Adaptation", "Dramatised Adaptation", "Dramatization", "Dramatisation",

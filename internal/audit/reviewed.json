@@ -3148,6 +3148,24 @@
     "target": "tom-smith"
   },
   {
+    "decision": "assert",
+    "op": "merge-people",
+    "others": [
+      "multiple-narrators"
+    ],
+    "reason": "one statement: \"Multiple Narrators\" names no individual, the twin of \"Various Narrators\", which the collective credit table folds onto Various (meta#3193)",
+    "target": "various"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-people",
+    "others": [
+      "multiple-readers"
+    ],
+    "reason": "one statement: \"Multiple readers\" names no individual, the twin of \"Various Readers\", which the collective credit table folds onto Various (meta#3193)",
+    "target": "various"
+  },
+  {
     "decision": "reject",
     "op": "merge-people",
     "others": [

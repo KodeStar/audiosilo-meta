@@ -86,16 +86,19 @@
 # Nothing from the diff is ever executed here.
 #
 # EXIT STATUS answers "did a verdict happen", not "is the data good". A pass and
-# a flag both exit 0 - a flag is advisory, a human still reviews - while every
+# a flag both exit 0 - on a contributor's pull request a flag is advisory and a
+# human still reviews; on a bot's (sync-bot, librivox-lane) the bot does not
+# merge while it is flagged (PASS_NOTE and FLAG_LEAD below) - while every
 # operational skip (missing credential, missing CLI, transport error, timeout,
 # refusal, unparseable model output) writes its skip verdict and comment and
 # then exits NON-ZERO. A skip is a verification that did not happen, and
 # reporting it as a green check made this workflow vacuous: the CLI's npm
 # install silently stopped landing a runnable binary, every run posted "AI
 # verification skipped", and every one of them still reported PASS (diagnosed
-# on PR #2251, 2026-08-20). The check is advisory BY CONVENTION - it is not
-# branch-protected - so a red skip blocks no merge; it just stops the tick from
-# lying.
+# on PR #2251, 2026-08-20). The check is not branch-protected, so a red skip
+# blocks no maintainer's merge; it stops the tick from lying, and it does hold a
+# bot's own merge, since audiosilo-meta-sync requires the `verify` run (its
+# watcher.Required).
 set -uo pipefail
 
 CONTEXT_FILE="${1:?context file required}"

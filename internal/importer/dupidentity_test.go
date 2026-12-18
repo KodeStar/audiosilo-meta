@@ -127,6 +127,48 @@ func TestCreateNumberedSeriesPrefix(t *testing.T) {
 	}
 }
 
+// A single-letter roman numeral after the series name is dropped from the key the
+// same way, so "Hell Divers V: Captives" must not fold onto a "Captives" the
+// catalogue does not place at volume 5.
+func TestCreateRomanNumberedSeriesPrefix(t *testing.T) {
+	const author = `{"name":"Nicholas Sansbury Smith"}`
+	dataDir := t.TempDir()
+	first := libexRow{asin: "B0ROMAN001", title: "Captives", authors: author}
+	if sum := runLibexInto(t, dataDir, rows(first)); sum.NewWorks != 1 {
+		t.Fatalf("seed: %+v", sum)
+	}
+	sequel := libexRow{asin: "B0ROMAN005", title: "Hell Divers V: Captives", authors: author,
+		series: `{"name":"Hell Divers","position":"5"}`}
+	if sum := runLibexInto(t, dataDir, rows(sequel)); sum.NewWorks != 1 || sum.SkippedDuplicateIdentity != 0 {
+		t.Errorf("volume V should create its own work: %+v", sum)
+	}
+
+	dataDir = t.TempDir()
+	first.series = `{"name":"Hell Divers","position":"5"}`
+	runLibexInto(t, dataDir, rows(first))
+	duplicate := libexRow{asin: "B0ROMAN055", title: "Hell Divers V: Captives", authors: author, series: first.series}
+	if sum := runLibexInto(t, dataDir, rows(duplicate)); sum.NewWorks != 0 || sum.SkippedDuplicateIdentity != 1 {
+		t.Errorf("volume V placed at 5 should be refused as a duplicate: %+v", sum)
+	}
+}
+
+// After a one-word series name the letter is as often part of the name as a
+// volume: Striker's five books are all "Striker V: ...", at positions 1 to 5. Read
+// as volume 5, the third would key apart from another spelling of itself.
+func TestCreateRefusesARomanLetterThatNamesTheSeries(t *testing.T) {
+	const author = `{"name":"Richard Lahey"}`
+	const series = `{"name":"Striker","position":"3"}`
+	dataDir := t.TempDir()
+	first := libexRow{asin: "B0STRIKE03", title: "Striker V: In Memory", authors: author, series: series}
+	if sum := runLibexInto(t, dataDir, rows(first)); sum.NewWorks != 1 {
+		t.Fatalf("seed: %+v", sum)
+	}
+	duplicate := libexRow{asin: "B0STRIKE33", title: "Striker 3: In Memory", authors: author, series: series}
+	if sum := runLibexInto(t, dataDir, rows(duplicate)); sum.NewWorks != 0 || sum.SkippedDuplicateIdentity != 1 {
+		t.Errorf("book 3 of Striker should be refused as a duplicate: %+v", sum)
+	}
+}
+
 // Nor may it refuse a different AUTHOR's book of the same name: the author-nesting
 // rule is what separates two books that share a title.
 func TestCreateAcceptsTheSameTitleByAnotherAuthor(t *testing.T) {
