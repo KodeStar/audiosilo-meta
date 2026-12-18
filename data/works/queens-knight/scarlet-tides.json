@@ -10354,6 +10354,7 @@
           ],
           "publisher": "Podium Audio",
           "release_date": "2027-03-23",
+          "runtime_min": 881,
           "sources": [
             {
               "imported_at": "2026-12-15",
@@ -10399,6 +10400,11 @@
               "imported_at": "2026-12-15",
               "ref": "https://api.audible.com/1.0/catalog/products/B0HVT96SNP?response_groups=contributors%2Cseries%2Csku%2Cmedia%2Cproduct_attrs%2Cproduct_extended_attrs%2Cproduct_desc%2Cproduct_details&image_sizes=500%2C1000%2C2400",
               "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B0HVT8235Y",
+              "type": "libex-import"
             }
           ],
           "work": "scars-from-tomorrow"

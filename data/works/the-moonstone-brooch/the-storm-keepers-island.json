@@ -14713,6 +14713,14 @@
             {
               "asin": "B004EVFRX6",
               "region": "uk"
+            },
+            {
+              "asin": "B071RS9JRX",
+              "region": "ca"
+            },
+            {
+              "asin": "B004UW0RIY",
+              "region": "de"
             }
           ],
           "chapters": [
@@ -14741,6 +14749,78 @@
             {
               "imported_at": "2026-10-09",
               "ref": "B004EVFRX6",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071RS9JRX",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B004UW0RIY",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-story-of-a-fierce-bad-rabbit"
+        },
+        "peter-dyson-2017": {
+          "abridged": false,
+          "added_at": "2026-12-18",
+          "asin": [
+            {
+              "asin": "B071WDCWRQ",
+              "region": "us"
+            },
+            {
+              "asin": "B071FVCJCC",
+              "region": "ca"
+            },
+            {
+              "asin": "B071FVCRWF",
+              "region": "de"
+            },
+            {
+              "asin": "B071WDCMMH",
+              "region": "uk"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 140433,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81FlV6ffmcL.jpg",
+          "id": "peter-dyson-2017",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "peter-dyson"
+          ],
+          "publisher": "One Media iP LTD",
+          "release_date": "2017-08-18",
+          "runtime_min": 2,
+          "sources": [
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071WDCWRQ",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071FVCJCC",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071FVCRWF",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071WDCMMH",
               "type": "libex-import"
             }
           ],

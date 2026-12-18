@@ -5344,6 +5344,14 @@
             {
               "asin": "B07J5QNTWB",
               "region": "us"
+            },
+            {
+              "asin": "B07J45BY7J",
+              "region": "ca"
+            },
+            {
+              "asin": "B07J5NVS4F",
+              "region": "de"
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/81E9oh0GwoL.jpg",
@@ -5360,6 +5368,16 @@
             {
               "imported_at": "2026-08-02",
               "ref": "B07J5QNTWB",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B07J45BY7J",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B07J5NVS4F",
               "type": "libex-import"
             }
           ],
@@ -8436,6 +8454,283 @@
       "xref": {
         "goodreads": "5862870"
       }
+    },
+    "the-adventure-of-the-empty-house": {
+      "added_at": "2026-12-18",
+      "authors": [
+        "arthur-conan-doyle"
+      ],
+      "genres": [
+        "classics",
+        "literary-fiction",
+        "mystery"
+      ],
+      "id": "the-adventure-of-the-empty-house",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "carol-phillips-2019": {
+          "abridged": false,
+          "added_at": "2026-12-18",
+          "asin": [
+            {
+              "asin": "3990856146",
+              "region": "us"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 2127550,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 2531996,
+              "start_ms": 2127550,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 636040,
+              "start_ms": 4659546,
+              "title": "Chapter 3"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81abSdgSZ1L.jpg",
+          "id": "carol-phillips-2019",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "carol-phillips"
+          ],
+          "publisher": "British Literature Audiobooks",
+          "release_date": "2019-04-10",
+          "runtime_min": 88,
+          "sources": [
+            {
+              "imported_at": "2026-12-18",
+              "ref": "3990856146",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-adventure-of-the-empty-house"
+        },
+        "sam-kusi-2024": {
+          "abridged": false,
+          "added_at": "2026-12-18",
+          "asin": [
+            {
+              "asin": "B0CKFBXXJM",
+              "region": "fr"
+            },
+            {
+              "asin": "B0CKFC8GC4",
+              "region": "jp"
+            },
+            {
+              "asin": "B0CKF853KF",
+              "region": "in"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 36454,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 120209,
+              "start_ms": 36454,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 120465,
+              "start_ms": 156663,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 123623,
+              "start_ms": 277128,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 120906,
+              "start_ms": 400751,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 122763,
+              "start_ms": 521657,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 121347,
+              "start_ms": 644420,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 121742,
+              "start_ms": 765767,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 121161,
+              "start_ms": 887509,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 120209,
+              "start_ms": 1008670,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 123297,
+              "start_ms": 1128879,
+              "title": "Chapter 11"
+            },
+            {
+              "length_ms": 121719,
+              "start_ms": 1252176,
+              "title": "Chapter 12"
+            },
+            {
+              "length_ms": 122206,
+              "start_ms": 1373895,
+              "title": "Chapter 13"
+            },
+            {
+              "length_ms": 122369,
+              "start_ms": 1496101,
+              "title": "Chapter 14"
+            },
+            {
+              "length_ms": 123251,
+              "start_ms": 1618470,
+              "title": "Chapter 15"
+            },
+            {
+              "length_ms": 122090,
+              "start_ms": 1741721,
+              "title": "Chapter 16"
+            },
+            {
+              "length_ms": 120790,
+              "start_ms": 1863811,
+              "title": "Chapter 17"
+            },
+            {
+              "length_ms": 121138,
+              "start_ms": 1984601,
+              "title": "Chapter 18"
+            },
+            {
+              "length_ms": 121045,
+              "start_ms": 2105739,
+              "title": "Chapter 19"
+            },
+            {
+              "length_ms": 120697,
+              "start_ms": 2226784,
+              "title": "Chapter 20"
+            },
+            {
+              "length_ms": 120209,
+              "start_ms": 2347481,
+              "title": "Chapter 21"
+            },
+            {
+              "length_ms": 120279,
+              "start_ms": 2467690,
+              "title": "Chapter 22"
+            },
+            {
+              "length_ms": 120813,
+              "start_ms": 2587969,
+              "title": "Chapter 23"
+            },
+            {
+              "length_ms": 122160,
+              "start_ms": 2708782,
+              "title": "Chapter 24"
+            },
+            {
+              "length_ms": 120766,
+              "start_ms": 2830942,
+              "title": "Chapter 25"
+            },
+            {
+              "length_ms": 121835,
+              "start_ms": 2951708,
+              "title": "Chapter 26"
+            },
+            {
+              "length_ms": 120209,
+              "start_ms": 3073543,
+              "title": "Chapter 27"
+            },
+            {
+              "length_ms": 120209,
+              "start_ms": 3193752,
+              "title": "Chapter 28"
+            },
+            {
+              "length_ms": 122044,
+              "start_ms": 3313961,
+              "title": "Chapter 29"
+            },
+            {
+              "length_ms": 122485,
+              "start_ms": 3436005,
+              "title": "Chapter 30"
+            },
+            {
+              "length_ms": 95061,
+              "start_ms": 3558490,
+              "title": "Chapter 31"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/71Vs-uDn-tL.jpg",
+          "id": "sam-kusi-2024",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "sam-kusi"
+          ],
+          "publisher": "Ignatius Audiobooks",
+          "release_date": "2024-03-01",
+          "runtime_min": 60,
+          "sources": [
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B0CKFBXXJM",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B0CKFC8GC4",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B0CKF853KF",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-adventure-of-the-empty-house"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-18",
+          "ref": "B0CKFBXXJM",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-18",
+          "ref": "B0CKF853KF",
+          "type": "libex-import"
+        }
+      ],
+      "title": "The Adventure of the Empty House"
     },
     "the-adventure-of-the-greenbrier-ghost": {
       "added_at": "2026-07-29",
