@@ -1784,6 +1784,14 @@
             {
               "asin": "B004EA4TPY",
               "region": "uk"
+            },
+            {
+              "asin": "B071HFMNHS",
+              "region": "ca"
+            },
+            {
+              "asin": "B004UVVRWU",
+              "region": "de"
             }
           ],
           "chapters": [
@@ -1812,6 +1820,78 @@
             {
               "imported_at": "2026-10-09",
               "ref": "B004EA4TPY",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071HFMNHS",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B004UVVRWU",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-story-of-miss-moppet"
+        },
+        "peter-dyson-2017": {
+          "abridged": false,
+          "added_at": "2026-12-18",
+          "asin": [
+            {
+              "asin": "B071FVCR2Y",
+              "region": "us"
+            },
+            {
+              "asin": "B071JG72KH",
+              "region": "ca"
+            },
+            {
+              "asin": "B071JG7QF4",
+              "region": "de"
+            },
+            {
+              "asin": "B071WDCQKP",
+              "region": "uk"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 159520,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/61PTdmcnuQL.jpg",
+          "id": "peter-dyson-2017",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "peter-dyson"
+          ],
+          "publisher": "One Media iP LTD",
+          "release_date": "2017-08-18",
+          "runtime_min": 2,
+          "sources": [
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071FVCR2Y",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071JG72KH",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071JG7QF4",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B071WDCQKP",
               "type": "libex-import"
             }
           ],
