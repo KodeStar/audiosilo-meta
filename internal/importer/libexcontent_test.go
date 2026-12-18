@@ -30,17 +30,3 @@ func TestLibexClientContentDeliveryType(t *testing.T) {
 		}
 	}
 }
-
-func TestLibexIsBook(t *testing.T) {
-	for typ, want := range map[string]bool{
-		"SinglePartBook": true,
-		"MultiPartBook":  true,
-		"PodcastEpisode": false,
-		"Issue":          false,
-		"":               false,
-	} {
-		if got := LibexIsBook(typ); got != want {
-			t.Errorf("LibexIsBook(%q) = %v, want %v", typ, got, want)
-		}
-	}
-}

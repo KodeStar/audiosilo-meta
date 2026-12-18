@@ -149,17 +149,16 @@ func main() {
 	// Built here rather than inside issueform so the network client is the CLI's
 	// decision and the library keeps taking an interface (a test passes a map).
 	// The series lookup reaches the IMPORT template alone and the content check
-	// the two add forms alone, so one client serves both.
-	if *seriesLookup || *contentCheck {
-		client := importer.NewLibexClient()
-		client.BaseURL = *libexBase
-		if *seriesLookup {
-			opts.SeriesLookup = client
-			opts.SeriesLookupLimit = *seriesLookupLimit
-		}
-		if *contentCheck {
-			opts.ContentTypes = client
-		}
+	// the two add forms alone, so one client serves both. Building it makes no
+	// request.
+	client := importer.NewLibexClient()
+	client.BaseURL = *libexBase
+	if *seriesLookup {
+		opts.SeriesLookup = client
+		opts.SeriesLookupLimit = *seriesLookupLimit
+	}
+	if *contentCheck {
+		opts.ContentTypes = client
 	}
 
 	emitResult(issueform.Process(opts))
