@@ -307,17 +307,22 @@ func (p VolumePolicy) volumeOf(residual, title, series string) (float64, bool) {
 }
 
 // numberedSeriesHead reads the volume of a title whose main title (MainTitle) is a
-// spelling of series followed by a number of one to three digits: "The OP MC 2: The
-// God of Winning" is volume 2 of The OP MC. Clean drops that whole prefix from the
-// identity key, so no marker tier sees the number. Forms are compared through
-// lowerFold, as SeriesRefIn compares them, and a number long enough to be a year
-// (numbersAreIdentity) is not a volume.
+// spelling of series followed by a number: "The OP MC 2: The God of Winning" is
+// volume 2 of The OP MC, and "Hell Divers V: Captives" volume 5 of Hell Divers.
+// Clean drops that whole prefix from the identity key, so no marker tier sees the
+// number. Forms are compared through lowerFold, as SeriesRefIn compares them.
+//
+// The number is one the key drops along with the series name (headNumber): one to
+// three digits, or a roman numeral of a single letter. A longer numeral ("Hell
+// Divers II: Ghosts") is a significant token that stays in the key, so the sequel
+// already keys apart from volume 1 and a reading would only add a veto to the
+// writers' positive test.
 //
 // The rest of the title can say the number is not one volume, and then nothing is
-// read: a rest opening with a digit continues a range ("Sternkreuzer Proxima 13 -
-// 15"), one numbering its own divisions names what a set collects ("Multiple Love 2:
-// Books 4-6"), and one numbering the series again names a second volume ("Z-Risen 1:
-// Outbreak and Z-Risen 2: Outcasts").
+// read: a rest opening with another number continues a range ("Sternkreuzer
+// Proxima 13 - 15", "Amaranthe I - III"), one numbering its own divisions names what
+// a set collects ("Multiple Love 2: Books 4-6"), and one numbering the series again
+// names a second volume ("Z-Risen 1: Outbreak and Z-Risen 2: Outcasts").
 func numberedSeriesHead(title, series string) (float64, bool) {
 	if series == "" {
 		return 0, false
@@ -328,28 +333,70 @@ func numberedSeriesHead(title, series string) (float64, bool) {
 	}
 	head, rest := strings.TrimSpace(title[:cut]), strings.TrimLeft(title[cut:], " :-")
 	i := strings.LastIndexByte(head, ' ')
-	number := head[i+1:]
-	if i < 1 || !isAllDigits(number) || numbersAreIdentity(number) {
+	if i < 1 {
 		return 0, false
 	}
+	number := head[i+1:]
+	v, ok := headNumber(number)
+	if !ok {
+		return 0, false
+	}
+	roman := !isAllDigits(number)
 	if !slices.Contains(seriesFormsOf(series).lowered, lowerFold(strings.TrimSpace(head[:i]))) {
 		return 0, false
 	}
-	if (rest != "" && rest[0] >= '0' && rest[0] <= '9') || len(divisionSequenceOf(rest)) > 0 {
+	if _, more := leadingNumber(rest, roman); more || len(divisionSequenceOf(rest)) > 0 {
 		return 0, false
 	}
-	v, _ := strconv.Atoi(number) // at most three ASCII digits
-	if numbersAnotherVolume(rest, series, v) {
+	if numbersAnotherVolume(rest, series, v, roman) {
 		return 0, false
 	}
 	return float64(v), true
 }
 
+// headNumber is the volume a numbered series head's last word states, when the
+// identity key drops that word with the series name (segmentIsSeriesOnly keeps only
+// a significantToken): one to three digits, since a number long enough to be a year
+// (numbersAreIdentity) is not a volume, or a single-letter roman numeral (I, V, X).
+func headNumber(word string) (int, bool) {
+	if isAllDigits(word) {
+		if numbersAreIdentity(word) {
+			return 0, false
+		}
+		n, _ := strconv.Atoi(word) // at most three ASCII digits
+		return n, true
+	}
+	if significantToken(strings.ToLower(word)) {
+		return 0, false
+	}
+	v, ok := romanValue(word)
+	return int(v), ok
+}
+
+// leadingNumber is the number s opens with: its digits, or with roman set, a whole
+// word romanValue reads ("III: Omnibus"). A roman numeral is read only after a roman
+// head, where it continues the head's own numbering: after "The OP MC 2:" an opening
+// "I" is the pronoun.
+func leadingNumber(s string, roman bool) (int, bool) {
+	digits := s[:len(s)-len(strings.TrimLeft(s, "0123456789"))]
+	if digits != "" {
+		n, _ := strconv.Atoi(digits) // too long to parse is still a number
+		return n, true
+	}
+	word := s[:len(s)-len(strings.TrimLeft(s, "IVXivx"))]
+	if !roman || word == "" || !boundedAt(s, 0, len(word)) {
+		return 0, false
+	}
+	v, ok := romanValue(word)
+	return int(v), ok
+}
+
 // numbersAnotherVolume reports whether s spells series, at word boundaries, followed
-// by a number other than v. The series again with the same number, or with none, is a translated
+// by a number (leadingNumber, roman numerals read when the head's number was one)
+// other than v. The series again with the same number, or with none, is a translated
 // edition's subtitle ("Outsphere 4: Ordres et Chaos [Outsphere 4: Order and Chaos]",
 // "The Witch Queen 1: The Witch Queen. Entfesselte Magie"), not a second volume.
-func numbersAnotherVolume(s, series string, v int) bool {
+func numbersAnotherVolume(s, series string, v int, roman bool) bool {
 	ls := lowerFold(s)
 	for _, form := range seriesFormsOf(series).lowered {
 		for rest := ls; ; {
@@ -359,8 +406,7 @@ func numbersAnotherVolume(s, series string, v int) bool {
 			}
 			bounded := boundedAt(rest, i, i+len(form))
 			rest = rest[i+len(form)+1:]
-			digits := rest[:len(rest)-len(strings.TrimLeft(rest, "0123456789"))]
-			if n, err := strconv.Atoi(digits); bounded && err == nil && n != v {
+			if n, ok := leadingNumber(rest, roman); bounded && ok && n != v {
 				return true
 			}
 		}

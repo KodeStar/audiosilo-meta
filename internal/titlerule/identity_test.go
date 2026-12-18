@@ -461,6 +461,20 @@ func TestWriterPolicyLeavesOutOnlyTheWordNumberedDivision(t *testing.T) {
 		{"The Witch Queen 1: The Witch Queen. Entfesselte Magie", "The Witch Queen", 1},
 		{"Outsphere 4: Ordres et Chaos [Outsphere 4: Order and Chaos]", "Outsphere", 4},
 		{"Ark 2: The Dark 5", "Ark", 2},
+		{"The OP MC 2: I Am the God of Winning", "The OP MC", 2},
+		// A single-letter roman numeral is dropped from the key with the series name,
+		// so it is read as the digits are; a longer one stays in the key and is not.
+		{"Hell Divers V: Captives", "Hell Divers", 5},
+		{"Marius’ Mules X: Fields of Mars", "Marius' Mules", 10},
+		{"Apocalypse Mission I: Chaos, War, and the Antichrist", "Apocalypse Mission", 1},
+		{"Hell Divers II: Ghosts", "Hell Divers", 0},
+		{"Hell Divers C: Captives", "Hell Divers", 0},
+		{"Amaranthe I - III: Omnibus", "Amaranthe", 0},
+		// After a roman head an opening numeral reads as a range, the pronoun too:
+		// withholding the reading is the safe side.
+		{"Necroscope V: I, Vampire", "Necroscope", 0},
+		{"Marius' Mules I: The Invasion of Gaul and Marius' Mules II: The Belgae", "Marius' Mules", 0},
+		{"SPQR V: Saturnalia [SPQR V: Saturnalia]", "SPQR", 5},
 	} {
 		got, ok := WriterPolicy.Volume(c.title, c.series)
 		switch {
