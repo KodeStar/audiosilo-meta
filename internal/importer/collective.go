@@ -88,15 +88,34 @@ import "github.com/kodestar/audiosilo-meta/internal/creditvocab"
 //     anonymous-authorship convention this table already folds in five other
 //     spellings.
 //
+// Three file-tag stand-ins were added on a later maintainer decision (#3193),
+// measured through libex's search on 2026-12-18 (exact whole-name credits; the
+// search is not the dump, so these counts are books it returned, not dump
+// totals) and against the catalogue:
+//
+//   - "multiple narrators" (48 books) folds onto Various: it is the twin of
+//     "various narrators", and it is co-credited beside the named readers of an
+//     ensemble reading ("Multiple Narrators | Laurence Kennedy | Maggie Mash" on
+//     Ann Granger's mysteries), the "diverse" reading exactly. The catalogue's
+//     one record of it ("multiple-narrators", 8 recordings) was merged onto
+//     `various` by an asserted merge-people in internal/audit/reviewed.json, so
+//     the catalogue stays clean.
+//   - "various readers" (1 book, B00D3OK9B0, beside its three named readers)
+//     folds onto Various for the same reason; the catalogue holds no record of it.
+//   - "unknown author" (4 in the dump, 7 books in the search: The Book of
+//     Jasher, Cinderella, a Beeton miscellany) folds onto Unknown. Unlike
+//     "anonymous guest" below it is no person declining a name: it says who
+//     wrote the text is not known, Unknown's statement. No record of it exists.
+//
 // Deliberately NOT folded, each a judgment call worth restating:
 //
 //   - "n.n. n.n." (7), the bare "divers" (6), "unbekannt" (1), "desconocido"
-//     (1), and the QUALIFIED forms ("unknown author" 4, "anonymous guest" 5).
-//     The first four are further spellings of statements this list already
-//     holds and were not in the measured proposal; the qualified forms are a
-//     different claim - "an anonymous guest" is a person the publisher declined
-//     to name on one book, not the anonymous-authorship convention. Both groups
-//     are one-line additions if a maintainer wants them.
+//     (1), and the QUALIFIED form "anonymous guest" (5). The first four are
+//     further spellings of statements this list already holds and were not in
+//     the measured proposal; the qualified form is a different claim - "an
+//     anonymous guest" is a person the publisher declined to name on one book,
+//     not the anonymous-authorship convention. Both are one-line additions if a
+//     maintainer wants them.
 //   - the German "anonym", which the approved proposal listed but the dump does
 //     not carry at all (0 credits). Every entry below is a form the dump really
 //     contains, and a zero-count entry would invert exactly the evidence bar the

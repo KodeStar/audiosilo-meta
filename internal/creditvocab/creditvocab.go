@@ -59,6 +59,10 @@ var Collective = map[string]string{
 	"diversos narradores": "Various", // 18 - Spanish
 	"various performers":  "Various", // 8
 	"diverse diverse":     "Various", // 3
+	// The next two are counted through libex's search (2026-12-18, exact
+	// whole-name credits), not the dump; see collective.go's header.
+	"multiple narrators": "Various", // 48 books - beside named narrators ("Multiple Narrators | Laurence Kennedy")
+	"various readers":    "Various", // 1 book (B00D3OK9B0) - the twin of "various narrators"
 
 	// ------------------------------------------------------------------
 	// Bucket 1: collective statements -> Anonymous.
@@ -89,6 +93,7 @@ var Collective = map[string]string{
 	"autore sconosciuto":    "Unknown", // 14 - Italian
 	"autor desconocido":     "Unknown", // 8 - Spanish
 	"narrateur inconnu":     "Unknown", // 7 - French
+	"unknown author":        "Unknown", // 4 in the dump, 7 books in libex's search - The Book of Jasher, Cinderella
 }
 
 // Placeholders are the whole-name booking placeholders (in foldCredit form) the

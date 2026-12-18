@@ -67,6 +67,9 @@ func collectiveCases() []collectiveCase {
 		{"Diversos Narradores", "Various", "various"},
 		{"Various Performers", "Various", "various"},
 		{"Diverse Diverse", "Various", "various"},
+		// File-tag stand-ins measured later (#3193).
+		{"Multiple Narrators", "Various", "various"},
+		{"Various Readers", "Various", "various"},
 
 		// Bucket 1 -> Anonymous.
 		{"Anonymous", "Anonymous", "anonymous"},
@@ -89,6 +92,7 @@ func collectiveCases() []collectiveCase {
 		{"Autore Sconosciuto", "Unknown", "unknown"},
 		{"Narratore Sconosciuto", "Unknown", "unknown"},
 		{"Autor Desconocido", "Unknown", "unknown"},
+		{"Unknown Author", "Unknown", "unknown"},
 	}
 }
 
