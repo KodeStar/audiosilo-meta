@@ -56,10 +56,6 @@ func (c *composer) addRecording(s sections) {
 	if dup {
 		return
 	}
-	// Asked after the dedup, so a duplicate spends no lookup.
-	if c.refuseNonBook(asins) {
-		return
-	}
 	publishers := c.parsePublishers(s.get(fRecPublishers), s.get(fRecPublisher))
 	if c.failed() {
 		return
@@ -83,6 +79,11 @@ func (c *composer) addRecording(s sections) {
 			c.failDuplicate(ref, matchedByNarrators(asins), "a recording with these narrators already exists at %s", c.recLocation(ref))
 			return
 		}
+	}
+
+	// Asked once every local gate has passed, so a duplicate spends no lookup.
+	if c.refuseNonBook(asins) {
+		return
 	}
 
 	c.emitRecording(workSlug, work.Language, narratorSlugs, asins, isbns, publishers, s, sourceRef)

@@ -34,7 +34,7 @@ type ContentTypeLookup interface {
 // else's free service.
 const contentTypeLookupCap = 10
 
-// contentTypeLookupBudget bounds the whole check. A libex outage then costs a
+// contentTypeLookupBudget bounds the whole check, so a slow libex costs a
 // submission this long at most and leaves the verdict as it would have been.
 const contentTypeLookupBudget = 2 * time.Minute
 
@@ -46,7 +46,8 @@ var deliveryTypeRE = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9]{0,39}$`)
 // refuseNonBook looks each distinct submitted ASIN up and fails the submission
 // `invalid` on the first one whose listing states a type that is not a book.
 // It reports whether it refused. Off (nil lookup), a lookup error and an
-// unstated type all leave the compose as it was.
+// unstated type all leave the compose as it was; the first error ends the check,
+// since an outage fails every ASIN alike and each lookup can wait out a timeout.
 func (c *composer) refuseNonBook(asins []outASIN) bool {
 	if c.contentTypes == nil || len(asins) == 0 {
 		return false
@@ -63,7 +64,10 @@ func (c *composer) refuseNonBook(asins []outASIN) bool {
 		}
 		asked[a.ASIN] = true
 		t, err := c.contentTypes.ContentDeliveryType(ctx, a.ASIN)
-		if err != nil || t == "" || importer.LibexIsBook(t) {
+		if err != nil {
+			return false
+		}
+		if t == "" || importer.LibexIsBook(t) {
 			continue
 		}
 		kind := "a non-book product"

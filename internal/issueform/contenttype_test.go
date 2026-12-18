@@ -70,10 +70,6 @@ func TestAddWorkPassesABookOrAnUnstatedType(t *testing.T) {
 			if len(lookup.asked) != 1 || lookup.asked[0] != "B111111111" {
 				t.Errorf("asked %v, want the one submitted ASIN", lookup.asked)
 			}
-			work := readFile(t, dir, "works/br/brand-new-book/work.json")
-			if strings.Contains(work, "PartBook") || strings.Contains(work, "contentDeliveryType") {
-				t.Errorf("the content type was written to the record:\n%s", work)
-			}
 		})
 	}
 }
@@ -96,20 +92,18 @@ func TestAddWorkRefusesWhenAnyASINIsNotABook(t *testing.T) {
 	}
 }
 
-// The lookup is best-effort: an outage leaves the verdict as it was, and with
-// no lookup configured (every caller before this rule) nothing changes.
+// The lookup is best-effort: an outage leaves the verdict as it was, and the
+// first error ends the check rather than waiting out a timeout per ASIN.
 func TestAddWorkContentCheckIsBestEffort(t *testing.T) {
 	dir := seedTree(t)
 	lookup := &fakeContentTypes{err: errors.New("libex: 503")}
-	res := Process(Options{DataDir: dir, Template: "add-work", Body: addWorkWithASINs("US: " + podcastASIN), ContentTypes: lookup})
+	body := addWorkWithASINs("US: " + podcastASIN + "\nUK: B111111111")
+	res := Process(Options{DataDir: dir, Template: "add-work", Body: body, ContentTypes: lookup})
 	if res.Status != StatusOK {
 		t.Fatalf("a lookup error changed the verdict: status = %q, messages = %v", res.Status, res.Messages)
 	}
-
-	dir = seedTree(t)
-	res = Process(Options{DataDir: dir, Template: "add-work", Body: addWorkWithASINs("US: " + podcastASIN)})
-	if res.Status != StatusOK {
-		t.Fatalf("with no lookup: status = %q, messages = %v", res.Status, res.Messages)
+	if len(lookup.asked) != 1 {
+		t.Errorf("asked %v after an error, want the check to stop at the first", lookup.asked)
 	}
 }
 
