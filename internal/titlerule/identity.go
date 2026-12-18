@@ -383,8 +383,11 @@ func leadingNumber(s string, roman bool) (int, bool) {
 		n, _ := strconv.Atoi(digits) // too long to parse is still a number
 		return n, true
 	}
+	if !roman {
+		return 0, false
+	}
 	word := s[:len(s)-len(strings.TrimLeft(s, "IVXivx"))]
-	if !roman || word == "" || !boundedAt(s, 0, len(word)) {
+	if word == "" || !boundedAt(s, 0, len(word)) {
 		return 0, false
 	}
 	v, ok := romanValue(word)
