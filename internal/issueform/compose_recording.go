@@ -56,6 +56,10 @@ func (c *composer) addRecording(s sections) {
 	if dup {
 		return
 	}
+	// Asked after the dedup, so a duplicate spends no lookup.
+	if c.refuseNonBook(asins) {
+		return
+	}
 	publishers := c.parsePublishers(s.get(fRecPublishers), s.get(fRecPublisher))
 	if c.failed() {
 		return

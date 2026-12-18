@@ -94,6 +94,10 @@ func (c *composer) addWork(s sections) {
 	if dup {
 		return
 	}
+	// Asked after the dedup, so a duplicate spends no lookup.
+	if c.refuseNonBook(asins) {
+		return
+	}
 	// Parsed here rather than inside emitRecording so a refusal lands before any
 	// record is composed - the verdict is about the form, not about half a work.
 	publishers := c.parsePublishers(s.get(fRecPublishers), s.get(fRecPublisher))
