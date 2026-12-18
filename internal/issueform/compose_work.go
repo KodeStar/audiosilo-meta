@@ -101,6 +101,11 @@ func (c *composer) addWork(s sections) {
 		return
 	}
 
+	// A retailer page title's " | <author>" suffix goes first, so the series
+	// context, the gates and the slug all read the title the book actually has
+	// (dupidentity.go's stripAuthorSuffix).
+	title = c.stripAuthorSuffix(title, authorNames)
+
 	// The two title-side gates, before the slug is derived from the title
 	// (dupidentity.go). Order is most-specific-first:
 	//

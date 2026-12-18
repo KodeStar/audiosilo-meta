@@ -24,6 +24,10 @@ import (
 // this way, mostly from the bulk waves, and the audit that measured them is the
 // reason these gates exist.
 //
+// Before any of them, a title ending in " | <one of the submitted authors>" (a
+// store's page title pasted whole) loses that suffix (stripAuthorSuffix), so every
+// gate and the slug read the book's own title.
+//
 // The three additions, in the order addWork applies them, all over ONE derivation of
 // the submitted title's context (titleContext, resolved once):
 //
@@ -258,6 +262,22 @@ var decorationRefusals = map[string]decorationOutcome{
 	// is the honest one, so it stands.
 	titlerule.RefuseUnnamedPart: {},
 	titlerule.RefuseCutsRange:   {},
+}
+
+// stripAuthorSuffix is the AUTHOR-SUFFIX strip, which runs before the three gates:
+// a title ending in " | <name>", where name is one of the SUBMITTED authors
+// (titlerule.StripAuthorSuffix), is composed without it. It is a retailer page
+// title pasted whole ("Scramble For The Skies: The 2nd Space Race | Namrata
+// Goswami"), and kept it would put the author's name into the work's title and
+// slug, past every gate that compares either. A pipe followed by anything else is
+// part of the title and stays.
+func (c *composer) stripAuthorSuffix(title string, authorNames []string) string {
+	cleaned, ok := titlerule.StripAuthorSuffix(title, authorNames)
+	if !ok {
+		return title
+	}
+	c.note("Title %q ends in its author's name, as a store's page title does - composed as %q", title, cleaned)
+	return cleaned
 }
 
 // checkDecoratedTitle applies gate 2. It returns the context with ctx.title set to

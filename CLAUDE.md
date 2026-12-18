@@ -143,8 +143,9 @@ of that campaign and is in the gate (three layers over one rule -
 `titlerule.IdentityTitleKey`, the normalized work identity):
 
 - the intake bot refuses a submission whose work the catalogue already holds under
-  a differently-spelled title, and strips a retailer-decorated title at compose
-  time (`internal/issueform/dupidentity.go`);
+  a differently-spelled title, and strips a retailer-decorated title (and a store
+  page title's " | <submitted author>" suffix) at compose time
+  (`internal/issueform/dupidentity.go`);
 - the bulk importer's CREATE path skips such a row rather than minting a sibling
   work - counted, warned and written to the `--conflicts` worklist
   (`internal/importer/dupidentity.go`); nothing merges automatically, because a
