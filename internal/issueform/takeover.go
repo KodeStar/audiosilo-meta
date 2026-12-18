@@ -199,9 +199,7 @@ func (c *composer) outsideTakeover(s sections, t *takeover) (unapplied []string,
 	if stated := abridgedFromForm(s.get(fRecAbridged)); stated != nil && *stated != rec.Abridged {
 		unapplied = append(unapplied, fRecAbridged)
 	}
-	// Read as addWork reads it: a store page title's " | <author>" is not a
-	// different title.
-	title, _ := titlerule.StripAuthorSuffix(s.get(fWorkTitle), splitNames(s.get(fWorkAuthors)))
+	title, _ := formWorkTitle(s)
 	return unapplied, title != "" && titleKey(title, formSeriesName(s)) != titleKey(c.works[t.ref.Work].Title, "")
 }
 

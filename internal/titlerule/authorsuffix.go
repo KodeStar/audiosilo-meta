@@ -36,17 +36,14 @@ func StripAuthorSuffix(title string, authors []string) (string, bool) {
 		return title, false
 	}
 	before, after := title[:i], title[i+1:]
-	if strings.TrimRightFunc(before, unicode.IsSpace) == before || strings.TrimLeftFunc(after, unicode.IsSpace) == after {
-		return title, false
-	}
-	head := strings.TrimSpace(before)
-	name := strings.TrimSpace(after)
-	if head == "" || name == "" {
+	head := strings.TrimRightFunc(before, unicode.IsSpace)
+	name := strings.TrimLeftFunc(after, unicode.IsSpace)
+	if head == before || name == after || strings.TrimSpace(head) == "" {
 		return title, false
 	}
 	for _, a := range authors {
 		if sameAuthorName(name, a) {
-			return head, true
+			return strings.TrimSpace(head), true
 		}
 	}
 	return title, false

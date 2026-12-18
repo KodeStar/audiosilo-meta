@@ -48,7 +48,7 @@ func (c *composer) addWork(s sections) {
 		return
 	}
 
-	title := s.get(fWorkTitle)
+	title, strippedAuthor := formWorkTitle(s)
 	if title == "" {
 		c.fail(StatusInvalid, "Title is required")
 		return
@@ -101,10 +101,9 @@ func (c *composer) addWork(s sections) {
 		return
 	}
 
-	// A retailer page title's " | <author>" suffix goes first, so the series
-	// context, the gates and the slug all read the title the book actually has
-	// (dupidentity.go's stripAuthorSuffix).
-	title = c.stripAuthorSuffix(title, authorNames)
+	if strippedAuthor {
+		c.note("Title %q ends in its author's name, as a store's page title does - composed as %q", s.get(fWorkTitle), title)
+	}
 
 	// The two title-side gates, before the slug is derived from the title
 	// (dupidentity.go). Order is most-specific-first:
@@ -656,7 +655,16 @@ func (c *composer) formSeriesRow(s sections) *importer.SeriesRow {
 		return slug
 	}
 	lang, _ := normalizeLanguage(s.get(fWorkLanguage)) // an invalid one is refused before any lookup
-	return importer.SeriesRowFor(splitNames(s.get(fWorkAuthors)), []string{s.get(fWorkTitle), s.get(fWorkSubtitle)}, s.get(fRecPublisher), lang, slugOf)
+	title, _ := formWorkTitle(s)
+	return importer.SeriesRowFor(splitNames(s.get(fWorkAuthors)), []string{title, s.get(fWorkSubtitle)}, s.get(fRecPublisher), lang, slugOf)
+}
+
+// formWorkTitle is the form's title as every reader of it takes it: without a
+// store page title's trailing " | <submitted author>" (titlerule.StripAuthorSuffix),
+// so the gates, the slug, the series row and the takeover's comparison all read the
+// book's own title. stripped reports the removal, for addWork's note.
+func formWorkTitle(s sections) (title string, stripped bool) {
+	return titlerule.StripAuthorSuffix(s.get(fWorkTitle), splitNames(s.get(fWorkAuthors)))
 }
 
 // formSeriesName is the form's series name as every series lookup reads it: with

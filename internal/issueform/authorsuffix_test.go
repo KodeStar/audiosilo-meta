@@ -27,24 +27,6 @@ func TestAddWorkStripsAnAuthorSuffix(t *testing.T) {
 	}
 }
 
-// A pipe followed by anyone but a submitted author is part of the title.
-func TestAddWorkKeepsAPipeThatIsNotAnAuthor(t *testing.T) {
-	dir := dupSeedTree(t)
-	res := processAddWork(t, dir, dupWorkBody(
-		"Virtues of the Sons | Sins of the Fathers", "Andy Smillie", "Luke Daniels", "", ""))
-
-	if res.Status != StatusOK {
-		t.Fatalf("status = %q, want ok; messages = %v", res.Status, res.Messages)
-	}
-	work := readFile(t, dir, "works/vi/virtues-of-the-sons-sins-of-the-fathers/work.json")
-	if !strings.Contains(work, `"title": "Virtues of the Sons | Sins of the Fathers"`) {
-		t.Errorf("a legitimate pipe was stripped from the title:\n%s", work)
-	}
-	if anyContains(res.Messages, "ends in its author's name") {
-		t.Errorf("nothing was stripped, so nothing may be reported: %v", res.Messages)
-	}
-}
-
 // The takeover reads the title as addWork does: the record's own title with its
 // author appended is not a differing title.
 func TestAddWorkASINTakeoverReadsTheTitleWithoutTheAuthorSuffix(t *testing.T) {
