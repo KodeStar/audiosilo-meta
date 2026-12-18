@@ -12,8 +12,7 @@ import (
 // stand-ins ("Unknown Artist", "Multiple Voices", "VA") and a production's
 // label in the reader's place ("GraphicAudio [Dramatized Adaptation]").
 var fileTagCredits = []string{
-	"", "Various Voices", "Multiple Readers",
-	"Multiple Voices", "Unknown Narrator", "Unknown Artist", "Anon",
+	"", "Various Voices", "Multiple Voices", "Unknown Narrator", "Unknown Artist", "Anon",
 	"Narrator", "Narrators", "None", "VA", "GraphicAudio", "GraphicAudio LLC",
 	"GraphicAudio Dramatized Adaptation", "GraphicAudio Dramatised Adaptation",
 	"Dramatized Adaptation", "Dramatised Adaptation", "Dramatization", "Dramatisation",

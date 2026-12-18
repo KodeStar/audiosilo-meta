@@ -59,10 +59,11 @@ var Collective = map[string]string{
 	"diversos narradores": "Various", // 18 - Spanish
 	"various performers":  "Various", // 8
 	"diverse diverse":     "Various", // 3
-	// The next two are counted through libex's search (2026-12-18, exact
+	// The next three are counted through libex's search (2026-12-18, exact
 	// whole-name credits), not the dump; see collective.go's header.
 	"multiple narrators": "Various", // 48 books - beside named narrators ("Multiple Narrators | Laurence Kennedy")
 	"various readers":    "Various", // 1 book (B00D3OK9B0) - the twin of "various narrators"
+	"multiple readers":   "Various", // 1 book (B002VA9PJY) - the twin of "various readers"
 
 	// ------------------------------------------------------------------
 	// Bucket 1: collective statements -> Anonymous.

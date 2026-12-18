@@ -70,6 +70,7 @@ func collectiveCases() []collectiveCase {
 		// File-tag stand-ins measured later (#3193).
 		{"Multiple Narrators", "Various", "various"},
 		{"Various Readers", "Various", "various"},
+		{"Multiple Readers", "Various", "various"},
 
 		// Bucket 1 -> Anonymous.
 		{"Anonymous", "Anonymous", "anonymous"},

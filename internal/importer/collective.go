@@ -88,7 +88,7 @@ import "github.com/kodestar/audiosilo-meta/internal/creditvocab"
 //     anonymous-authorship convention this table already folds in five other
 //     spellings.
 //
-// Three file-tag stand-ins were added on a later maintainer decision (#3193),
+// Four file-tag stand-ins were added on a later maintainer decision (#3193),
 // measured through libex's search on 2026-12-18 (exact whole-name credits; the
 // search is not the dump, so these counts are books it returned, not dump
 // totals) and against the catalogue:
@@ -102,6 +102,10 @@ import "github.com/kodestar/audiosilo-meta/internal/creditvocab"
 //     the catalogue stays clean.
 //   - "various readers" (1 book, B00D3OK9B0, beside its three named readers)
 //     folds onto Various for the same reason; the catalogue holds no record of it.
+//   - "multiple readers" (1 book, B002VA9PJY, Michael Moore's Will They Ever
+//     Trust Us Again?, its only reader credit) is the same statement again and
+//     folds onto Various. The catalogue's one record of it ("multiple-readers",
+//     1 recording) was merged onto `various` the same way.
 //   - "unknown author" (4 in the dump, 7 books in the search: The Book of
 //     Jasher, Cinderella, a Beeton miscellany) folds onto Unknown. Unlike
 //     "anonymous guest" below it is no person declining a name: it says who
