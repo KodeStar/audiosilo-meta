@@ -199,7 +199,7 @@ func (c *composer) outsideTakeover(s sections, t *takeover) (unapplied []string,
 	if stated := abridgedFromForm(s.get(fRecAbridged)); stated != nil && *stated != rec.Abridged {
 		unapplied = append(unapplied, fRecAbridged)
 	}
-	title := s.get(fWorkTitle)
+	title, _ := formWorkTitle(s)
 	return unapplied, title != "" && titleKey(title, formSeriesName(s)) != titleKey(c.works[t.ref.Work].Title, "")
 }
 

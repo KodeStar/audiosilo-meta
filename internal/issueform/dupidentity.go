@@ -24,6 +24,9 @@ import (
 // this way, mostly from the bulk waves, and the audit that measured them is the
 // reason these gates exist.
 //
+// Every gate reads the title without a trailing " | <submitted author>" (a store's
+// page title pasted whole), which formWorkTitle removes before any of them.
+//
 // The three additions, in the order addWork applies them, all over ONE derivation of
 // the submitted title's context (titleContext, resolved once):
 //
