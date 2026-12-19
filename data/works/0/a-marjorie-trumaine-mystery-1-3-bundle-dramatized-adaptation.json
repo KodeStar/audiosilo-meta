@@ -1494,14 +1494,90 @@
       "authors": [
         "martin-walker"
       ],
+      "genres": [
+        "cozy-mystery",
+        "food-cooking",
+        "mystery",
+        "police-procedural"
+      ],
       "id": "a-market-tale",
       "language": "en",
       "license": "CC0-1.0",
+      "recordings": {
+        "matt-haynes-2026": {
+          "abridged": false,
+          "added_at": "2026-12-19",
+          "asin": [
+            {
+              "asin": "B0HSRDNJPB",
+              "region": "us"
+            },
+            {
+              "asin": "B0HSR9G3FZ",
+              "region": "jp"
+            },
+            {
+              "asin": "B0HSR8JTBL",
+              "region": "br"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 19573,
+              "start_ms": 0,
+              "title": "A Market Tale: A Bruno, Chief of Police Story of the French Countryside: Intro"
+            },
+            {
+              "length_ms": 3365337,
+              "start_ms": 19573,
+              "title": "A Market Tale: A Bruno, Chief of Police Story of the French Countryside"
+            },
+            {
+              "length_ms": 41748,
+              "start_ms": 3384910,
+              "title": "Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/61ZUG+bZKOL.jpg",
+          "id": "matt-haynes-2026",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "matt-haynes"
+          ],
+          "publisher": "Random House Audio",
+          "release_date": "2026-12-15",
+          "runtime_min": 56,
+          "sources": [
+            {
+              "imported_at": "2026-12-19",
+              "ref": "B0HSRDNJPB",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-19",
+              "ref": "B0HSR9G3FZ",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-19",
+              "ref": "B0HSR8JTBL",
+              "type": "libex-import"
+            }
+          ],
+          "work": "a-market-tale"
+        }
+      },
       "sources": [
         {
           "imported_at": "2026-07-25",
           "ref": "https://www.goodreads.com/book/show/23663243-a-market-tale",
           "type": "community"
+        },
+        {
+          "imported_at": "2026-12-19",
+          "ref": "B0HSRDNJPB",
+          "type": "libex-import"
         }
       ],
       "title": "A Market Tale",
