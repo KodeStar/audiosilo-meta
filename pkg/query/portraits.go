@@ -16,6 +16,10 @@ const portraitsSchemaVersion = 15
 // table's columns and reads no row.
 const portraitsShapeSQL = `SELECT person_id, style, url FROM person_portraits LIMIT 0`
 
+// personPortraitsSQL reads one person's rows, a primary-key lookup
+// (TestServeLookupsAreIndexed).
+const personPortraitsSQL = `SELECT style, url FROM person_portraits WHERE person_id=?`
+
 // hasPortraits reports whether the artifact carries the person_portraits table.
 func (s *DB) hasPortraits() bool { return s.schemaVersion >= portraitsSchemaVersion }
 
@@ -26,7 +30,7 @@ func (s *DB) personPortraits(personID string) (*model.PersonPortraits, error) {
 	if !s.hasPortraits() {
 		return nil, nil
 	}
-	rows, err := s.db.Query(`SELECT style, url FROM person_portraits WHERE person_id=?`, personID)
+	rows, err := s.db.Query(personPortraitsSQL, personID)
 	if err != nil {
 		return nil, err
 	}
