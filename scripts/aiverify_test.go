@@ -1217,8 +1217,10 @@ func runAIVerifyPostStep(t *testing.T, contextText, comment, verdict, key string
 // CLI's "Context limit reached" error result, exit 1), `trace429` (a stack
 // trace's ":429:" on stderr, exit 1), `api429` (the CLI's "API Error: 429 {...}"
 // with no other limit words, exit 1), `usagereached` (the CLI's "Claude AI usage
-// limit reached|<epoch>" error result, exit 1) or `status429` (an error result
-// whose only 429 is its api_error_status, exit 1). It appends one
+// limit reached|<epoch>" error result, exit 1), `status429` (an error result
+// whose only 429 is its api_error_status, exit 1), `hourlimit` (the CLI's
+// "5-hour limit reached ∙ resets 3pm" error result, exit 1) or `weeklyreached`
+// (the CLI's "Weekly limit reached" error result, exit 1). It appends one
 // `<token>|<fallback variable>` line per call to $OUTDIR/tokens.txt
 // (aiVerifyRun.tokens), so a test reads which token reached the CLI and that
 // the fallback variable did not.
@@ -1254,6 +1256,12 @@ usagereached)
   exit 1 ;;
 status429)
   printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"API Error: request rejected","api_error_status":429}'
+  exit 1 ;;
+hourlimit)
+  printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"5-hour limit reached ∙ resets 3pm"}'
+  exit 1 ;;
+weeklyreached)
+  printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"Weekly limit reached"}'
   exit 1 ;;
 *) printf '%s' "$pass" ;;
 esac
@@ -1298,6 +1306,14 @@ func TestAIVerifySubscriptionFallback(t *testing.T) {
 			want:       []string{"AI verification: passed", retried}},
 		{name: "an api_error_status of 429 is a usage limit",
 			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=status429"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried}},
+		{name: "the CLI's 5-hour limit reached is a usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=hourlimit"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried}},
+		{name: "the CLI's Weekly limit reached is a usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=weeklyreached"},
 			wantTokens: []string{primary, fallback},
 			want:       []string{"AI verification: passed", retried}},
 		{name: "the primary answers",
