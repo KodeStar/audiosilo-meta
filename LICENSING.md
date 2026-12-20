@@ -145,7 +145,9 @@ repository:
   [fanart.tv](https://fanart.tv). The URL is a reference and travels with the
   CC0 record; the image itself is **not** part of the CC0 data and is not
   licensed by this project - its licence is set by fanart.tv, and anyone
-  displaying it follows fanart.tv's terms.
+  displaying it follows fanart.tv's terms. The URLs are written only by
+  `cmd/metaportraits` from fanart.tv's own feed, and a portrait fanart.tv
+  removes is removed here by the next run.
 - **Publisher blurbs and marketing descriptions** are copyrighted and are not
   accepted. A book's description, if present, must be **community-written in the
   contributor's own words**. Pasting a publisher or retailer synopsis will be

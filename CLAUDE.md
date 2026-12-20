@@ -708,7 +708,9 @@ it, `pkg/check` and every writer now refuse it loudly.
   tombstone whose survivor is this record (one `Redirects.Live` lookup), because
   fanart.tv keeps the slug a file was uploaded under after a merge-people fold
   retires it (and that fold fills the survivor's missing styles from the loser's,
-  URLs unchanged). metabuild writes `person_portraits`
+  URLs unchanged). The only writer is `cmd/metaportraits` (fanart.tv's feed,
+  batches of about 100 people per pull request; it skips and reports an id no
+  record holds, never creating one); metabuild writes `person_portraits`
   (schema_version 15) and `GET /people/{id}` returns `portraits`.
 - **series** - an entry in the series family: name + ordered works with **string**
   positions ("1", "2.5") including omnibus ranges ("1-3.5"); no two works may
@@ -888,6 +890,7 @@ keep this index in step (one line per topic).
   - `cmd/metaextract`
   - `cmd/metascan`
   - `cmd/metaimport`
+  - `cmd/metaportraits`
   - `cmd/metaissue`
   - `cmd/metamigrate`
   - `cmd/metaremediate`
@@ -903,6 +906,7 @@ keep this index in step (one line per topic).
   - `pkg/extract`
   - `pkg/scan`
   - `internal/importer`
+  - `internal/portraits`
   - `internal/creditvocab`
   - `internal/issueform`
   - `internal/format`
