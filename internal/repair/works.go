@@ -413,15 +413,15 @@ func fillStrings(into, from entry, fields ...string) []mergedFacts {
 // and only where the merged work states nothing, with the print-ISBN list unioned. A
 // recorded value is never replaced: two records of one book that disagree about a
 // QID are a fact somebody has to look at, not one to overwrite.
-func fillXref(merged, lw entry) []mergedFacts { return fillMembers(merged, lw, "xref") }
+func fillXref(merged, lw entry) []mergedFacts { return fillMembers(merged, lw, "xref", "isbn") }
 
 // fillMembers fills the merged record's object field from a loser's, member by
 // member and only where the merged record states nothing (fillXref's rule, which
 // a person's portraits share: the survivor's own portrait of a style wins, and the
 // loser's fills a style it lacks, its URL keeping the slug it was uploaded under -
 // which pkg/check accepts once the fold tombstones that slug onto the survivor).
-// Under xref, the print-ISBN list is unioned.
-func fillMembers(merged, lw entry, field string) []mergedFacts {
+// A member named in unionLists is a string list, unioned rather than filled.
+func fillMembers(merged, lw entry, field string, unionLists ...string) []mergedFacts {
 	src, ok := lw[field]
 	if !ok {
 		return nil
@@ -438,8 +438,8 @@ func fillMembers(merged, lw entry, field string) []mergedFacts {
 	}
 	var lost []mergedFacts
 	for _, k := range rawentry.SortedKeys(from) {
-		if field == "xref" && k == "isbn" {
-			rawentry.SetListOrDrop(into, "isbn", rawentry.AppendUnique(into.Strs("isbn"), from.Strs("isbn")))
+		if slices.Contains(unionLists, k) {
+			rawentry.SetListOrDrop(into, k, rawentry.AppendUnique(into.Strs(k), from.Strs(k)))
 			continue
 		}
 		if !into.Has(k) {

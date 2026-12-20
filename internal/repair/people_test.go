@@ -1,6 +1,7 @@
 package repair
 
 import (
+	"maps"
 	"slices"
 	"strings"
 	"testing"
@@ -292,7 +293,7 @@ func TestMergePeopleCarriesTheLosersPortraits(t *testing.T) {
 	}
 	got := rawentry.DecodeOr[map[string]string](tx.people.puts["james-a-hunter"]["portraits"])
 	want := map[string]string{"flat": url("flat", "james-a-hunter"), "painted": url("painted", "james-hunter")}
-	if len(got) != len(want) || got["flat"] != want["flat"] || got["painted"] != want["painted"] {
+	if !maps.Equal(got, want) {
 		t.Errorf("portraits = %v, want %v", got, want)
 	}
 	if !slices.ContainsFunc(tx.notes, func(n string) bool {
