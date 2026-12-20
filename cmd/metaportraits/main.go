@@ -34,7 +34,7 @@ func run(args []string) int {
 	data := fs.String("data", "data", "path to the data directory")
 	profileName := fs.String("profile", pack.ProfileCore.String(), pack.ProfileFlagUsage)
 	fromFile := fs.String("from-file", "", "read one saved feed response instead of fetching the feed (no --state)")
-	since := fs.Int64("since", 0, "read the feed from this unix time (overrides --state)")
+	since := fs.Int64("since", 0, "read the feed from this unix time (overrides --state; 0 = the whole feed)")
 	statePath := fs.String("state", "", "a JSON file holding where the next run starts; read, and written after a successful run")
 	limit := fs.Int("limit-people", 0, "change at most this many people in one run (0 = no cap)")
 	dryRun := fs.Bool("dry-run", false, "report what would change without writing anything")
@@ -55,6 +55,14 @@ func run(args []string) int {
 		fmt.Fprintln(os.Stderr, "metaportraits: --limit-people must not be negative")
 		return 2
 	}
+	if *since < 0 {
+		fmt.Fprintln(os.Stderr, "metaportraits: --since must not be negative")
+		return 2
+	}
+	// --since 0 is the feed's full sync, so whether it was GIVEN is the question,
+	// not whether it is non-zero.
+	sinceSet := false
+	fs.Visit(func(f *flag.Flag) { sinceSet = sinceSet || f.Name == "since" })
 
 	var src portraits.Source
 	var start portraits.State
@@ -83,7 +91,7 @@ func run(args []string) int {
 				return 1
 			}
 		}
-		if *since > 0 {
+		if sinceSet {
 			start = portraits.State{Date: *since}
 		}
 	}
@@ -115,7 +123,7 @@ func printSummary(sum portraits.Summary, next portraits.State, dryRun bool) {
 	if dryRun {
 		verb = "would change"
 	}
-	fmt.Printf("metaportraits: %s %d people (%d styles set, %d styles removed) from %d feed rows; %d ids skipped\n",
+	fmt.Printf("metaportraits: %s %d people (%d styles set, %d styles removed) from %d feed rows; %d rows skipped\n",
 		verb, len(sum.PeopleChanged), sum.StylesSet, sum.StylesRemoved, sum.Rows, len(sum.Skipped))
 	for _, s := range sum.Skipped {
 		fmt.Printf("  skipped %s (%q, %s): %s\n", s.ID, s.Name, s.Style, s.Reason)
