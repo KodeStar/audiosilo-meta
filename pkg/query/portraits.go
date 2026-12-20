@@ -30,16 +30,8 @@ func (s *DB) personPortraits(personID string) (*model.PersonPortraits, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer func() { _ = rows.Close() }()
 	var out model.PersonPortraits
-	for rows.Next() {
-		var style, url string
-		if err := rows.Scan(&style, &url); err != nil {
-			return nil, err
-		}
-		out.Set(style, url)
-	}
-	if err := rows.Err(); err != nil {
+	if _, err := scanPairs(rows, func(style, url string) bool { return out.Set(style, url) }); err != nil {
 		return nil, err
 	}
 	if out.Empty() {
