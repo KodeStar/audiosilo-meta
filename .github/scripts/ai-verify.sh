@@ -76,7 +76,8 @@
 #      error on the primary is reported as it is. With only the fallback set it
 #      is simply the token. The log says which subscription ("primary" or
 #      "fallback") answered, and the comment of a run on the fallback says so;
-#      neither ever holds any token text. The CLI only ever sees the one token
+#      neither ever holds any token text (skip() redacts any credential a
+#      transport's error text echoes). The CLI only ever sees the one token
 #      it runs on, as CLAUDE_CODE_OAUTH_TOKEN. Which one answered is not part
 #      of the reuse key (ai-verify-reuse.sh hashes the inputs and the scripts
 #      only): the two subscriptions run the same model on the same prompt.
@@ -143,7 +144,14 @@ MAX_CONFIRM_BYTES=40000  # outer cap on each part of the confirmation evidence (
 # skip's and a verdict's alike.
 FALLBACK_NOTE=""
 skip() {
-  local reason="$1"
+  local reason="$1" secret
+  # A reason can quote a transport's own error text (the CLI's stderr, an API
+  # error message), and the comment is posted on the pull request, where
+  # GitHub's log masking does not reach: no credential's text gets there,
+  # whatever the transport echoed.
+  for secret in "${CLAUDE_CODE_OAUTH_TOKEN:-}" "${CLAUDE_CODE_OAUTH_TOKEN_FALLBACK:-}" "${ANTHROPIC_API_KEY:-}"; do
+    [ -z "$secret" ] || reason="${reason//"$secret"/[redacted]}"
+  done
   printf '{"verdict":"skip","findings":[]}\n' > "$VERDICT_OUT"
   {
     echo "### AI verification skipped"
