@@ -1,9 +1,9 @@
 package model
 
 import (
+	"fmt"
 	"iter"
 	"regexp"
-	"strings"
 )
 
 // portraits.go is the PORTRAIT vocabulary: the illustration styles a person's
@@ -117,26 +117,52 @@ func (p *PersonPortraits) Empty() bool {
 
 // PortraitURLPattern is the URL shape, byte for byte person.schema.json's
 // $defs/portrait_url pattern (TestPortraitURLPatternMatchesSchema pins the two):
-// the style directory, the person slug the image was uploaded under, and
+// the style directory and the person slug the image was uploaded under (the two
+// capture groups ParsePortraitURL reads), and
 // fanart.tv's 8-hex content version, which changes whenever the image does so a
 // cache never serves a replaced portrait.
-const PortraitURLPattern = `^https://assets\.fanart\.tv/people/(flat|painted|engraved)/[a-z0-9]+(?:-[a-z0-9]+)*\.webp\?v=[0-9a-f]{8}$`
+const PortraitURLPattern = `^https://assets\.fanart\.tv/people/(flat|painted|engraved)/([a-z0-9]+(?:-[a-z0-9]+)*)\.webp\?v=[0-9a-f]{8}$`
 
 var portraitURL = regexp.MustCompile(PortraitURLPattern)
-
-// portraitPrefix is the fixed head of every portrait URL, before the style.
-const portraitPrefix = "https://assets.fanart.tv/people/"
 
 // ParsePortraitURL splits a portrait URL into the style and the person slug its
 // path names, and reports whether it has the shape at all. The slug is the one
 // the image was UPLOADED under: fanart.tv never renames a file, so after a merge
-// retires that slug the URL keeps it (pkg/check's checkPortraits accepts a slug
-// that redirects to the record).
+// retires that slug the URL keeps it (PortraitURLProblems accepts a slug that
+// redirects to the record).
 func ParsePortraitURL(url string) (style, slug string, ok bool) {
-	if !portraitURL.MatchString(url) {
+	m := portraitURL.FindStringSubmatch(url)
+	if m == nil {
 		return "", "", false
 	}
-	style, file, _ := strings.Cut(strings.TrimPrefix(url, portraitPrefix), "/")
-	slug, _, _ = strings.Cut(file, ".webp?")
-	return style, slug, true
+	return m[1], m[2], true
+}
+
+// PortraitURLProblems is the ONE rule relating a portrait URL to the record it
+// sits on, read by pkg/check (which reports each problem) and internal/portraits
+// (which skips a feed row that has one), so the writer never writes what the
+// check refuses. ok is false when url is off the pattern, which is the schema's
+// to report. Otherwise each problem is a phrase following the URL:
+//
+//   - the style directory in the URL is the key it sits under, so a flat key
+//     never shows a painted image;
+//   - the slug in the URL resolves to record id: the id itself, or a people
+//     tombstone whose survivor it is. fanart.tv files a portrait under the slug it
+//     was uploaded for and never renames it, so after a merge-people fold retires
+//     that slug the survivor carries the loser's URL unchanged. Chains are
+//     collapsed as the table is written and refused as it is read, so that is ONE
+//     lookup (Redirects.Live), exactly the one metaserve answers a retired
+//     /people/{slug} with.
+func PortraitURLProblems(style, url, id string, reds Redirects) (problems []string, ok bool) {
+	urlStyle, slug, ok := ParsePortraitURL(url)
+	if !ok {
+		return nil, false
+	}
+	if urlStyle != style {
+		problems = append(problems, fmt.Sprintf("is a %s portrait", urlStyle))
+	}
+	if reds.Live(RedirectPeople, slug) != id {
+		problems = append(problems, fmt.Sprintf("names person %q, which is neither %q nor a slug redirected to it", slug, id))
+	}
+	return problems, true
 }

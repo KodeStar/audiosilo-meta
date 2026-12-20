@@ -98,7 +98,7 @@
   "$defs": {
     "portrait_url": {
       "type": "string",
-      "pattern": "^https://assets\\.fanart\\.tv/people/(flat|painted|engraved)/[a-z0-9]+(?:-[a-z0-9]+)*\\.webp\\?v=[0-9a-f]{8}$"
+      "pattern": "^https://assets\\.fanart\\.tv/people/(flat|painted|engraved)/([a-z0-9]+(?:-[a-z0-9]+)*)\\.webp\\?v=[0-9a-f]{8}$"
     }
   }
 }

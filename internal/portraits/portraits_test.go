@@ -3,6 +3,7 @@ package portraits
 import (
 	"context"
 	"encoding/json"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -98,8 +99,6 @@ func (p *pages) Page(_ context.Context, date int64, cursor string) (Page, error)
 
 func one(rows ...Row) *pages { return &pages{byCursor: map[string]Page{"": {People: rows}}} }
 
-func cursor(s string) *string { return &s }
-
 func runOK(t *testing.T, data string, src Source, start State, opts Options) (Summary, State) {
 	t.Helper()
 	opts.DataDir, opts.Profile = data, pack.ProfileCore
@@ -183,7 +182,7 @@ func TestRunFollowsRedirectsAndSkipsUnknownIDs(t *testing.T) {
 		reasons = append(reasons, s.ID+": "+s.Reason)
 	}
 	for _, want := range []string{"nobody-here: no such person", `unknown style "sketch"`, "is a painted portrait",
-		`names person "stephen-baxter", not "neil-gaiman"`, "approved without a url"} {
+		`names person "stephen-baxter", which is neither "neil-gaiman"`, "approved without a url"} {
 		if !slices.ContainsFunc(reasons, func(r string) bool { return strings.Contains(r, want) }) {
 			t.Errorf("skipped %q, want one naming %q", reasons, want)
 		}
@@ -203,28 +202,16 @@ func TestRunIsIdempotent(t *testing.T) {
 	if len(sum.PeopleChanged) != 0 || sum.StylesSet != 0 || sum.StylesRemoved != 0 || len(sum.Files) != 0 {
 		t.Errorf("a re-run changed something: %+v", sum)
 	}
-	if after := testpack.Snapshot(t, data); !mapsEqual(before, after) {
+	if after := testpack.Snapshot(t, data); !maps.Equal(before, after) {
 		t.Error("a re-run rewrote the tree")
 	}
-}
-
-func mapsEqual(a, b map[string]string) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for k, v := range a {
-		if b[k] != v {
-			return false
-		}
-	}
-	return true
 }
 
 func TestRunPagesTheCursorAndResumesAtTheLimit(t *testing.T) {
 	data := seed(t)
 	src := &pages{byCursor: map[string]Page{
-		"":   {People: []Row{approved("neil-gaiman", "flat", 10), approved("neil-gaiman", "painted", 11)}, NextCursor: cursor("c2")},
-		"c2": {People: []Row{approved("stephen-baxter", "flat", 12), approved("terry-pratchett", "painted", 13)}, NextCursor: cursor("c3")},
+		"":   {People: []Row{approved("neil-gaiman", "flat", 10), approved("neil-gaiman", "painted", 11)}, NextCursor: "c2"},
+		"c2": {People: []Row{approved("stephen-baxter", "flat", 12), approved("terry-pratchett", "painted", 13)}, NextCursor: "c3"},
 		"c3": {People: []Row{approved("terry-pratchett", "engraved", 14)}},
 	}}
 
@@ -264,7 +251,7 @@ func TestRunDryRunWritesNothing(t *testing.T) {
 	if !slices.Equal(sum.PeopleChanged, []string{"neil-gaiman"}) || len(sum.Files) != 0 {
 		t.Errorf("dry run summary = %+v", sum)
 	}
-	if after := testpack.Snapshot(t, data); !mapsEqual(before, after) {
+	if after := testpack.Snapshot(t, data); !maps.Equal(before, after) {
 		t.Error("a dry run wrote to the tree")
 	}
 }
@@ -294,11 +281,14 @@ func TestFeedRequest(t *testing.T) {
 	}
 	want := approved("neil-gaiman", "flat", 7)
 	want.Name = "Neil Gaiman"
-	if len(page.People) != 1 || page.People[0] != want || page.Next() != "abc" {
+	if len(page.People) != 1 || page.People[0] != want || page.NextCursor != "abc" {
 		t.Errorf("page = %+v", page)
 	}
 	if _, err := (Feed{Base: srv.URL + "/missing"}).Page(context.Background(), 0, ""); err == nil || !strings.Contains(err.Error(), "404") {
 		t.Errorf("a 404 = %v, want an error naming the status", err)
+	}
+	if last, err := parsePage([]byte(`{"people":[],"next_cursor":null}`)); err != nil || last.NextCursor != "" {
+		t.Errorf("the last page = %+v %v, want no cursor", last, err)
 	}
 }
 
@@ -324,15 +314,15 @@ func TestFromFile(t *testing.T) {
 
 func TestStateRoundTrip(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "state.json")
-	if _, ok, err := ReadState(path); ok || err != nil {
-		t.Fatalf("a missing state = %v %v, want none", ok, err)
+	if got, err := ReadState(path); got != (State{}) || err != nil {
+		t.Fatalf("a missing state = %+v %v, want the zero state", got, err)
 	}
 	want := State{Date: 1766188800, Cursor: "c2"}
 	if err := WriteState(path, want); err != nil {
 		t.Fatal(err)
 	}
-	got, ok, err := ReadState(path)
-	if err != nil || !ok || got != want {
-		t.Errorf("state = %+v %v %v, want %+v", got, ok, err, want)
+	got, err := ReadState(path)
+	if err != nil || got != want {
+		t.Errorf("state = %+v %v, want %+v", got, err, want)
 	}
 }

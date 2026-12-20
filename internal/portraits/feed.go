@@ -81,7 +81,7 @@ func ReadFile(path string) (FileSource, error) {
 	if err != nil {
 		return FileSource{}, fmt.Errorf("%s: %w", path, err)
 	}
-	p.NextCursor = nil
+	p.NextCursor = ""
 	return FileSource{page: p}, nil
 }
 
@@ -96,21 +96,21 @@ func parsePage(raw []byte) (Page, error) {
 	return p, nil
 }
 
-// ReadState reads a state file; a file that does not exist yet reads as
-// (State{}, false).
-func ReadState(path string) (State, bool, error) {
+// ReadState reads a state file; a file that does not exist yet reads as the
+// zero State (the feed from its start).
+func ReadState(path string) (State, error) {
 	raw, err := os.ReadFile(path)
 	if os.IsNotExist(err) {
-		return State{}, false, nil
+		return State{}, nil
 	}
 	if err != nil {
-		return State{}, false, err
+		return State{}, err
 	}
 	var st State
 	if err := json.Unmarshal(raw, &st); err != nil {
-		return State{}, false, fmt.Errorf("%s: %w", path, err)
+		return State{}, fmt.Errorf("%s: %w", path, err)
 	}
-	return st, true, nil
+	return st, nil
 }
 
 // WriteState writes st to path atomically (a reader never sees half a state).

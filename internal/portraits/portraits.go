@@ -64,18 +64,11 @@ type Row struct {
 	Updated int64  `json:"updated"`
 }
 
-// Page is one feed response. NextCursor is nil (or empty) on the last page.
+// Page is one feed response. NextCursor is empty on the last page (the feed's
+// null decodes as "").
 type Page struct {
-	People     []Row   `json:"people"`
-	NextCursor *string `json:"next_cursor"`
-}
-
-// Next returns the cursor of the page after this one, or "" on the last page.
-func (p Page) Next() string {
-	if p.NextCursor == nil {
-		return ""
-	}
-	return *p.NextCursor
+	People     []Row  `json:"people"`
+	NextCursor string `json:"next_cursor"`
 }
 
 // Source yields feed pages: Feed over HTTP, or a saved response (FileSource).
@@ -138,7 +131,10 @@ type run struct {
 	store  *pack.Store
 	reds   model.Redirects
 	people map[string]*person
-	sum    Summary
+	// changed counts the people whose portraits now differ from where they
+	// started: the people this batch changes so far.
+	changed int
+	sum     Summary
 }
 
 // Run reads the feed from start, applies every row and returns the summary and
@@ -161,33 +157,29 @@ func Run(ctx context.Context, src Source, start State, opts Options) (Summary, S
 	r := &run{store: store, reds: reds, people: map[string]*person{}}
 
 	st, newest := start, start.Date
+pages:
 	for {
 		page, err := src.Page(ctx, st.Date, st.Cursor)
 		if err != nil {
 			return Summary{}, start, err
 		}
-		stopped := false
 		for _, row := range page.People {
 			applied, err := r.apply(row, opts.LimitPeople)
 			if err != nil {
 				return Summary{}, start, err
 			}
 			if !applied {
-				stopped = true
-				break
+				r.sum.Limited = true
+				break pages
 			}
 			r.sum.Rows++
 			newest = max(newest, row.Updated)
 		}
-		if stopped {
-			r.sum.Limited = true
-			break
-		}
-		if page.Next() == "" {
+		if page.NextCursor == "" {
 			st = State{Date: newest}
 			break
 		}
-		st.Cursor = page.Next()
+		st.Cursor = page.NextCursor
 	}
 
 	r.tally()
@@ -249,14 +241,12 @@ func (r *run) apply(row Row, limit int) (bool, error) {
 		return skip("no such person")
 	}
 	if url != "" {
-		style, slug, ok := model.ParsePortraitURL(url)
+		problems, ok := model.PortraitURLProblems(row.Style, url, id, r.reds)
 		switch {
 		case !ok:
 			return skip("url %q is not a portrait url (%s)", url, model.PortraitURLPattern)
-		case style != row.Style:
-			return skip("url %q is a %s portrait", url, style)
-		case r.reds.Live(model.RedirectPeople, slug) != id:
-			return skip("url %q names person %q, not %q", url, slug, id)
+		case len(problems) > 0:
+			return skip("url %q %s", url, problems[0])
 		}
 	} else if row.Status == StatusApproved {
 		return skip("approved without a url")
@@ -264,23 +254,19 @@ func (r *run) apply(row Row, limit int) (bool, error) {
 	if p.now.Get(row.Style) == url {
 		return true, nil // already says so
 	}
-	if limit > 0 && p.now == p.start && r.changing() >= limit {
+	wasChanged := p.now != p.start
+	if limit > 0 && !wasChanged && r.changed >= limit {
 		return false, nil
 	}
 	p.now.Set(row.Style, url)
-	return true, nil
-}
-
-// changing counts the people whose portraits currently differ from where they
-// started: the people this batch changes so far.
-func (r *run) changing() int {
-	n := 0
-	for _, p := range r.people {
-		if p.now != p.start {
-			n++
+	if isChanged := p.now != p.start; isChanged != wasChanged {
+		if isChanged {
+			r.changed++
+		} else {
+			r.changed--
 		}
 	}
-	return n
+	return true, nil
 }
 
 // person returns the record id's working state, reading it on first use, or nil

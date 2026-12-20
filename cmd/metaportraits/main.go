@@ -77,13 +77,10 @@ func run(args []string) int {
 		}
 		src = portraits.Feed{Base: *base, APIKey: key}
 		if *statePath != "" {
-			st, ok, err := portraits.ReadState(*statePath)
+			start, err = portraits.ReadState(*statePath)
 			if err != nil {
 				fmt.Fprintln(os.Stderr, "metaportraits:", err)
 				return 1
-			}
-			if ok {
-				start = st
 			}
 		}
 		if *since > 0 {
