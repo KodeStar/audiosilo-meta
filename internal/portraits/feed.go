@@ -52,7 +52,7 @@ func (f Feed) Page(ctx context.Context, date int64, cursor string) (Page, error)
 		return Page{}, fmt.Errorf("fanart.tv feed: %w", err)
 	}
 	defer func() { _ = resp.Body.Close() }()
-	body, err := io.ReadAll(io.LimitReader(resp.Body, maxFeedBody))
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxFeedBody+1))
 	if err != nil {
 		return Page{}, fmt.Errorf("fanart.tv feed: %w", err)
 	}
@@ -63,7 +63,32 @@ func (f Feed) Page(ctx context.Context, date int64, cursor string) (Page, error)
 		}
 		return Page{}, fmt.Errorf("fanart.tv feed: %s: %s", resp.Status, snippet)
 	}
+	if len(body) > maxFeedBody {
+		return Page{}, fmt.Errorf("fanart.tv feed: response exceeds %d bytes", maxFeedBody)
+	}
 	return parsePage(body)
+}
+
+// UnmarshalJSON reads one feed row. fanart.tv's API sends `updated` as a STRING
+// of unix seconds ("1797760800"), as it sends its other numbers; a bare number
+// is read too. A row without a readable `updated` fails the page, since the next
+// run's date is computed from it.
+func (r *Row) UnmarshalJSON(b []byte) error {
+	type plain Row // no methods, so no recursion
+	var v struct {
+		plain
+		Updated json.Number `json:"updated"`
+	}
+	if err := json.Unmarshal(b, &v); err != nil {
+		return err
+	}
+	updated, err := v.Updated.Int64()
+	if err != nil {
+		return fmt.Errorf("row %q %s: updated %q is not unix seconds", v.ID, v.Style, v.Updated)
+	}
+	*r = Row(v.plain)
+	r.Updated = updated
+	return nil
 }
 
 // FileSource is a saved feed response (`--from-file`): one page, served for

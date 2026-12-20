@@ -292,6 +292,23 @@ func TestFeedRequest(t *testing.T) {
 	}
 }
 
+// TestFeedUpdatedIsAString: fanart.tv's API sends `updated` as a string of unix
+// seconds, which the row reads as a number; a row without one fails the page.
+func TestFeedUpdatedIsAString(t *testing.T) {
+	page, err := parsePage([]byte(`{"people":[{"id":"neil-gaiman","name":"Neil Gaiman","style":"flat","status":"removed","sha8":"bf88609d","updated":"1797760800"}],"next_cursor":null}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := (Row{ID: "neil-gaiman", Name: "Neil Gaiman", Style: "flat", Status: StatusRemoved, SHA8: "bf88609d", Updated: 1797760800}); len(page.People) != 1 || page.People[0] != want {
+		t.Errorf("page = %+v, want %+v", page.People, want)
+	}
+	for _, bad := range []string{`"updated":"soon"`, `"updated":null`, `"style":"flat"`} {
+		if _, err := parsePage([]byte(`{"people":[{"id":"neil-gaiman",` + bad + `}]}`)); err == nil {
+			t.Errorf("a row with %s decoded", bad)
+		}
+	}
+}
+
 // TestFromFile: a saved response is one page, its cursor dropped.
 func TestFromFile(t *testing.T) {
 	data := seed(t)
