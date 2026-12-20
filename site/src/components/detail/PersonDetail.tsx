@@ -66,6 +66,34 @@ function Section({
   )
 }
 
+/** A person's portrait: fanart.tv's illustration, referenced by URL and licensed
+    by fanart.tv, so it is credited where it is shown. A portrait fanart.tv has
+    since removed (this page's release predates the next metaportraits run) or
+    that fails to load shows nothing rather than a broken image beside the
+    credit; the parent keys it by URL so a new URL gets a fresh try. */
+function Portrait({ src, name }: { src: string; name: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return null
+  return (
+    <figure className="shrink-0">
+      <img
+        src={src}
+        alt={`Portrait of ${name}`}
+        width={112}
+        height={112}
+        decoding="async"
+        onError={() => setFailed(true)}
+        className="h-24 w-24 rounded-full border border-edge bg-surface object-cover sm:h-28 sm:w-28"
+      />
+      <figcaption className="mt-1 text-center text-[10px] text-dim">
+        <a className={TEXT_LINK} href="https://fanart.tv" target="_blank" rel="noopener">
+          fanart.tv
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+
 function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean; page: number }) {
   usePageTitle(person.name, hydrated)
 
@@ -94,22 +122,7 @@ function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean;
       </div>
 
       <header className="mb-10 flex items-center gap-6">
-        {/* The portrait is fanart.tv's illustration, referenced by URL and
-            licensed by fanart.tv, so it is credited where it is shown. */}
-        {portrait ? (
-          <figure className="shrink-0">
-            <img
-              src={portrait}
-              alt={`Portrait of ${person.name}`}
-              width={112}
-              height={112}
-              className="h-24 w-24 rounded-full border border-edge bg-surface object-cover sm:h-28 sm:w-28"
-            />
-            <figcaption className="mt-1 text-center text-[10px] text-dim">
-              <a className={TEXT_LINK} href="https://fanart.tv" rel="noopener">fanart.tv</a>
-            </figcaption>
-          </figure>
-        ) : null}
+        {portrait ? <Portrait key={portrait} src={portrait} name={person.name} /> : null}
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{person.name}</h1>
           {roles.length > 0 ? (
