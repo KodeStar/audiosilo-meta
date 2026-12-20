@@ -14,7 +14,10 @@
 // A row's id is the slug the portrait was uploaded under, so it is resolved
 // through data/redirects.json first (one lookup, model.Redirects.Live): a
 // merged-away person's portrait lands on the survivor, with the URL unchanged -
-// which is exactly what pkg/check's checkPortraits accepts. An id that resolves to
+// which is exactly what pkg/check's checkPortraits accepts. A row speaks only for
+// the image its own slug filed: a retired slug's approval never replaces the
+// survivor's own portrait of that style (merge-people's rule), and a removal
+// deletes a style only when the URL held is that slug's. An id that resolves to
 // no record is SKIPPED and reported, never created: a portrait is a reference
 // added to a person this catalogue already holds, not evidence that one exists.
 // So is a row this catalogue's rules would refuse (an unknown style, a URL off
@@ -251,8 +254,23 @@ func (r *run) apply(row Row, limit int) (bool, error) {
 	} else if row.Status == StatusApproved {
 		return skip("approved without a url")
 	}
-	if p.now.Get(row.Style) == url {
+	held := p.now.Get(row.Style)
+	if held == url {
 		return true, nil // already says so
+	}
+	// A row speaks only for the image filed under its own slug. After a
+	// merge-people fold fanart.tv can hold a style under BOTH the survivor's slug
+	// and the retired one, and the fold kept the survivor's own (internal/repair
+	// fillMembers): a retired slug's approval must not replace it, and a removal
+	// deletes the style only when the URL held is the one that slug filed.
+	if held != "" {
+		_, heldSlug, _ := model.ParsePortraitURL(held)
+		switch {
+		case url == "" && heldSlug != row.ID:
+			return skip("the %s portrait held is %q's, not this row's", row.Style, heldSlug)
+		case url != "" && row.ID != id && heldSlug == id:
+			return skip("%q's own %s portrait outranks a retired slug's", id, row.Style)
+		}
 	}
 	wasChanged := p.now != p.start
 	if limit > 0 && !wasChanged && r.changed >= limit {

@@ -193,6 +193,39 @@ func TestRunFollowsRedirectsAndSkipsUnknownIDs(t *testing.T) {
 	assertClean(t, data)
 }
 
+// TestRunRetiredSlugRowsSpeakForTheirOwnImage: after a merge-people fold
+// fanart.tv can file a style under both the survivor's slug and the retired one.
+// The survivor's own portrait outranks the retired slug's approval, and a removal
+// deletes a style only when the URL held is the removed row's own.
+func TestRunRetiredSlugRowsSpeakForTheirOwnImage(t *testing.T) {
+	data := seed(t) // terry-pratchett holds its own flat; terry-pratchet retires onto it
+	own := purl("flat", "terry-pratchett")
+	sum, _ := runOK(t, data, one(
+		approved("terry-pratchet", "flat", 1),
+		removed("terry-pratchet", "flat", 2),
+		approved("terry-pratchet", "painted", 3), // fills a style the survivor lacks
+		removed("terry-pratchett", "painted", 4), // the survivor's own painted, which it does not hold
+	), State{}, Options{})
+	got := portraitsOf(t, data, "terry-pratchett")
+	if got["flat"] != own {
+		t.Errorf("flat = %q, want the survivor's own %q kept", got["flat"], own)
+	}
+	if got["painted"] != purl("painted", "terry-pratchet") {
+		t.Errorf("painted = %q, want the retired slug's portrait kept", got["painted"])
+	}
+	if len(sum.Skipped) != 3 {
+		t.Errorf("skipped %+v, want the three rows that speak for another slug's image", sum.Skipped)
+	}
+	assertClean(t, data)
+
+	// The retired slug's own removal does delete what it filed.
+	runOK(t, data, one(removed("terry-pratchet", "painted", 5)), State{}, Options{})
+	if got := portraitsOf(t, data, "terry-pratchett"); got["painted"] != "" || got["flat"] != own {
+		t.Errorf("portraits = %v, want the retired slug's painted removed and the own flat kept", got)
+	}
+	assertClean(t, data)
+}
+
 func TestRunIsIdempotent(t *testing.T) {
 	data := seed(t)
 	feed := one(approved("neil-gaiman", "flat", 1), approved("terry-pratchett", "flat", 2), removed("stephen-baxter", "painted", 3))
