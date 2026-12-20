@@ -68,7 +68,19 @@
 #   2. CLAUDE_CODE_OAUTH_TOKEN (a Claude subscription token from `claude
 #      setup-token`) drives the Claude Code CLI in headless mode. This token
 #      only authenticates through the CLI, never the raw Messages API.
-# If neither is set, the script writes a skip - which is a FAILURE, not a
+#      CLAUDE_CODE_OAUTH_TOKEN_FALLBACK (optional) is a SECOND subscription's
+#      token for that same path: when the primary's run is refused for a usage
+#      or rate limit (the CLI's own error signal, USAGE_LIMIT_RE below), the
+#      run is tried ONCE more on the fallback, with the same prompt, message and
+#      time limit. Nothing else fails over: a timeout, a refusal or any other
+#      error on the primary is reported as it is. With only the fallback set it
+#      is simply the token. The log, and the comment when the fallback answered,
+#      say which subscription ("primary" or "fallback") answered, never any
+#      token text, and the CLI only ever sees the one token it runs on, as
+#      CLAUDE_CODE_OAUTH_TOKEN. Which one answered is not part of the reuse key
+#      (ai-verify-reuse.sh hashes the inputs and the scripts only): the two
+#      subscriptions run the same model on the same prompt.
+# If none is set, the script writes a skip - which is a FAILURE, not a
 # neutral outcome; see EXIT STATUS below.
 #
 # SECURITY: the context file is UNTRUSTED DATA (it is rendered from a
@@ -126,6 +138,9 @@ MAX_INPUT_BYTES=200000 # cap the context sent to the model
 MAX_ADVISORY_BYTES=40000 # outer cap on the advisory list (advisory-delta.sh bounds it first)
 MAX_CONFIRM_BYTES=40000  # outer cap on each part of the confirmation evidence (ai-verify-confirm.sh bounds both first)
 
+# SKIP_NOTE, when set, follows a skip's reason as a paragraph of its own: which
+# subscription the CLI path ended on once the primary hit a usage limit.
+SKIP_NOTE=""
 skip() {
   local reason="$1"
   printf '{"verdict":"skip","findings":[]}\n' > "$VERDICT_OUT"
@@ -133,6 +148,10 @@ skip() {
     echo "### AI verification skipped"
     echo
     echo "$reason"
+    if [ -n "$SKIP_NOTE" ]; then
+      echo
+      echo "$SKIP_NOTE"
+    fi
   } > "$COMMENT_OUT"
   echo "ai-verify: skipped - $reason" >&2
   exit 1
@@ -161,8 +180,8 @@ skip_if_refused() {
 WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/ai-verify.XXXXXX")" || skip "No temporary directory could be made."
 trap 'rm -rf "$WORK_DIR"' EXIT
 
-if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
-  skip "No \`CLAUDE_CODE_OAUTH_TOKEN\` or \`ANTHROPIC_API_KEY\` secret is configured for this repository. The workflow runs only on same-repo branches, so a missing secret here is a repository configuration problem rather than anything about this pull request."
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && [ -z "${CLAUDE_CODE_OAUTH_TOKEN_FALLBACK:-}" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+  skip "No \`CLAUDE_CODE_OAUTH_TOKEN\`, \`CLAUDE_CODE_OAUTH_TOKEN_FALLBACK\` or \`ANTHROPIC_API_KEY\` secret is configured for this repository. The workflow runs only on same-repo branches, so a missing secret here is a repository configuration problem rather than anything about this pull request."
 fi
 
 if [ ! -s "$CONTEXT_FILE" ]; then
@@ -378,6 +397,8 @@ fi
 # branches feed the identical SYSTEM + untrusted CONTEXT and share every step
 # below (verdict extraction, comment render).
 TEXT=""
+# Set on the CLI path when the fallback subscription answered (see TRANSPORT).
+ANSWERED_NOTE=""
 
 if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
   # Preferred: a direct Messages API request via curl (see TRANSPORT above). The
@@ -428,7 +449,7 @@ if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
 
   TEXT="$(printf '%s' "$RESPONSE" | jq -r '[.content[]? | select(.type=="text") | .text] | join("")' 2>/dev/null)"
 else
-  # The fallback: the Claude Code CLI in headless mode, as a subscription OAuth
+  # The second transport: the Claude Code CLI in headless mode, as a subscription OAuth
   # token only authenticates through the CLI, not the raw Messages API. Run it as
   # a pure text completion: --system-prompt fully REPLACES the default agent
   # prompt (so the model is told nothing about tools), --allowedTools "" grants
@@ -450,25 +471,110 @@ else
   if ! command -v timeout >/dev/null 2>&1; then
     skip "\`timeout\` (GNU coreutils) is not installed on the runner, so the Claude Code CLI cannot be given a time limit."
   fi
+  # Each attempt has its own CLI_MAX_TIME. A second attempt only follows a
+  # usage-limit refusal, which comes back at once, so the two still fit the
+  # job's 30 minutes.
   CLI_MAX_TIME=900
-  CLI_STATUS=0
-  CLI_ERR_FILE="$WORK_DIR/cli.err"
-  CLI_OUT="$(printf '%s' "$USER_MSG" | timeout --kill-after=30 "$CLI_MAX_TIME" claude -p \
-    --system-prompt "$SYSTEM" \
-    --model "$MODEL" \
-    --output-format json \
-    --allowedTools "" 2>"$CLI_ERR_FILE")" || CLI_STATUS=$?
 
-  if [ "$CLI_STATUS" -eq 124 ]; then
-    skip "The Claude Code CLI timed out (no answer within ${CLI_MAX_TIME} seconds)."
+  # run_cli <slot> runs the CLI once on that slot's subscription token, setting
+  # CLI_OUT, CLI_STATUS and CLI_ERR_FILE. The token reaches the CLI as its
+  # environment's CLAUDE_CODE_OAUTH_TOKEN (an assignment, never an argument a
+  # process listing would show), and the fallback variable is removed from that
+  # environment, so the CLI sees exactly the one token it runs on.
+  run_cli() {
+    local token
+    case "$1" in
+    primary) token="$CLAUDE_CODE_OAUTH_TOKEN" ;;
+    *) token="$CLAUDE_CODE_OAUTH_TOKEN_FALLBACK" ;;
+    esac
+    CLI_STATUS=0
+    CLI_ERR_FILE="$WORK_DIR/cli-$1.err"
+    CLI_OUT="$(printf '%s' "$USER_MSG" | CLAUDE_CODE_OAUTH_TOKEN="$token" \
+      env -u CLAUDE_CODE_OAUTH_TOKEN_FALLBACK timeout --kill-after=30 "$CLI_MAX_TIME" claude -p \
+      --system-prompt "$SYSTEM" \
+      --model "$MODEL" \
+      --output-format json \
+      --allowedTools "" 2>"$CLI_ERR_FILE")" || CLI_STATUS=$?
+  }
+
+  # cli_detail is what a failed run says about itself: the result object's
+  # text, else the head of the CLI's stderr.
+  cli_detail() {
+    local detail
+    detail="$(printf '%s' "$CLI_OUT" | jq -r '.result // empty' 2>/dev/null)"
+    [ -n "$detail" ] || detail="$(head -c 300 "$CLI_ERR_FILE" | tr -d '\0')"
+    printf '%s' "$detail"
+  }
+
+  # USAGE_LIMIT_RE names a usage or rate limit. It is audiosilo-meta-sync's
+  # usageLimitRE (internal/steward/gate.go, the steward's cool-off) spelled in
+  # POSIX ERE (no `(?:`, and `\b` around 429 written out), and the two must
+  # stay in step: a limit one of them knows and the other does not is a token
+  # ai-verify keeps running into, or one the steward keeps waking up for.
+  USAGE_LIMIT_RE='usage limit|rate[ _-]?limit|limit reached|hit your (session |weekly )?limit|session limit|too many requests|(^|[^[:alnum:]_])429([^[:alnum:]_]|$)'
+
+  # usage_limited reports whether the run just made FAILED (a non-zero exit or
+  # is_error) and its failure names a usage or rate limit. Like meta-sync's
+  # resolver.Result.CLIError, only the CLI's own error signal is read: the
+  # result object's subtype and text when it says is_error, its API error
+  # fields, and stderr. The model's reply on a run that did not fail is never
+  # read, so a pull request whose records say "rate limit" cannot fail over.
+  # The signal is read into a variable before grep sees it: under pipefail a
+  # `grep -q` that matches and exits early can SIGPIPE the writer, and the
+  # pipeline would then report a limit as no limit.
+  usage_limited() {
+    local failed signal
+    failed="$(printf '%s' "$CLI_OUT" | jq -r '.is_error // false' 2>/dev/null)"
+    if [ "$CLI_STATUS" -eq 0 ] && [ "$failed" != "true" ]; then
+      return 1
+    fi
+    signal="$(printf '%s' "$CLI_OUT" | jq -r '
+        (if .is_error == true then [.subtype, .result] else [] end) + [.api_error_status, .error]
+        | .[] | select(. != null and . != "") | if type == "string" then . else tojson end' 2>/dev/null)"
+    signal="${signal}"$'\n'"$(head -c 1200 "$CLI_ERR_FILE" | tr -d '\0')"
+    grep -Eiq -- "$USAGE_LIMIT_RE" <<<"$signal"
+  }
+
+  # The subscriptions to try, in order. A fallback equal to the primary is the
+  # same subscription and would only be refused again.
+  CLI_SLOTS=()
+  [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] || CLI_SLOTS+=(primary)
+  if [ -n "${CLAUDE_CODE_OAUTH_TOKEN_FALLBACK:-}" ] && [ "$CLAUDE_CODE_OAUTH_TOKEN_FALLBACK" != "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
+    CLI_SLOTS+=(fallback)
   fi
-  # Before the exit status and is_error: a refused run can end as an error, and
-  # what names it is the refusal, not the error's text.
-  skip_if_refused "$CLI_OUT"
+  CLI_LIMITS=""
+  CLI_LIMITED=false
+  for CLI_SLOT in "${CLI_SLOTS[@]}"; do
+    run_cli "$CLI_SLOT"
+    if [ "$CLI_STATUS" -eq 124 ]; then
+      skip "The Claude Code CLI timed out (no answer within ${CLI_MAX_TIME} seconds)."
+    fi
+    # Before the exit status and is_error: a refused run can end as an error, and
+    # what names it is the refusal, not the error's text.
+    skip_if_refused "$CLI_OUT"
+    CLI_LIMITED=false
+    usage_limited || break
+    CLI_LIMITED=true
+    CLI_LIMITS="${CLI_LIMITS:+${CLI_LIMITS}; }${CLI_SLOT}: $(cli_detail)"
+    echo "ai-verify: the ${CLI_SLOT} Claude subscription hit a usage limit" >&2
+    if [ "$CLI_SLOT" = primary ]; then
+      SKIP_NOTE="_The primary Claude subscription hit a usage limit, so this ran on the fallback subscription._"
+    fi
+  done
+
+  if [ "$CLI_LIMITED" = true ]; then
+    SKIP_NOTE=""
+    if [ "${#CLI_SLOTS[@]}" -gt 1 ]; then
+      skip "Both Claude subscriptions hit a usage limit (${CLI_LIMITS})."
+    elif [ "$CLI_SLOT" = primary ]; then
+      skip "The Claude subscription hit a usage limit (${CLI_LIMITS}). There is no second subscription to try: \`CLAUDE_CODE_OAUTH_TOKEN_FALLBACK\` is unset or the same token."
+    else
+      skip "The Claude subscription hit a usage limit (${CLI_LIMITS})."
+    fi
+  fi
 
   if [ "$CLI_STATUS" -ne 0 ]; then
-    CLI_DETAIL="$(printf '%s' "$CLI_OUT" | jq -r '.result // empty' 2>/dev/null)"
-    [ -n "$CLI_DETAIL" ] || CLI_DETAIL="$(head -c 300 "$CLI_ERR_FILE" | tr -d '\0')"
+    CLI_DETAIL="$(cli_detail)"
     skip "The Claude Code CLI invocation failed (exit ${CLI_STATUS})${CLI_DETAIL:+: ${CLI_DETAIL}}"
   fi
 
@@ -483,6 +589,16 @@ else
   fi
 
   TEXT="$(printf '%s' "$CLI_OUT" | jq -r '.result // empty' 2>/dev/null)"
+  echo "ai-verify: the ${CLI_SLOT} Claude subscription answered" >&2
+  # The comment says so only when the fallback answered: a verdict on the
+  # primary reads exactly as it did before there was a fallback.
+  if [ "$CLI_SLOT" = fallback ]; then
+    if [ -n "$CLI_LIMITS" ]; then
+      ANSWERED_NOTE="_Answered on the fallback Claude subscription: the primary hit a usage limit._"
+    else
+      ANSWERED_NOTE="_Answered on the fallback Claude subscription (no primary token is configured)._"
+    fi
+  fi
 fi
 
 if [ -z "$TEXT" ]; then
@@ -545,6 +661,10 @@ printf '%s\n' "$VERDICT_JSON" > "$VERDICT_OUT"
   if [ -n "$CONFIRM" ]; then
     echo
     echo "_This verdict read the steward's confirmation evidence${CONFIRM_URL:+ ([comment](${CONFIRM_URL}))}._"
+  fi
+  if [ -n "$ANSWERED_NOTE" ]; then
+    echo
+    echo "$ANSWERED_NOTE"
   fi
   if [ -n "$INFO_ADVISORIES" ]; then
     # A fence longer than any backtick run in the list, which quotes titles.

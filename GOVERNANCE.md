@@ -210,6 +210,15 @@ Two automations sit in front of the human review step. Neither bypasses it.
   the workflow by hand for it (a manual run starts from the default branch,
   with the secret).
 
+  **Which credential it runs on.** An Anthropic API key
+  (`ANTHROPIC_API_KEY`) when the repository has one, since it is billed on
+  its own; otherwise a Claude subscription token
+  (`CLAUDE_CODE_OAUTH_TOKEN`) through the Claude Code CLI. An optional
+  second subscription's token (`CLAUDE_CODE_OAUTH_TOKEN_FALLBACK`) is tried
+  once when the first is refused for a usage or rate limit, and nothing else
+  makes it switch. A verdict the fallback answered says so in its comment;
+  which subscription answered never changes whether a verdict is reused.
+
   **A new series is read by who opened the pull request.** The
   series-completion bot and the LibriVox lane never found a series, so a new
   one in their pull requests is worth a closer look. A person founding the

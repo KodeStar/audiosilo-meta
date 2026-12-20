@@ -17,8 +17,9 @@ name: ai-verify
 # SECURITY: this uses the plain `pull_request` trigger, NOT
 # `pull_request_target`, which is FORBIDDEN in this repo (the "pwn request"
 # supply-chain pattern). Consequences, accepted deliberately:
-#   - Fork pull requests run with a read-only token and NO secrets, so neither
-#     CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY is present there. The job
+#   - Fork pull requests run with a read-only token and NO secrets, so none of
+#     CLAUDE_CODE_OAUTH_TOKEN, CLAUDE_CODE_OAUTH_TOKEN_FALLBACK and
+#     ANTHROPIC_API_KEY is present there. The job
 #     therefore does not run on a fork PR at all (see the `if:` below): a fork
 #     run could only ever reach the script's skip, which is now a RED check (see
 #     the script's EXIT STATUS note), and a permanently-red check nobody can fix
@@ -89,9 +90,10 @@ jobs:
     # HAS_OAUTH and HAS_API_KEY gate the CLI-install step below. A step-level `if:`
     # can read the `env` context but a `secrets` comparison there is fragile, so we
     # resolve the presence of each secret into a plain boolean env var here (job
-    # `env` may reference `secrets`). Empty on fork PRs (no secrets).
+    # `env` may reference `secrets`). Empty on fork PRs (no secrets). HAS_OAUTH is
+    # either subscription token: the fallback alone also runs the CLI.
     env:
-      HAS_OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      HAS_OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN_FALLBACK != '' }}
       HAS_API_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
     # Same-repo branches (secrets + write token available) or a manual dispatch.
     # A fork PR is not run at all: it cannot reach the secret, so the ONLY thing
@@ -368,7 +370,8 @@ jobs:
       # token authenticates through the CLI, not the raw API). The script prefers
       # ANTHROPIC_API_KEY, over curl, whenever it is set (meta-sync#63: the
       # subscription is shared with meta-sync's resolver), so this runs only when
-      # the subscription token is the one credential there is.
+      # a subscription token (the primary, the fallback or both) is the only
+      # credential there is.
       # ubuntu-latest ships Node 20+, so npm is available.
       #
       # `claude --version` is a LIVENESS PROBE, not a formality. For a window
@@ -401,6 +404,10 @@ jobs:
         if: steps.gather.outputs.has_changes == 'true' && steps.reuse.outputs.reuse != 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Optional: a second subscription's token, tried once when the primary's
+          # run is refused for a usage limit (the script's TRANSPORT block). Which
+          # one answered is not in the reuse key above, which this step never sees.
+          CLAUDE_CODE_OAUTH_TOKEN_FALLBACK: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_FALLBACK }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Which shape the gather step actually managed to build. The script
           # picks the matching system prompt from it: explaining an entry-level
