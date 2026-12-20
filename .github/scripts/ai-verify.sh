@@ -529,8 +529,12 @@ else
   # The signal is read into a variable before grep sees it: under pipefail a
   # `grep -q` that matches and exits early can SIGPIPE the writer, and the
   # pipeline would then report a limit as no limit.
+  # A run timeout KILLed after its time limit (137) is a timeout, not a refusal,
+  # whatever its stderr says: it is not tried again, since a second full attempt
+  # after a whole first one would pass the job's 30 minutes.
   usage_limited() {
     local failed signal
+    [ "$CLI_STATUS" -ne 137 ] || return 1
     failed="$(printf '%s' "$CLI_OUT" | jq -r '.is_error // false' 2>/dev/null)"
     if [ "$CLI_STATUS" -eq 0 ] && [ "$failed" != "true" ]; then
       return 1

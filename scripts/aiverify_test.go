@@ -1204,8 +1204,9 @@ func runAIVerifyPostStep(t *testing.T, contextText, comment, verdict, key string
 // token it runs on: MODE_<token> is `pass` (the default), `limited` (the CLI's
 // weekly-limit result, exit 1), `stderr429` (a 429 on stderr and nothing on
 // stdout, exit 1), `broken` (a server error, exit 1), `warnpass` (a rate-limit
-// warning on stderr, then a pass) or `echo` (an error on stderr quoting the
-// token it ran on, exit 1). It appends one `<token>|<fallback variable>` line
+// warning on stderr, then a pass), `killed` (a rate-limit warning on stderr,
+// then exit 137, timeout's KILL after the time limit) or `echo` (an error on
+// stderr quoting the token it ran on, exit 1). It appends one `<token>|<fallback variable>` line
 // per call to $OUTDIR/tokens.txt (aiVerifyRun.tokens), so a test reads which
 // token reached the CLI and that the fallback variable did not.
 const stubClaudeByToken = `#!/usr/bin/env bash
@@ -1222,6 +1223,7 @@ broken)
   printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"API Error: 500 Internal server error"}'
   exit 1 ;;
 warnpass) echo "rate limit reached, retrying in 2s" >&2; printf '%s' "$pass" ;;
+killed) echo "rate limit reached, retrying in 2s" >&2; exit 137 ;;
 echo) echo "Invalid OAuth token: $CLAUDE_CODE_OAUTH_TOKEN" >&2; exit 1 ;;
 *) printf '%s' "$pass" ;;
 esac
@@ -1284,6 +1286,11 @@ func TestAIVerifySubscriptionFallback(t *testing.T) {
 			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=broken"},
 			wantTokens: []string{primary}, wantSkip: true,
 			want:    []string{"The Claude Code CLI invocation failed (exit 1): API Error: 500 Internal server error"},
+			notWant: []string{"fallback"}},
+		{name: "a run killed after its time limit is not retried, whatever its stderr says",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=killed"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want:    []string{"The Claude Code CLI invocation failed (exit 137)"},
 			notWant: []string{"fallback"}},
 		{name: "a token the CLI's error text quotes is redacted",
 			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=echo"},
