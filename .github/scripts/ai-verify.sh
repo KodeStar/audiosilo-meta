@@ -530,11 +530,15 @@ else
   }
 
   # USAGE_LIMIT_RE names a usage or rate limit. It is audiosilo-meta-sync's
-  # usageLimitRE (internal/steward/gate.go, the steward's cool-off) spelled in
-  # POSIX ERE (no `(?:`, and `\b` around 429 written out), and the two must
-  # stay in step: a limit one of them knows and the other does not is a token
-  # ai-verify keeps running into, or one the steward keeps waking up for.
-  USAGE_LIMIT_RE='usage limit|rate[ _-]?limit|limit reached|hit your (session |weekly )?limit|session limit|too many requests|(^|[^[:alnum:]_])429([^[:alnum:]_]|$)'
+  # usageLimitRE (internal/subscription/limit.go, the steward's cool-off) spelled
+  # in POSIX ERE (no `(?:`, `\W` as `[^[:alnum:]_]`, and the `\b` after 429
+  # written out), and the two must stay in step: a limit one of them knows and
+  # the other does not is a token ai-verify keeps running into, or one the
+  # steward keeps waking up for. No bare "limit reached" (the CLI's "Context
+  # limit reached" is no usage limit; "Claude AI usage limit reached|<epoch>"
+  # matches "usage limit"), and a 429 only after a status, http, code or error
+  # word ("API Error: 429 ..."), never a stack trace's "cli.js:429:".
+  USAGE_LIMIT_RE='usage limit|rate[ _-]?limit|hit your (session |weekly )?limit|session limit|too many requests|(status|http|code|error)[^[:alnum:]_]{0,3}429([^[:alnum:]_]|$)'
 
   # usage_limited reports whether the run just made FAILED (a non-zero exit or
   # is_error) and its failure names a usage or rate limit. Like meta-sync's
@@ -555,8 +559,11 @@ else
     if [ "$CLI_STATUS" -eq 0 ] && [ "$failed" != "true" ]; then
       return 1
     fi
+    # api_error_status is named on its line: the rule counts a 429 only after a
+    # status word, and the field's bare value would not say it is one.
     signal="$(printf '%s' "$CLI_OUT" | jq -r '
-        (if .is_error == true then [.subtype, .result] else [] end) + [.api_error_status, .error]
+        (if .is_error == true then [.subtype, .result] else [] end)
+        + [(.api_error_status | select(. != null and . != "") | "api_error_status: \(.)"), .error]
         | .[] | select(. != null and . != "") | if type == "string" then . else tojson end' 2>/dev/null)"
     signal="${signal}"$'\n'"$(head -c 1200 "$CLI_ERR_FILE" | tr -d '\0')"
     grep -Eiq -- "$USAGE_LIMIT_RE" <<<"$signal"

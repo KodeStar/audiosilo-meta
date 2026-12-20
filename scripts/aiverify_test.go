@@ -1212,8 +1212,13 @@ func runAIVerifyPostStep(t *testing.T, contextText, comment, verdict, key string
 // server error, exit 1), `warnpass` (a rate-limit warning on stderr, then a
 // pass), `killed` (a rate-limit warning on stderr, then exit 137, timeout's
 // KILL after the time limit), `echo` (an error on stderr quoting the token it
-// ran on, exit 1) or `longecho` (that error after 270 bytes of padding, so the
-// token straddles the 300-byte cut of the skip's detail). It appends one
+// ran on, exit 1), `longecho` (that error after 270 bytes of padding, so the
+// token straddles the 300-byte cut of the skip's detail), `contextlimit` (the
+// CLI's "Context limit reached" error result, exit 1), `trace429` (a stack
+// trace's ":429:" on stderr, exit 1), `api429` (the CLI's "API Error: 429 {...}"
+// with no other limit words, exit 1), `usagereached` (the CLI's "Claude AI usage
+// limit reached|<epoch>" error result, exit 1) or `status429` (an error result
+// whose only 429 is its api_error_status, exit 1). It appends one
 // `<token>|<fallback variable>` line per call to $OUTDIR/tokens.txt
 // (aiVerifyRun.tokens), so a test reads which token reached the CLI and that
 // the fallback variable did not.
@@ -1237,6 +1242,19 @@ echo) echo "Invalid OAuth token: $CLAUDE_CODE_OAUTH_TOKEN" >&2; exit 1 ;;
 longecho)
   head -c 270 /dev/zero | tr '\0' x >&2
   echo "Invalid OAuth token: $CLAUDE_CODE_OAUTH_TOKEN" >&2; exit 1 ;;
+contextlimit)
+  printf '%s' '{"type":"result","subtype":"error_during_execution","is_error":true,"result":"Context limit reached"}'
+  exit 1 ;;
+trace429)
+  printf '%s\n' "TypeError: boom" "    at Zx (/usr/lib/node_modules/@anthropic-ai/claude-code/cli.js:429:17)" >&2
+  exit 1 ;;
+api429) echo 'API Error: 429 {"type":"error","error":{"type":"overloaded","message":"try later"}}' >&2; exit 1 ;;
+usagereached)
+  printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"Claude AI usage limit reached|1766343600"}'
+  exit 1 ;;
+status429)
+  printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"API Error: request rejected","api_error_status":429}'
+  exit 1 ;;
 *) printf '%s' "$pass" ;;
 esac
 `
@@ -1268,6 +1286,18 @@ func TestAIVerifySubscriptionFallback(t *testing.T) {
 			wantLog:    "the fallback Claude subscription answered"},
 		{name: "a 429 on stderr is a usage limit too",
 			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=stderr429"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried}},
+		{name: "the CLI's API Error 429 is a usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=api429"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried}},
+		{name: "the CLI's usage limit reached result is a usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=usagereached"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried}},
+		{name: "an api_error_status of 429 is a usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=status429"},
 			wantTokens: []string{primary, fallback},
 			want:       []string{"AI verification: passed", retried}},
 		{name: "the primary answers",
@@ -1313,6 +1343,16 @@ func TestAIVerifySubscriptionFallback(t *testing.T) {
 			wantTokens: []string{primary}, wantSkip: true,
 			want:    []string{"Invalid OAuth token: [redacted"},
 			notWant: []string{primary[:8]}},
+		{name: "a context limit is no usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=contextlimit"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want:    []string{"The Claude Code CLI invocation failed (exit 1): Context limit reached"},
+			notWant: []string{"fallback", "usage limit"}},
+		{name: "a stack trace's 429 is no usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=trace429"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want:    []string{"The Claude Code CLI invocation failed (exit 1): TypeError: boom"},
+			notWant: []string{"fallback", "usage limit"}},
 		{name: "a failure on the fallback says the primary was limited",
 			env: []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback,
 				"MODE_" + primary + "=limited", "MODE_" + fallback + "=broken"},
