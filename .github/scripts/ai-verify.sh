@@ -71,8 +71,9 @@
 #      CLAUDE_CODE_OAUTH_TOKEN_FALLBACK (optional) is a SECOND subscription's
 #      token for that same path: when the primary's run is refused for a usage
 #      or rate limit (the CLI's own error signal, USAGE_LIMIT_RE below), the
-#      run is tried ONCE more on the fallback, with the same prompt, message and
-#      time limit. Nothing else fails over: a timeout, a refusal or any other
+#      run is tried ONCE more on the fallback, with the same prompt and message,
+#      in what is left of the one time limit both attempts share. Nothing else
+#      fails over: a timeout, a refusal or any other
 #      error on the primary is reported as it is. With only the fallback set it
 #      is simply the token. The log says which subscription ("primary" or
 #      "fallback") answered, and the comment of a run on the fallback says so;

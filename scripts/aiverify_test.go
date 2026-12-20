@@ -1432,8 +1432,10 @@ func TestAIVerifyFallbackSharesTheTimeLimit(t *testing.T) {
 		}
 		limits = append(limits, n)
 	}
-	if len(limits) != 2 || limits[0] != 900 || limits[1] > 898 || limits[1] < 1 {
-		t.Errorf("the CLI ran under time limits %v, want 900 then at most 898 (the primary took 2 seconds)", limits)
+	// The first is 900 less any second SECONDS ticked over between the deadline
+	// and the call; the second is at least 2 seconds below the first.
+	if len(limits) != 2 || limits[0] < 899 || limits[0] > 900 || limits[1] > limits[0]-2 || limits[1] < 1 {
+		t.Errorf("the CLI ran under time limits %v, want about 900 then at least 2 seconds less (the primary took 2 seconds)", limits)
 	}
 }
 
