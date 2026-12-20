@@ -9,6 +9,7 @@ import {
   translationNote,
   workCount,
 } from '../../lib/person-credits'
+import { choosePortrait } from '../../lib/person-portrait'
 import PersonRecordings from './PersonRecordings'
 import WorkCard from '../cards/WorkCard'
 import { TEXT_LINK } from '../ui'
@@ -84,6 +85,7 @@ function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean;
   if (authoredTotal > 0) roles.push('Author')
   if (narratedTotal > 0) roles.push('Narrator')
   if (translatedTotal > 0) roles.push('Translator')
+  const portrait = choosePortrait(person.portraits)
 
   return (
     <div className="container py-10">
@@ -91,20 +93,38 @@ function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean;
         <BackLink />
       </div>
 
-      <header className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{person.name}</h1>
-        {roles.length > 0 ? (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {roles.map((r) => (
-              <span
-                key={r}
-                className="rounded-full border border-edge bg-surface px-3 py-1 text-xs font-medium text-dim"
-              >
-                {r}
-              </span>
-            ))}
-          </div>
+      <header className="mb-10 flex items-center gap-6">
+        {/* The portrait is fanart.tv's illustration, referenced by URL and
+            licensed by fanart.tv, so it is credited where it is shown. */}
+        {portrait ? (
+          <figure className="shrink-0">
+            <img
+              src={portrait}
+              alt={`Portrait of ${person.name}`}
+              width={112}
+              height={112}
+              className="h-24 w-24 rounded-full border border-edge bg-surface object-cover sm:h-28 sm:w-28"
+            />
+            <figcaption className="mt-1 text-center text-[10px] text-dim">
+              <a className={TEXT_LINK} href="https://fanart.tv" rel="noopener">fanart.tv</a>
+            </figcaption>
+          </figure>
         ) : null}
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{person.name}</h1>
+          {roles.length > 0 ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {roles.map((r) => (
+                <span
+                  key={r}
+                  className="rounded-full border border-edge bg-surface px-3 py-1 text-xs font-medium text-dim"
+                >
+                  {r}
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </div>
       </header>
 
       {/* One rule for both sections: the heading counts the cards rendered below

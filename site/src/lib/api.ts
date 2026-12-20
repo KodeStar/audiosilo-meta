@@ -276,10 +276,20 @@ export interface RecordingCredit {
   recording_id: string
 }
 
+/** A portrait style: the keys of a person's `portraits`. */
+export type PortraitStyle = 'flat' | 'painted' | 'engraved'
+
+/** fanart.tv portrait URLs, one per stated style. The URL is a reference: the
+    image is hosted and licensed by fanart.tv, not part of the CC0 data. */
+export type PersonPortraits = Partial<Record<PortraitStyle, string>>
+
 export interface Person {
   id: string
   name: string
   sort_name?: string
+  /** Absent when the person has none, and on an artifact older than
+      schema_version 15. */
+  portraits?: PersonPortraits
   authored: WorkCard[]
   narrated: RecordingCredit[]
   authored_total: number
