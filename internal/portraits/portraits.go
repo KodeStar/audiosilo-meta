@@ -182,6 +182,9 @@ pages:
 			st = State{Date: newest}
 			break
 		}
+		if page.NextCursor == st.Cursor {
+			return Summary{}, start, fmt.Errorf("fanart.tv feed: the page at cursor %q names itself as the next page", st.Cursor)
+		}
 		st.Cursor = page.NextCursor
 	}
 

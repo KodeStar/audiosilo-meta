@@ -226,6 +226,20 @@ func TestRunRetiredSlugRowsSpeakForTheirOwnImage(t *testing.T) {
 	assertClean(t, data)
 }
 
+// TestRunRefusesASelfNamingCursor: a page naming its own cursor as the next one
+// would be read forever.
+func TestRunRefusesASelfNamingCursor(t *testing.T) {
+	data := seed(t)
+	src := &pages{byCursor: map[string]Page{
+		"":   {People: []Row{approved("neil-gaiman", "flat", 1)}, NextCursor: "c1"},
+		"c1": {People: []Row{approved("neil-gaiman", "painted", 2)}, NextCursor: "c1"},
+	}}
+	_, _, err := Run(context.Background(), src, State{}, Options{DataDir: data, Profile: pack.ProfileCore})
+	if err == nil || !strings.Contains(err.Error(), "names itself") {
+		t.Fatalf("err = %v, want the self-naming cursor refused", err)
+	}
+}
+
 func TestRunIsIdempotent(t *testing.T) {
 	data := seed(t)
 	feed := one(approved("neil-gaiman", "flat", 1), approved("terry-pratchett", "flat", 2), removed("stephen-baxter", "painted", 3))
