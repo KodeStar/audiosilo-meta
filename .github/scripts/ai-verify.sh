@@ -537,9 +537,11 @@ else
   # the other does not is a token ai-verify keeps running into, or one the
   # steward keeps waking up for. No bare "limit reached" (the CLI's "Context
   # limit reached" is no usage limit; "Claude AI usage limit reached|<epoch>"
-  # matches "usage limit"), and a 429 only after a status, http, code or error
-  # word ("API Error: 429 ..."), never a stack trace's "cli.js:429:".
-  USAGE_LIMIT_RE='usage limit|rate[ _-]?limit|hit your (session |weekly )?limit|session limit|too many requests|(status|http|code|error)[^[:alnum:]_]{0,3}429([^[:alnum:]_]|$)'
+  # matches "usage limit"), but a named window or model limit is one ("5-hour
+  # limit reached ∙ resets 3pm", "Weekly limit reached", "Opus limit reached"),
+  # and a 429 only after a status, http, code or error word ("API Error: 429
+  # ..."), never a stack trace's "cli.js:429:".
+  USAGE_LIMIT_RE='usage limit|rate[ _-]?limit|hit your (session |weekly )?limit|session limit|([0-9]+-hour|weekly|opus|sonnet) limit|too many requests|(status|http|code|error)[^[:alnum:]_]{0,3}429([^[:alnum:]_]|$)'
 
   # usage_limited reports whether the run just made FAILED (a non-zero exit or
   # is_error) and its failure names a usage or rate limit. Like meta-sync's
