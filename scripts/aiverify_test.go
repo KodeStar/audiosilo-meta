@@ -1211,10 +1211,12 @@ func runAIVerifyPostStep(t *testing.T, contextText, comment, verdict, key string
 // `stderr429` (a 429 on stderr and nothing on stdout, exit 1), `broken` (a
 // server error, exit 1), `warnpass` (a rate-limit warning on stderr, then a
 // pass), `killed` (a rate-limit warning on stderr, then exit 137, timeout's
-// KILL after the time limit) or `echo` (an error on stderr quoting the token it
-// ran on, exit 1). It appends one `<token>|<fallback variable>` line per call
-// to $OUTDIR/tokens.txt (aiVerifyRun.tokens), so a test reads which token
-// reached the CLI and that the fallback variable did not.
+// KILL after the time limit), `echo` (an error on stderr quoting the token it
+// ran on, exit 1) or `longecho` (that error after 270 bytes of padding, so the
+// token straddles the 300-byte cut of the skip's detail). It appends one
+// `<token>|<fallback variable>` line per call to $OUTDIR/tokens.txt
+// (aiVerifyRun.tokens), so a test reads which token reached the CLI and that
+// the fallback variable did not.
 const stubClaudeByToken = `#!/usr/bin/env bash
 cat > "$OUTDIR/stdin.txt"
 printf '%s|%s\n' "$CLAUDE_CODE_OAUTH_TOKEN" "${CLAUDE_CODE_OAUTH_TOKEN_FALLBACK-unset}" >> "$OUTDIR/tokens.txt"
@@ -1232,6 +1234,9 @@ broken)
 warnpass) echo "rate limit reached, retrying in 2s" >&2; printf '%s' "$pass" ;;
 killed) echo "rate limit reached, retrying in 2s" >&2; exit 137 ;;
 echo) echo "Invalid OAuth token: $CLAUDE_CODE_OAUTH_TOKEN" >&2; exit 1 ;;
+longecho)
+  head -c 270 /dev/zero | tr '\0' x >&2
+  echo "Invalid OAuth token: $CLAUDE_CODE_OAUTH_TOKEN" >&2; exit 1 ;;
 *) printf '%s' "$pass" ;;
 esac
 `
@@ -1303,6 +1308,11 @@ func TestAIVerifySubscriptionFallback(t *testing.T) {
 			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=echo"},
 			wantTokens: []string{primary}, wantSkip: true,
 			want: []string{"invocation failed (exit 1): Invalid OAuth token: [redacted]"}},
+		{name: "a token the cut of the CLI's stderr splits is redacted, head included",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=longecho"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want:    []string{"Invalid OAuth token: [redacted"},
+			notWant: []string{primary[:8]}},
 		{name: "a failure on the fallback says the primary was limited",
 			env: []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback,
 				"MODE_" + primary + "=limited", "MODE_" + fallback + "=broken"},

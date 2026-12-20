@@ -143,15 +143,25 @@ MAX_CONFIRM_BYTES=40000  # outer cap on each part of the confirmation evidence (
 # subscription (see TRANSPORT), ends the comment as a paragraph of its own, a
 # skip's and a verdict's alike.
 FALLBACK_NOTE=""
-skip() {
-  local reason="$1" secret
-  # A reason can quote a transport's own error text (the CLI's stderr, an API
-  # error message), and the comment is posted on the pull request, where
-  # GitHub's log masking does not reach: no credential's text gets there,
-  # whatever the transport echoed.
+# redact prints its argument with every credential's text replaced. A skip's
+# reason can quote a transport's own error text (the CLI's stderr, an API error
+# message), and the comment is posted on the pull request, where GitHub's log
+# masking does not reach: no credential's text gets there, whatever the
+# transport echoed. A secret is matched without any whitespace (a pasted secret's
+# trailing newline is not part of the token a transport echoes), and text that is
+# cut to a length is redacted BEFORE the cut, which would otherwise leave a
+# token's head that no longer matches the whole (cli_detail).
+redact() {
+  local text="$1" secret
   for secret in "${CLAUDE_CODE_OAUTH_TOKEN:-}" "${CLAUDE_CODE_OAUTH_TOKEN_FALLBACK:-}" "${ANTHROPIC_API_KEY:-}"; do
-    [ -z "$secret" ] || reason="${reason//"$secret"/[redacted]}"
+    secret="${secret//[[:space:]]/}"
+    [ -z "$secret" ] || text="${text//"$secret"/[redacted]}"
   done
+  printf '%s' "$text"
+}
+skip() {
+  local reason
+  reason="$(redact "$1")"
   printf '{"verdict":"skip","findings":[]}\n' > "$VERDICT_OUT"
   {
     echo "### AI verification skipped"
@@ -507,11 +517,15 @@ else
   }
 
   # cli_detail is what a failed run says about itself: the result object's
-  # text, else the head of the CLI's stderr.
+  # text, else the head of the CLI's stderr, redacted before it is cut to 300
+  # characters (redact says why).
   cli_detail() {
     local detail
     detail="$(printf '%s' "$CLI_OUT" | jq -r '.result // empty' 2>/dev/null)"
-    [ -n "$detail" ] || detail="$(head -c 300 "$CLI_ERR_FILE" | tr -d '\0')"
+    if [ -z "$detail" ]; then
+      detail="$(redact "$(head -c 4096 "$CLI_ERR_FILE" | tr -d '\0')")"
+      detail="${detail:0:300}"
+    fi
     printf '%s' "$detail"
   }
 
