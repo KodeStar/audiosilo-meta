@@ -12,6 +12,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -37,9 +39,11 @@ printf '%s' '{"result":"{\"verdict\":\"pass\",\"findings\":[]}"}'
 
 // stubTimeout stands in for GNU timeout, which macOS does not ship: it drops the
 // options and the duration and runs the command, as timeout does when the
-// command answers in time.
+// command answers in time. It appends the duration to $OUTDIR/timeouts.txt
+// (aiVerifyRun.timeouts).
 const stubTimeout = `#!/usr/bin/env bash
 while [ "${1#-}" != "$1" ]; do shift; done
+[ -z "${OUTDIR:-}" ] || printf '%s\n' "$1" >> "$OUTDIR/timeouts.txt"
 shift
 exec "$@"
 `
@@ -79,11 +83,13 @@ func aiVerifyFixture(t *testing.T, today string) (dir, bin, context string) {
 
 // aiVerifyRun is what one run of ai-verify.sh left behind: the system prompt and
 // message the stub claude was handed ("" when the CLI was not called), whether a
-// stub curl was and the request body it read on stdin, and the verdict and
-// comment files.
+// stub curl was and the request body it read on stdin, the verdict and comment
+// files, what the script printed (stdout and stderr together), and the token
+// log stubClaudeByToken appends to ("" for the other stubs) and the time limits
+// the CLI ran under, one per line.
 type aiVerifyRun struct {
-	system, stdin, verdict, comment, request string
-	curl                                     bool
+	system, stdin, verdict, comment, request, log, tokens, timeouts string
+	curl                                                            bool
 }
 
 // runAIVerify runs ai-verify.sh over context with bin (stubBin) first on PATH
@@ -109,7 +115,8 @@ func runAIVerifyExit(t *testing.T, bin, context string, env ...string) (aiVerify
 	cmd.Env = append([]string{"PATH=" + bin + string(os.PathListSeparator) + os.Getenv("PATH"), "HOME=" + out,
 		"CLAUDE_CODE_OAUTH_TOKEN=test", "OUTDIR=" + out}, env...)
 	var runErr error
-	if b, err := cmd.CombinedOutput(); err != nil {
+	b, err := cmd.CombinedOutput()
+	if err != nil {
 		runErr = fmt.Errorf("ai-verify.sh %v: %w\n%s", env, err, b)
 	}
 	// The stub claude writes system.txt and stdin.txt only when the CLI is the
@@ -118,6 +125,8 @@ func runAIVerifyExit(t *testing.T, bin, context string, env ...string) (aiVerify
 	stdin, _ := os.ReadFile(filepath.Join(out, "stdin.txt"))
 	_, curlErr := os.Stat(filepath.Join(out, "curl-called"))
 	request, _ := os.ReadFile(filepath.Join(out, "request.json"))
+	tokens, _ := os.ReadFile(filepath.Join(out, "tokens.txt"))
+	timeouts, _ := os.ReadFile(filepath.Join(out, "timeouts.txt"))
 	// A run that wrote no verdict died before skip() could, and its output is
 	// what says why.
 	verdict, verdictErr := os.ReadFile(filepath.Join(out, "verdict.json"))
@@ -127,7 +136,8 @@ func runAIVerifyExit(t *testing.T, bin, context string, env ...string) (aiVerify
 	}
 	return aiVerifyRun{
 		system: string(system), stdin: string(stdin), request: string(request),
-		verdict: string(verdict), comment: string(comment), curl: curlErr == nil,
+		verdict: string(verdict), comment: string(comment), curl: curlErr == nil, log: string(b),
+		tokens: string(tokens), timeouts: string(timeouts),
 	}, runErr
 }
 
@@ -1087,21 +1097,9 @@ func TestAIVerifyReuseWithConfirmation(t *testing.T) {
 	empty := write("empty.txt", "")
 	confirm := write("confirm.txt", confirmJSON(t, confirmRecords, confirmAnswers))
 	noComments := write("none.json", "[]")
-	reuse := abs(t, filepath.Join("..", ".github", "scripts", "ai-verify-reuse.sh"))
 	run := func(comments string, judging ...string) map[string]string {
 		t.Helper()
-		out := filepath.Join(t.TempDir(), "output")
-		cmd := exec.Command("bash", append([]string{reuse, context, "3189"}, judging...)...)
-		cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "COMMENTS_FILE=" + comments, "GITHUB_OUTPUT=" + out}
-		if b, err := cmd.CombinedOutput(); err != nil {
-			t.Fatalf("ai-verify-reuse.sh: %v\n%s", err, b)
-		}
-		got := map[string]string{}
-		for line := range strings.SplitSeq(strings.TrimSpace(readFile(t, out)), "\n") {
-			k, v, _ := strings.Cut(line, "=")
-			got[k] = v
-		}
-		return got
+		return runAIVerifyReuse(t, context, comments, nil, judging...)
 	}
 	without := run(noComments, inputs)["key"]
 	if got := run(noComments, inputs, empty)["key"]; got != without {
@@ -1113,21 +1111,8 @@ func TestAIVerifyReuseWithConfirmation(t *testing.T) {
 	}
 
 	// The post step's own lines, run over a comment ai-verify.sh wrote.
-	m := postLines.FindStringSubmatch(readFile(t, filepath.Join("..", ".github", "workflows", "ai-verify.yml")))
-	if m == nil {
-		t.Fatal("ai-verify.yml: no context and key lines in the post step")
-	}
-	post := t.TempDir()
-	writeFile(t, filepath.Join(post, "context.txt"), contextText)
 	const written = "### AI verification: flagged\n\nlead:\n\n- a finding\n\n_This verdict read the steward's confirmation evidence._\n\n<!-- ai-verify-confirm: 123 -->\n"
-	writeFile(t, filepath.Join(post, "comment.md"), written)
-	cmd := exec.Command("bash", "-c", "set -euo pipefail\n"+m[1])
-	cmd.Dir = post
-	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "verdict=flag", "KEY=" + key}
-	if b, err := cmd.CombinedOutput(); err != nil {
-		t.Fatalf("the post step's lines: %v\n%s", err, b)
-	}
-	body := readFile(t, filepath.Join(post, "comment.md"))
+	body := runAIVerifyPostStep(t, contextText, written, "flag", key)
 	sum := sha256.Sum256([]byte(contextText))
 	wantTail := "<!-- ai-verify-confirm: 123 -->\n\n<!-- ai-verify-context: " + hex.EncodeToString(sum[:]) + " -->\n" +
 		"<!-- ai-verify-key: " + key + " verdict: flag -->\n"
@@ -1176,5 +1161,332 @@ func TestAIVerifyFindingIsOneLine(t *testing.T) {
 		if strings.HasPrefix(line, "<!--") {
 			t.Errorf("a finding opened a machine line: %q", line)
 		}
+	}
+}
+
+// runAIVerifyReuse runs ai-verify-reuse.sh over context for PR 3189 with the
+// judging files given and COMMENTS_FILE=comments (plus env), and returns its
+// GITHUB_OUTPUT lines as a map.
+func runAIVerifyReuse(t *testing.T, context, comments string, env []string, judging ...string) map[string]string {
+	t.Helper()
+	reuse := abs(t, filepath.Join("..", ".github", "scripts", "ai-verify-reuse.sh"))
+	out := filepath.Join(t.TempDir(), "output")
+	cmd := exec.Command("bash", append([]string{reuse, context, "3189"}, judging...)...)
+	cmd.Env = append([]string{"PATH=" + os.Getenv("PATH"), "COMMENTS_FILE=" + comments, "GITHUB_OUTPUT=" + out}, env...)
+	if b, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("ai-verify-reuse.sh: %v\n%s", err, b)
+	}
+	got := map[string]string{}
+	for line := range strings.SplitSeq(strings.TrimSpace(readFile(t, out)), "\n") {
+		k, v, _ := strings.Cut(line, "=")
+		got[k] = v
+	}
+	return got
+}
+
+// runAIVerifyPostStep runs the workflow post step's own lines (postLines) over
+// a comment ai-verify.sh wrote for contextText, with that verdict and reuse
+// key, and returns the comment as the step leaves it.
+func runAIVerifyPostStep(t *testing.T, contextText, comment, verdict, key string) string {
+	t.Helper()
+	m := postLines.FindStringSubmatch(readFile(t, filepath.Join("..", ".github", "workflows", "ai-verify.yml")))
+	if m == nil {
+		t.Fatal("ai-verify.yml: no context and key lines in the post step")
+	}
+	post := t.TempDir()
+	writeFile(t, filepath.Join(post, "context.txt"), contextText)
+	writeFile(t, filepath.Join(post, "comment.md"), comment)
+	cmd := exec.Command("bash", "-c", "set -euo pipefail\n"+m[1])
+	cmd.Dir = post
+	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "verdict=" + verdict, "KEY=" + key}
+	if b, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("the post step's lines: %v\n%s", err, b)
+	}
+	return readFile(t, filepath.Join(post, "comment.md"))
+}
+
+// stubClaudeByToken is a claude CLI whose answer depends on the subscription
+// token it runs on: MODE_<token> is `pass` (the default), `limited` (the CLI's
+// weekly-limit result, exit 1), `slowlimited` (that result after 2 seconds),
+// `stderr429` (a 429 on stderr and nothing on stdout, exit 1), `broken` (a
+// server error, exit 1), `warnpass` (a rate-limit warning on stderr, then a
+// pass), `killed` (a rate-limit warning on stderr, then exit 137, timeout's
+// KILL after the time limit), `echo` (an error on stderr quoting the token it
+// ran on, exit 1), `longecho` (that error after 270 bytes of padding, so the
+// token straddles the 300-byte cut of the skip's detail), `contextlimit` (the
+// CLI's "Context limit reached" error result, exit 1), `trace429` (a stack
+// trace's ":429:" on stderr, exit 1), `api429` (the CLI's "API Error: 429 {...}"
+// with no other limit words, exit 1), `usagereached` (the CLI's "Claude AI usage
+// limit reached|<epoch>" error result, exit 1) or `status429` (an error result
+// whose only 429 is its api_error_status, exit 1). It appends one
+// `<token>|<fallback variable>` line per call to $OUTDIR/tokens.txt
+// (aiVerifyRun.tokens), so a test reads which token reached the CLI and that
+// the fallback variable did not.
+const stubClaudeByToken = `#!/usr/bin/env bash
+cat > "$OUTDIR/stdin.txt"
+printf '%s|%s\n' "$CLAUDE_CODE_OAUTH_TOKEN" "${CLAUDE_CODE_OAUTH_TOKEN_FALLBACK-unset}" >> "$OUTDIR/tokens.txt"
+mode_var="MODE_$CLAUDE_CODE_OAUTH_TOKEN"
+pass='{"type":"result","subtype":"success","is_error":false,"result":"{\"verdict\":\"pass\",\"findings\":[]}"}'
+case "${!mode_var:-pass}" in
+limited|slowlimited)
+  [ "${!mode_var}" = limited ] || sleep 2
+  printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"You'"'"'ve hit your weekly limit · resets Dec 21, 7pm (UTC)"}'
+  exit 1 ;;
+stderr429) echo "API Error: 429 Too Many Requests" >&2; exit 1 ;;
+broken)
+  printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"API Error: 500 Internal server error"}'
+  exit 1 ;;
+warnpass) echo "rate limit reached, retrying in 2s" >&2; printf '%s' "$pass" ;;
+killed) echo "rate limit reached, retrying in 2s" >&2; exit 137 ;;
+echo) echo "Invalid OAuth token: $CLAUDE_CODE_OAUTH_TOKEN" >&2; exit 1 ;;
+longecho)
+  head -c 270 /dev/zero | tr '\0' x >&2
+  echo "Invalid OAuth token: $CLAUDE_CODE_OAUTH_TOKEN" >&2; exit 1 ;;
+contextlimit)
+  printf '%s' '{"type":"result","subtype":"error_during_execution","is_error":true,"result":"Context limit reached"}'
+  exit 1 ;;
+trace429)
+  printf '%s\n' "TypeError: boom" "    at Zx (/usr/lib/node_modules/@anthropic-ai/claude-code/cli.js:429:17)" >&2
+  exit 1 ;;
+api429) echo 'API Error: 429 {"type":"error","error":{"type":"overloaded","message":"try later"}}' >&2; exit 1 ;;
+usagereached)
+  printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"Claude AI usage limit reached|1766343600"}'
+  exit 1 ;;
+status429)
+  printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"API Error: request rejected","api_error_status":429}'
+  exit 1 ;;
+*) printf '%s' "$pass" ;;
+esac
+`
+
+// TestAIVerifySubscriptionFallback: on the CLI transport a usage-limit refusal
+// on the primary subscription is tried once more on the fallback, and nothing
+// else fails over. The CLI sees only the token it runs on, the comment says
+// when the fallback answered, and no token text reaches the comment, the
+// verdict or the log.
+func TestAIVerifySubscriptionFallback(t *testing.T) {
+	t.Parallel()
+	requireTools(t, "bash", "jq", "iconv", "perl", "env")
+	const primary, fallback = "primarysecret", "fallbacksecret"
+	const limit = "You've hit your weekly limit · resets Dec 21, 7pm (UTC)"
+	const retried = "_The primary Claude subscription hit a usage limit, so this ran on the fallback subscription._"
+	for _, tc := range []struct {
+		name       string
+		env        []string
+		wantTokens []string // the tokens the CLI ran on, in order
+		wantSkip   bool
+		want       []string // in the comment
+		notWant    []string // not in the comment
+		wantLog    string
+	}{
+		{name: "the primary is limited and the fallback answers",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=limited"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried},
+			wantLog:    "the fallback Claude subscription answered"},
+		{name: "a 429 on stderr is a usage limit too",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=stderr429"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried}},
+		{name: "the CLI's API Error 429 is a usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=api429"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried}},
+		{name: "the CLI's usage limit reached result is a usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=usagereached"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried}},
+		{name: "an api_error_status of 429 is a usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=status429"},
+			wantTokens: []string{primary, fallback},
+			want:       []string{"AI verification: passed", retried}},
+		{name: "the primary answers",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback},
+			wantTokens: []string{primary},
+			want:       []string{"AI verification: passed"}, notWant: []string{"fallback"},
+			wantLog: "the primary Claude subscription answered"},
+		{name: "a rate-limit warning on a run that answered is not a failure",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=warnpass"},
+			wantTokens: []string{primary},
+			want:       []string{"AI verification: passed"}, notWant: []string{"fallback"}},
+		{name: "the primary is limited and there is no fallback",
+			env:        []string{"MODE_" + primary + "=limited"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want: []string{"The Claude subscription hit a usage limit (primary: " + limit + ").",
+				"`CLAUDE_CODE_OAUTH_TOKEN_FALLBACK` is unset or the same token"}},
+		{name: "a fallback equal to the primary is not tried again",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + primary, "MODE_" + primary + "=limited"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want: []string{"The Claude subscription hit a usage limit (primary: " + limit + ")."}},
+		{name: "both are limited",
+			env: []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback,
+				"MODE_" + primary + "=limited", "MODE_" + fallback + "=limited"},
+			wantTokens: []string{primary, fallback}, wantSkip: true,
+			want:    []string{"Both Claude subscriptions hit a usage limit (primary: " + limit + "; fallback: " + limit + ")."},
+			notWant: []string{"ran on the fallback"}},
+		{name: "any other failure on the primary is not retried",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=broken"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want:    []string{"The Claude Code CLI invocation failed (exit 1): API Error: 500 Internal server error"},
+			notWant: []string{"fallback"}},
+		{name: "a run killed after its time limit is not retried, whatever its stderr says",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=killed"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want:    []string{"The Claude Code CLI invocation failed (exit 137)"},
+			notWant: []string{"fallback"}},
+		{name: "a token the CLI's error text quotes is redacted",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=echo"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want: []string{"invocation failed (exit 1): Invalid OAuth token: [redacted]"}},
+		{name: "a token the cut of the CLI's stderr splits is redacted, head included",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=longecho"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want:    []string{"Invalid OAuth token: [redacted"},
+			notWant: []string{primary[:8]}},
+		{name: "a context limit is no usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=contextlimit"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want:    []string{"The Claude Code CLI invocation failed (exit 1): Context limit reached"},
+			notWant: []string{"fallback", "usage limit"}},
+		{name: "a stack trace's 429 is no usage limit",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback, "MODE_" + primary + "=trace429"},
+			wantTokens: []string{primary}, wantSkip: true,
+			want:    []string{"The Claude Code CLI invocation failed (exit 1): TypeError: boom"},
+			notWant: []string{"fallback", "usage limit"}},
+		{name: "a failure on the fallback says the primary was limited",
+			env: []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback,
+				"MODE_" + primary + "=limited", "MODE_" + fallback + "=broken"},
+			wantTokens: []string{primary, fallback}, wantSkip: true,
+			want: []string{"invocation failed (exit 1): API Error: 500 Internal server error\n\n" + retried}},
+		{name: "the fallback alone is the token",
+			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN=", "CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback},
+			wantTokens: []string{fallback},
+			want:       []string{"AI verification: passed", "(no primary token is configured)"},
+			wantLog:    "the fallback Claude subscription answered"},
+		{name: "the fallback alone, limited",
+			env: []string{"CLAUDE_CODE_OAUTH_TOKEN=", "CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback,
+				"MODE_" + fallback + "=limited"},
+			wantTokens: []string{fallback}, wantSkip: true,
+			want: []string{"The Claude subscription hit a usage limit (fallback: " + limit + ")."}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			_, bin, context := aiVerifyFixture(t, "2026-01-01")
+			if err := os.WriteFile(filepath.Join(bin, "claude"), []byte(stubClaudeByToken), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			r, err := runAIVerifyExit(t, bin, context, append([]string{"CLAUDE_CODE_OAUTH_TOKEN=" + primary}, tc.env...)...)
+			if skipped := err != nil; skipped != tc.wantSkip {
+				t.Fatalf("got a skip %v, want %v: %v\n%s", skipped, tc.wantSkip, err, r.comment)
+			}
+			var ran []string
+			for line := range strings.SplitSeq(strings.TrimSpace(r.tokens), "\n") {
+				token, fallbackVar, _ := strings.Cut(line, "|")
+				ran = append(ran, token)
+				if fallbackVar != "unset" {
+					t.Errorf("the CLI on %q saw CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=%q, want it unset", token, fallbackVar)
+				}
+			}
+			if !slices.Equal(ran, tc.wantTokens) {
+				t.Errorf("the CLI ran on %q, want %q", ran, tc.wantTokens)
+			}
+			for _, w := range tc.want {
+				if !strings.Contains(r.comment, w) {
+					t.Errorf("comment %q, want it to contain %q", r.comment, w)
+				}
+			}
+			for _, w := range tc.notWant {
+				if strings.Contains(r.comment, w) {
+					t.Errorf("comment %q, want no %q", r.comment, w)
+				}
+			}
+			if !strings.Contains(r.log, tc.wantLog) {
+				t.Errorf("log %q, want it to contain %q", r.log, tc.wantLog)
+			}
+			for _, secret := range []string{primary, fallback} {
+				if strings.Contains(r.comment+r.verdict+r.log, secret) {
+					t.Errorf("token text %q reached the comment, verdict or log", secret)
+				}
+			}
+		})
+	}
+}
+
+// TestAIVerifyFallbackSharesTheTimeLimit: the fallback's attempt gets the time
+// the primary's left, not a fresh CLI_MAX_TIME, so a refusal that came late
+// cannot run the step past the job's timeout-minutes (a cancelled job posts no
+// comment).
+func TestAIVerifyFallbackSharesTheTimeLimit(t *testing.T) {
+	t.Parallel()
+	requireTools(t, "bash", "jq", "iconv", "perl", "env")
+	_, bin, context := aiVerifyFixture(t, "2026-01-01")
+	if err := os.WriteFile(filepath.Join(bin, "claude"), []byte(stubClaudeByToken), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	r := runAIVerify(t, bin, context, "CLAUDE_CODE_OAUTH_TOKEN=p", "CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=f", "MODE_p=slowlimited")
+	var limits []int
+	for line := range strings.SplitSeq(strings.TrimSpace(r.timeouts), "\n") {
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			t.Fatalf("time limit %q: %v", line, err)
+		}
+		limits = append(limits, n)
+	}
+	// The first is 900 less any second SECONDS ticked over between the deadline
+	// and the call; the second is at least 2 seconds below the first.
+	if len(limits) != 2 || limits[0] < 899 || limits[0] > 900 || limits[1] > limits[0]-2 || limits[1] < 1 {
+		t.Errorf("the CLI ran under time limits %v, want about 900 then at least 2 seconds less (the primary took 2 seconds)", limits)
+	}
+}
+
+// TestAIVerifyFallbackKeepsTheReuseKey: which subscription answered is not part
+// of the reuse key. The reuse step is handed no subscription secret, its key is
+// the same whatever tokens are in the environment, and a verdict the fallback
+// answered, once the post step has added its lines, is reused on the next run
+// over the same content.
+func TestAIVerifyFallbackKeepsTheReuseKey(t *testing.T) {
+	t.Parallel()
+	requireTools(t, "bash", "jq", "iconv", "perl", "env", "sed", "sha256sum")
+	yml := readFile(t, filepath.Join("..", ".github", "workflows", "ai-verify.yml"))
+	// The reuse step's env, up to its script.
+	reuseAt := strings.Index(yml, "id: reuse")
+	reuseEnd := strings.Index(yml[max(reuseAt, 0):], "run: |")
+	if reuseAt < 0 || reuseEnd < 0 {
+		t.Fatal("ai-verify.yml: no reuse step")
+	}
+	if step := yml[reuseAt : reuseAt+reuseEnd]; strings.Contains(step, "secrets.") {
+		t.Errorf("the reuse step is handed a secret:\n%s", step)
+	}
+	if !strings.Contains(yml, "CLAUDE_CODE_OAUTH_TOKEN_FALLBACK: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_FALLBACK }}") ||
+		!strings.Contains(yml, "secrets.CLAUDE_CODE_OAUTH_TOKEN_FALLBACK != ''") {
+		t.Error("ai-verify.yml does not hand the fallback secret to the run step, or HAS_OAUTH ignores it")
+	}
+
+	dir, bin, context := aiVerifyFixture(t, "2026-01-01")
+	if err := os.WriteFile(filepath.Join(bin, "claude"), []byte(stubClaudeByToken), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	inputs := writeFile(t, filepath.Join(dir, "verify-inputs.txt"), "format=summary origin=contributor day=2026-01-01\n")
+	runReuse := func(comments string, env ...string) map[string]string {
+		t.Helper()
+		return runAIVerifyReuse(t, context, comments, env, inputs)
+	}
+	none := writeFile(t, filepath.Join(dir, "none.json"), "[]")
+	key := runReuse(none, "CLAUDE_CODE_OAUTH_TOKEN=a")["key"]
+	if got := runReuse(none, "CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=b")["key"]; got != key {
+		t.Errorf("the reuse key moved with the tokens: %s, want %s", got, key)
+	}
+
+	r := runAIVerify(t, bin, context, "CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=b", "MODE_test=limited")
+	if !strings.Contains(r.comment, "so this ran on the fallback subscription") {
+		t.Fatalf("the fallback did not answer: %q", r.comment)
+	}
+	posted := runAIVerifyPostStep(t, readFile(t, context), r.comment, "pass", key)
+	b, err := json.Marshal([]confirmComment{stewardComment(1, "2026-01-01T00:00:00Z", "github-actions[bot]", "", posted)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := runReuse(writeFile(t, filepath.Join(dir, "comments.json"), string(b))); got["reuse"] != "true" || got["verdict"] != "pass" {
+		t.Errorf("a verdict the fallback answered was not reused on the same content: %v", got)
 	}
 }
