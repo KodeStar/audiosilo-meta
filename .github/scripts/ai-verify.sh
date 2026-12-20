@@ -74,12 +74,12 @@
 #      run is tried ONCE more on the fallback, with the same prompt, message and
 #      time limit. Nothing else fails over: a timeout, a refusal or any other
 #      error on the primary is reported as it is. With only the fallback set it
-#      is simply the token. The log, and the comment when the fallback answered,
-#      say which subscription ("primary" or "fallback") answered, never any
-#      token text, and the CLI only ever sees the one token it runs on, as
-#      CLAUDE_CODE_OAUTH_TOKEN. Which one answered is not part of the reuse key
-#      (ai-verify-reuse.sh hashes the inputs and the scripts only): the two
-#      subscriptions run the same model on the same prompt.
+#      is simply the token. The log says which subscription ("primary" or
+#      "fallback") answered, and the comment of a run on the fallback says so;
+#      neither ever holds any token text. The CLI only ever sees the one token
+#      it runs on, as CLAUDE_CODE_OAUTH_TOKEN. Which one answered is not part
+#      of the reuse key (ai-verify-reuse.sh hashes the inputs and the scripts
+#      only): the two subscriptions run the same model on the same prompt.
 # If none is set, the script writes a skip - which is a FAILURE, not a
 # neutral outcome; see EXIT STATUS below.
 #
@@ -138,9 +138,10 @@ MAX_INPUT_BYTES=200000 # cap the context sent to the model
 MAX_ADVISORY_BYTES=40000 # outer cap on the advisory list (advisory-delta.sh bounds it first)
 MAX_CONFIRM_BYTES=40000  # outer cap on each part of the confirmation evidence (ai-verify-confirm.sh bounds both first)
 
-# SKIP_NOTE, when set, follows a skip's reason as a paragraph of its own: which
-# subscription the CLI path ended on once the primary hit a usage limit.
-SKIP_NOTE=""
+# FALLBACK_NOTE, set on the CLI path when the run is on the fallback
+# subscription (see TRANSPORT), ends the comment as a paragraph of its own, a
+# skip's and a verdict's alike.
+FALLBACK_NOTE=""
 skip() {
   local reason="$1"
   printf '{"verdict":"skip","findings":[]}\n' > "$VERDICT_OUT"
@@ -148,9 +149,9 @@ skip() {
     echo "### AI verification skipped"
     echo
     echo "$reason"
-    if [ -n "$SKIP_NOTE" ]; then
+    if [ -n "$FALLBACK_NOTE" ]; then
       echo
-      echo "$SKIP_NOTE"
+      echo "$FALLBACK_NOTE"
     fi
   } > "$COMMENT_OUT"
   echo "ai-verify: skipped - $reason" >&2
@@ -397,8 +398,6 @@ fi
 # branches feed the identical SYSTEM + untrusted CONTEXT and share every step
 # below (verdict extraction, comment render).
 TEXT=""
-# Set on the CLI path when the fallback subscription answered (see TRANSPORT).
-ANSWERED_NOTE=""
 
 if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
   # Preferred: a direct Messages API request via curl (see TRANSPORT above). The
@@ -545,6 +544,13 @@ else
   CLI_LIMITS=""
   CLI_LIMITED=false
   for CLI_SLOT in "${CLI_SLOTS[@]}"; do
+    if [ "$CLI_SLOT" = fallback ]; then
+      if [ -n "$CLI_LIMITS" ]; then
+        FALLBACK_NOTE="_The primary Claude subscription hit a usage limit, so this ran on the fallback subscription._"
+      else
+        FALLBACK_NOTE="_This ran on the fallback Claude subscription (no primary token is configured)._"
+      fi
+    fi
     run_cli "$CLI_SLOT"
     if [ "$CLI_STATUS" -eq 124 ]; then
       skip "The Claude Code CLI timed out (no answer within ${CLI_MAX_TIME} seconds)."
@@ -557,20 +563,16 @@ else
     CLI_LIMITED=true
     CLI_LIMITS="${CLI_LIMITS:+${CLI_LIMITS}; }${CLI_SLOT}: $(cli_detail)"
     echo "ai-verify: the ${CLI_SLOT} Claude subscription hit a usage limit" >&2
-    if [ "$CLI_SLOT" = primary ]; then
-      SKIP_NOTE="_The primary Claude subscription hit a usage limit, so this ran on the fallback subscription._"
-    fi
   done
 
   if [ "$CLI_LIMITED" = true ]; then
-    SKIP_NOTE=""
+    FALLBACK_NOTE=""
     if [ "${#CLI_SLOTS[@]}" -gt 1 ]; then
       skip "Both Claude subscriptions hit a usage limit (${CLI_LIMITS})."
-    elif [ "$CLI_SLOT" = primary ]; then
-      skip "The Claude subscription hit a usage limit (${CLI_LIMITS}). There is no second subscription to try: \`CLAUDE_CODE_OAUTH_TOKEN_FALLBACK\` is unset or the same token."
-    else
-      skip "The Claude subscription hit a usage limit (${CLI_LIMITS})."
     fi
+    CLI_LIMIT_REASON="The Claude subscription hit a usage limit (${CLI_LIMITS})."
+    [ "$CLI_SLOT" = fallback ] || CLI_LIMIT_REASON+=" There is no second subscription to try: \`CLAUDE_CODE_OAUTH_TOKEN_FALLBACK\` is unset or the same token."
+    skip "$CLI_LIMIT_REASON"
   fi
 
   if [ "$CLI_STATUS" -ne 0 ]; then
@@ -590,15 +592,6 @@ else
 
   TEXT="$(printf '%s' "$CLI_OUT" | jq -r '.result // empty' 2>/dev/null)"
   echo "ai-verify: the ${CLI_SLOT} Claude subscription answered" >&2
-  # The comment says so only when the fallback answered: a verdict on the
-  # primary reads exactly as it did before there was a fallback.
-  if [ "$CLI_SLOT" = fallback ]; then
-    if [ -n "$CLI_LIMITS" ]; then
-      ANSWERED_NOTE="_Answered on the fallback Claude subscription: the primary hit a usage limit._"
-    else
-      ANSWERED_NOTE="_Answered on the fallback Claude subscription (no primary token is configured)._"
-    fi
-  fi
 fi
 
 if [ -z "$TEXT" ]; then
@@ -662,9 +655,11 @@ printf '%s\n' "$VERDICT_JSON" > "$VERDICT_OUT"
     echo
     echo "_This verdict read the steward's confirmation evidence${CONFIRM_URL:+ ([comment](${CONFIRM_URL}))}._"
   fi
-  if [ -n "$ANSWERED_NOTE" ]; then
+  # Only a run on the fallback says which subscription answered: a verdict on
+  # the primary reads exactly as it did before there was a fallback.
+  if [ -n "$FALLBACK_NOTE" ]; then
     echo
-    echo "$ANSWERED_NOTE"
+    echo "$FALLBACK_NOTE"
   fi
   if [ -n "$INFO_ADVISORIES" ]; then
     # A fence longer than any backtick run in the list, which quotes titles.

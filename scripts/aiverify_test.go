@@ -81,10 +81,11 @@ func aiVerifyFixture(t *testing.T, today string) (dir, bin, context string) {
 // aiVerifyRun is what one run of ai-verify.sh left behind: the system prompt and
 // message the stub claude was handed ("" when the CLI was not called), whether a
 // stub curl was and the request body it read on stdin, the verdict and comment
-// files, and what the script printed (stdout and stderr together).
+// files, what the script printed (stdout and stderr together), and the token
+// log stubClaudeByToken appends to ("" for the other stubs).
 type aiVerifyRun struct {
-	system, stdin, verdict, comment, request, log string
-	curl                                          bool
+	system, stdin, verdict, comment, request, log, tokens string
+	curl                                                  bool
 }
 
 // runAIVerify runs ai-verify.sh over context with bin (stubBin) first on PATH
@@ -120,6 +121,7 @@ func runAIVerifyExit(t *testing.T, bin, context string, env ...string) (aiVerify
 	stdin, _ := os.ReadFile(filepath.Join(out, "stdin.txt"))
 	_, curlErr := os.Stat(filepath.Join(out, "curl-called"))
 	request, _ := os.ReadFile(filepath.Join(out, "request.json"))
+	tokens, _ := os.ReadFile(filepath.Join(out, "tokens.txt"))
 	// A run that wrote no verdict died before skip() could, and its output is
 	// what says why.
 	verdict, verdictErr := os.ReadFile(filepath.Join(out, "verdict.json"))
@@ -130,6 +132,7 @@ func runAIVerifyExit(t *testing.T, bin, context string, env ...string) (aiVerify
 	return aiVerifyRun{
 		system: string(system), stdin: string(stdin), request: string(request),
 		verdict: string(verdict), comment: string(comment), curl: curlErr == nil, log: string(b),
+		tokens: string(tokens),
 	}, runErr
 }
 
@@ -1089,21 +1092,9 @@ func TestAIVerifyReuseWithConfirmation(t *testing.T) {
 	empty := write("empty.txt", "")
 	confirm := write("confirm.txt", confirmJSON(t, confirmRecords, confirmAnswers))
 	noComments := write("none.json", "[]")
-	reuse := abs(t, filepath.Join("..", ".github", "scripts", "ai-verify-reuse.sh"))
 	run := func(comments string, judging ...string) map[string]string {
 		t.Helper()
-		out := filepath.Join(t.TempDir(), "output")
-		cmd := exec.Command("bash", append([]string{reuse, context, "3189"}, judging...)...)
-		cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "COMMENTS_FILE=" + comments, "GITHUB_OUTPUT=" + out}
-		if b, err := cmd.CombinedOutput(); err != nil {
-			t.Fatalf("ai-verify-reuse.sh: %v\n%s", err, b)
-		}
-		got := map[string]string{}
-		for line := range strings.SplitSeq(strings.TrimSpace(readFile(t, out)), "\n") {
-			k, v, _ := strings.Cut(line, "=")
-			got[k] = v
-		}
-		return got
+		return runAIVerifyReuse(t, context, comments, nil, judging...)
 	}
 	without := run(noComments, inputs)["key"]
 	if got := run(noComments, inputs, empty)["key"]; got != without {
@@ -1115,21 +1106,8 @@ func TestAIVerifyReuseWithConfirmation(t *testing.T) {
 	}
 
 	// The post step's own lines, run over a comment ai-verify.sh wrote.
-	m := postLines.FindStringSubmatch(readFile(t, filepath.Join("..", ".github", "workflows", "ai-verify.yml")))
-	if m == nil {
-		t.Fatal("ai-verify.yml: no context and key lines in the post step")
-	}
-	post := t.TempDir()
-	writeFile(t, filepath.Join(post, "context.txt"), contextText)
 	const written = "### AI verification: flagged\n\nlead:\n\n- a finding\n\n_This verdict read the steward's confirmation evidence._\n\n<!-- ai-verify-confirm: 123 -->\n"
-	writeFile(t, filepath.Join(post, "comment.md"), written)
-	cmd := exec.Command("bash", "-c", "set -euo pipefail\n"+m[1])
-	cmd.Dir = post
-	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "verdict=flag", "KEY=" + key}
-	if b, err := cmd.CombinedOutput(); err != nil {
-		t.Fatalf("the post step's lines: %v\n%s", err, b)
-	}
-	body := readFile(t, filepath.Join(post, "comment.md"))
+	body := runAIVerifyPostStep(t, contextText, written, "flag", key)
 	sum := sha256.Sum256([]byte(contextText))
 	wantTail := "<!-- ai-verify-confirm: 123 -->\n\n<!-- ai-verify-context: " + hex.EncodeToString(sum[:]) + " -->\n" +
 		"<!-- ai-verify-key: " + key + " verdict: flag -->\n"
@@ -1181,13 +1159,54 @@ func TestAIVerifyFindingIsOneLine(t *testing.T) {
 	}
 }
 
+// runAIVerifyReuse runs ai-verify-reuse.sh over context for PR 3189 with the
+// judging files given and COMMENTS_FILE=comments (plus env), and returns its
+// GITHUB_OUTPUT lines as a map.
+func runAIVerifyReuse(t *testing.T, context, comments string, env []string, judging ...string) map[string]string {
+	t.Helper()
+	reuse := abs(t, filepath.Join("..", ".github", "scripts", "ai-verify-reuse.sh"))
+	out := filepath.Join(t.TempDir(), "output")
+	cmd := exec.Command("bash", append([]string{reuse, context, "3189"}, judging...)...)
+	cmd.Env = append([]string{"PATH=" + os.Getenv("PATH"), "COMMENTS_FILE=" + comments, "GITHUB_OUTPUT=" + out}, env...)
+	if b, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("ai-verify-reuse.sh: %v\n%s", err, b)
+	}
+	got := map[string]string{}
+	for line := range strings.SplitSeq(strings.TrimSpace(readFile(t, out)), "\n") {
+		k, v, _ := strings.Cut(line, "=")
+		got[k] = v
+	}
+	return got
+}
+
+// runAIVerifyPostStep runs the workflow post step's own lines (postLines) over
+// a comment ai-verify.sh wrote for contextText, with that verdict and reuse
+// key, and returns the comment as the step leaves it.
+func runAIVerifyPostStep(t *testing.T, contextText, comment, verdict, key string) string {
+	t.Helper()
+	m := postLines.FindStringSubmatch(readFile(t, filepath.Join("..", ".github", "workflows", "ai-verify.yml")))
+	if m == nil {
+		t.Fatal("ai-verify.yml: no context and key lines in the post step")
+	}
+	post := t.TempDir()
+	writeFile(t, filepath.Join(post, "context.txt"), contextText)
+	writeFile(t, filepath.Join(post, "comment.md"), comment)
+	cmd := exec.Command("bash", "-c", "set -euo pipefail\n"+m[1])
+	cmd.Dir = post
+	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "verdict=" + verdict, "KEY=" + key}
+	if b, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("the post step's lines: %v\n%s", err, b)
+	}
+	return readFile(t, filepath.Join(post, "comment.md"))
+}
+
 // stubClaudeByToken is a claude CLI whose answer depends on the subscription
 // token it runs on: MODE_<token> is `pass` (the default), `limited` (the CLI's
 // weekly-limit result, exit 1), `stderr429` (a 429 on stderr and nothing on
 // stdout, exit 1), `broken` (a server error, exit 1) or `warnpass` (a rate-limit
 // warning on stderr, then a pass). It appends one `<token>|<fallback variable>`
-// line per call to $OUTDIR/tokens.txt, so a test reads which token reached the
-// CLI and that the fallback variable did not.
+// line per call to $OUTDIR/tokens.txt (aiVerifyRun.tokens), so a test reads
+// which token reached the CLI and that the fallback variable did not.
 const stubClaudeByToken = `#!/usr/bin/env bash
 cat > "$OUTDIR/stdin.txt"
 printf '%s|%s\n' "$CLAUDE_CODE_OAUTH_TOKEN" "${CLAUDE_CODE_OAUTH_TOKEN_FALLBACK-unset}" >> "$OUTDIR/tokens.txt"
@@ -1216,7 +1235,7 @@ func TestAIVerifySubscriptionFallback(t *testing.T) {
 	requireTools(t, "bash", "jq", "iconv", "perl", "env")
 	const primary, fallback = "primarysecret", "fallbacksecret"
 	const limit = "You've hit your weekly limit · resets Dec 21, 7pm (UTC)"
-	const retried = "_Answered on the fallback Claude subscription: the primary hit a usage limit._"
+	const retried = "_The primary Claude subscription hit a usage limit, so this ran on the fallback subscription._"
 	for _, tc := range []struct {
 		name       string
 		env        []string
@@ -1268,8 +1287,7 @@ func TestAIVerifySubscriptionFallback(t *testing.T) {
 			env: []string{"CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback,
 				"MODE_" + primary + "=limited", "MODE_" + fallback + "=broken"},
 			wantTokens: []string{primary, fallback}, wantSkip: true,
-			want: []string{"invocation failed (exit 1): API Error: 500 Internal server error\n\n" +
-				"_The primary Claude subscription hit a usage limit, so this ran on the fallback subscription._"}},
+			want: []string{"invocation failed (exit 1): API Error: 500 Internal server error\n\n" + retried}},
 		{name: "the fallback alone is the token",
 			env:        []string{"CLAUDE_CODE_OAUTH_TOKEN=", "CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=" + fallback},
 			wantTokens: []string{fallback},
@@ -1283,24 +1301,16 @@ func TestAIVerifySubscriptionFallback(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			dir, bin, context := aiVerifyFixture(t, "2026-01-01")
-			writeFile(t, filepath.Join(bin, "claude"), stubClaudeByToken)
-			if err := os.Chmod(filepath.Join(bin, "claude"), 0o755); err != nil {
+			_, bin, context := aiVerifyFixture(t, "2026-01-01")
+			if err := os.WriteFile(filepath.Join(bin, "claude"), []byte(stubClaudeByToken), 0o755); err != nil {
 				t.Fatal(err)
 			}
-			// OUTDIR is the run's own; the stub's token log goes beside the fixture.
-			tokens := filepath.Join(dir, "tokens")
-			if err := os.Mkdir(tokens, 0o755); err != nil {
-				t.Fatal(err)
-			}
-			env := append([]string{"CLAUDE_CODE_OAUTH_TOKEN=" + primary}, tc.env...)
-			env = append(env, "OUTDIR="+tokens)
-			r, err := runAIVerifyExit(t, bin, context, env...)
+			r, err := runAIVerifyExit(t, bin, context, append([]string{"CLAUDE_CODE_OAUTH_TOKEN=" + primary}, tc.env...)...)
 			if skipped := err != nil; skipped != tc.wantSkip {
 				t.Fatalf("got a skip %v, want %v: %v\n%s", skipped, tc.wantSkip, err, r.comment)
 			}
 			var ran []string
-			for line := range strings.SplitSeq(strings.TrimSpace(readFile(t, filepath.Join(tokens, "tokens.txt"))), "\n") {
+			for line := range strings.SplitSeq(strings.TrimSpace(r.tokens), "\n") {
 				token, fallbackVar, _ := strings.Cut(line, "|")
 				ran = append(ran, token)
 				if fallbackVar != "unset" {
@@ -1356,26 +1366,13 @@ func TestAIVerifyFallbackKeepsTheReuseKey(t *testing.T) {
 	}
 
 	dir, bin, context := aiVerifyFixture(t, "2026-01-01")
-	writeFile(t, filepath.Join(bin, "claude"), stubClaudeByToken)
-	if err := os.Chmod(filepath.Join(bin, "claude"), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(bin, "claude"), []byte(stubClaudeByToken), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	inputs := writeFile(t, filepath.Join(dir, "verify-inputs.txt"), "format=summary origin=contributor day=2026-01-01\n")
-	reuse := abs(t, filepath.Join("..", ".github", "scripts", "ai-verify-reuse.sh"))
 	runReuse := func(comments string, env ...string) map[string]string {
 		t.Helper()
-		out := filepath.Join(t.TempDir(), "output")
-		cmd := exec.Command("bash", reuse, context, "3189", inputs)
-		cmd.Env = append([]string{"PATH=" + os.Getenv("PATH"), "COMMENTS_FILE=" + comments, "GITHUB_OUTPUT=" + out}, env...)
-		if b, err := cmd.CombinedOutput(); err != nil {
-			t.Fatalf("ai-verify-reuse.sh: %v\n%s", err, b)
-		}
-		got := map[string]string{}
-		for line := range strings.SplitSeq(strings.TrimSpace(readFile(t, out)), "\n") {
-			k, v, _ := strings.Cut(line, "=")
-			got[k] = v
-		}
-		return got
+		return runAIVerifyReuse(t, context, comments, env, inputs)
 	}
 	none := writeFile(t, filepath.Join(dir, "none.json"), "[]")
 	key := runReuse(none, "CLAUDE_CODE_OAUTH_TOKEN=a")["key"]
@@ -1384,24 +1381,11 @@ func TestAIVerifyFallbackKeepsTheReuseKey(t *testing.T) {
 	}
 
 	r := runAIVerify(t, bin, context, "CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=b", "MODE_test=limited")
-	if !strings.Contains(r.comment, "Answered on the fallback Claude subscription") {
+	if !strings.Contains(r.comment, "so this ran on the fallback subscription") {
 		t.Fatalf("the fallback did not answer: %q", r.comment)
 	}
-	m := postLines.FindStringSubmatch(yml)
-	if m == nil {
-		t.Fatal("ai-verify.yml: no context and key lines in the post step")
-	}
-	post := t.TempDir()
-	writeFile(t, filepath.Join(post, "context.txt"), readFile(t, context))
-	writeFile(t, filepath.Join(post, "comment.md"), r.comment)
-	cmd := exec.Command("bash", "-c", "set -euo pipefail\n"+m[1])
-	cmd.Dir = post
-	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "verdict=pass", "KEY=" + key}
-	if b, err := cmd.CombinedOutput(); err != nil {
-		t.Fatalf("the post step's lines: %v\n%s", err, b)
-	}
-	b, err := json.Marshal([]confirmComment{stewardComment(1, "2026-01-01T00:00:00Z", "github-actions[bot]", "",
-		readFile(t, filepath.Join(post, "comment.md")))})
+	posted := runAIVerifyPostStep(t, readFile(t, context), r.comment, "pass", key)
+	b, err := json.Marshal([]confirmComment{stewardComment(1, "2026-01-01T00:00:00Z", "github-actions[bot]", "", posted)})
 	if err != nil {
 		t.Fatal(err)
 	}
