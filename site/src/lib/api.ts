@@ -276,8 +276,13 @@ export interface RecordingCredit {
   recording_id: string
 }
 
-/** A portrait style: the keys of a person's `portraits`. */
-export type PortraitStyle = 'flat' | 'painted' | 'engraved'
+/** The portrait styles, the keys of a person's `portraits`, in their fixed
+    order (the API's and the artifact's; the first is the one a page prefers).
+    Mirrors person.schema.json's `portraits` properties; api.test.ts pins the two. */
+export const PORTRAIT_STYLES = ['flat', 'painted', 'engraved'] as const
+
+/** A portrait style. */
+export type PortraitStyle = (typeof PORTRAIT_STYLES)[number]
 
 /** fanart.tv portrait URLs, one per stated style. The URL is a reference: the
     image is hosted and licensed by fanart.tv, not part of the CC0 data. */

@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
+  PORTRAIT_STYLES,
   SERIES_ORDERINGS,
   formatLanguage,
   getCoverageWorks,
@@ -22,6 +23,17 @@ describe('SERIES_ORDERINGS', () => {
       readFileSync(new URL('../../../schema/common.schema.json', import.meta.url), 'utf8')
     )
     expect([...SERIES_ORDERINGS]).toEqual(schema.$defs.series_ordering.enum)
+  })
+})
+
+// The portrait styles are the schema's portraits keys, so the site never offers
+// a style the data cannot hold or drops one it does.
+describe('PORTRAIT_STYLES', () => {
+  it('matches the schema portraits keys exactly, in order', () => {
+    const schema = JSON.parse(
+      readFileSync(new URL('../../../schema/person.schema.json', import.meta.url), 'utf8')
+    )
+    expect([...PORTRAIT_STYLES]).toEqual(Object.keys(schema.properties.portraits.properties))
   })
 })
 

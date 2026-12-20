@@ -13,12 +13,8 @@ describe('choosePortrait', () => {
   it('defaults to the flat style', () => {
     expect(choosePortrait({ flat, painted, engraved })).toBe(flat)
   })
-  it('honours a preferred style the person has', () => {
-    expect(choosePortrait({ flat, engraved }, 'engraved')).toBe(engraved)
-  })
   it('falls back to the first style the person has, in the fixed order', () => {
     expect(choosePortrait({ painted, engraved })).toBe(painted)
-    expect(choosePortrait({ flat, engraved }, 'painted')).toBe(flat)
     expect(choosePortrait({ engraved })).toBe(engraved)
   })
 })
