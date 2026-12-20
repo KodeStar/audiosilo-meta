@@ -478,10 +478,11 @@ else
   if ! command -v timeout >/dev/null 2>&1; then
     skip "\`timeout\` (GNU coreutils) is not installed on the runner, so the Claude Code CLI cannot be given a time limit."
   fi
-  # Each attempt has its own CLI_MAX_TIME. A second attempt only follows a
-  # usage-limit refusal, which comes back at once, so the two still fit the
-  # job's 30 minutes.
+  # The attempts share CLI_MAX_TIME: a second one (only after a usage-limit
+  # refusal, which usually comes back at once) gets what the first left, so a
+  # refusal that came late cannot push this step past the job's 30 minutes.
   CLI_MAX_TIME=900
+  CLI_DEADLINE=$((SECONDS + CLI_MAX_TIME))
 
   # run_cli <slot> runs the CLI once on that slot's subscription token, setting
   # CLI_OUT, CLI_STATUS and CLI_ERR_FILE. The token reaches the CLI as its
@@ -489,7 +490,8 @@ else
   # process listing would show), and the fallback variable is removed from that
   # environment, so the CLI sees exactly the one token it runs on.
   run_cli() {
-    local token
+    local token limit=$((CLI_DEADLINE - SECONDS))
+    [ "$limit" -ge 1 ] || limit=1
     case "$1" in
     primary) token="$CLAUDE_CODE_OAUTH_TOKEN" ;;
     *) token="$CLAUDE_CODE_OAUTH_TOKEN_FALLBACK" ;;
@@ -497,7 +499,7 @@ else
     CLI_STATUS=0
     CLI_ERR_FILE="$WORK_DIR/cli-$1.err"
     CLI_OUT="$(printf '%s' "$USER_MSG" | CLAUDE_CODE_OAUTH_TOKEN="$token" \
-      env -u CLAUDE_CODE_OAUTH_TOKEN_FALLBACK timeout --kill-after=30 "$CLI_MAX_TIME" claude -p \
+      env -u CLAUDE_CODE_OAUTH_TOKEN_FALLBACK timeout --kill-after=30 "$limit" claude -p \
       --system-prompt "$SYSTEM" \
       --model "$MODEL" \
       --output-format json \

@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -38,9 +39,11 @@ printf '%s' '{"result":"{\"verdict\":\"pass\",\"findings\":[]}"}'
 
 // stubTimeout stands in for GNU timeout, which macOS does not ship: it drops the
 // options and the duration and runs the command, as timeout does when the
-// command answers in time.
+// command answers in time. It appends the duration to $OUTDIR/timeouts.txt
+// (aiVerifyRun.timeouts).
 const stubTimeout = `#!/usr/bin/env bash
 while [ "${1#-}" != "$1" ]; do shift; done
+[ -z "${OUTDIR:-}" ] || printf '%s\n' "$1" >> "$OUTDIR/timeouts.txt"
 shift
 exec "$@"
 `
@@ -82,10 +85,11 @@ func aiVerifyFixture(t *testing.T, today string) (dir, bin, context string) {
 // message the stub claude was handed ("" when the CLI was not called), whether a
 // stub curl was and the request body it read on stdin, the verdict and comment
 // files, what the script printed (stdout and stderr together), and the token
-// log stubClaudeByToken appends to ("" for the other stubs).
+// log stubClaudeByToken appends to ("" for the other stubs) and the time limits
+// the CLI ran under, one per line.
 type aiVerifyRun struct {
-	system, stdin, verdict, comment, request, log, tokens string
-	curl                                                  bool
+	system, stdin, verdict, comment, request, log, tokens, timeouts string
+	curl                                                            bool
 }
 
 // runAIVerify runs ai-verify.sh over context with bin (stubBin) first on PATH
@@ -122,6 +126,7 @@ func runAIVerifyExit(t *testing.T, bin, context string, env ...string) (aiVerify
 	_, curlErr := os.Stat(filepath.Join(out, "curl-called"))
 	request, _ := os.ReadFile(filepath.Join(out, "request.json"))
 	tokens, _ := os.ReadFile(filepath.Join(out, "tokens.txt"))
+	timeouts, _ := os.ReadFile(filepath.Join(out, "timeouts.txt"))
 	// A run that wrote no verdict died before skip() could, and its output is
 	// what says why.
 	verdict, verdictErr := os.ReadFile(filepath.Join(out, "verdict.json"))
@@ -132,7 +137,7 @@ func runAIVerifyExit(t *testing.T, bin, context string, env ...string) (aiVerify
 	return aiVerifyRun{
 		system: string(system), stdin: string(stdin), request: string(request),
 		verdict: string(verdict), comment: string(comment), curl: curlErr == nil, log: string(b),
-		tokens: string(tokens),
+		tokens: string(tokens), timeouts: string(timeouts),
 	}, runErr
 }
 
@@ -1202,20 +1207,22 @@ func runAIVerifyPostStep(t *testing.T, contextText, comment, verdict, key string
 
 // stubClaudeByToken is a claude CLI whose answer depends on the subscription
 // token it runs on: MODE_<token> is `pass` (the default), `limited` (the CLI's
-// weekly-limit result, exit 1), `stderr429` (a 429 on stderr and nothing on
-// stdout, exit 1), `broken` (a server error, exit 1), `warnpass` (a rate-limit
-// warning on stderr, then a pass), `killed` (a rate-limit warning on stderr,
-// then exit 137, timeout's KILL after the time limit) or `echo` (an error on
-// stderr quoting the token it ran on, exit 1). It appends one `<token>|<fallback variable>` line
-// per call to $OUTDIR/tokens.txt (aiVerifyRun.tokens), so a test reads which
-// token reached the CLI and that the fallback variable did not.
+// weekly-limit result, exit 1), `slowlimited` (that result after 2 seconds),
+// `stderr429` (a 429 on stderr and nothing on stdout, exit 1), `broken` (a
+// server error, exit 1), `warnpass` (a rate-limit warning on stderr, then a
+// pass), `killed` (a rate-limit warning on stderr, then exit 137, timeout's
+// KILL after the time limit) or `echo` (an error on stderr quoting the token it
+// ran on, exit 1). It appends one `<token>|<fallback variable>` line per call
+// to $OUTDIR/tokens.txt (aiVerifyRun.tokens), so a test reads which token
+// reached the CLI and that the fallback variable did not.
 const stubClaudeByToken = `#!/usr/bin/env bash
 cat > "$OUTDIR/stdin.txt"
 printf '%s|%s\n' "$CLAUDE_CODE_OAUTH_TOKEN" "${CLAUDE_CODE_OAUTH_TOKEN_FALLBACK-unset}" >> "$OUTDIR/tokens.txt"
 mode_var="MODE_$CLAUDE_CODE_OAUTH_TOKEN"
 pass='{"type":"result","subtype":"success","is_error":false,"result":"{\"verdict\":\"pass\",\"findings\":[]}"}'
 case "${!mode_var:-pass}" in
-limited)
+limited|slowlimited)
+  [ "${!mode_var}" = limited ] || sleep 2
   printf '%s' '{"type":"result","subtype":"success","is_error":true,"result":"You'"'"'ve hit your weekly limit · resets Dec 21, 7pm (UTC)"}'
   exit 1 ;;
 stderr429) echo "API Error: 429 Too Many Requests" >&2; exit 1 ;;
@@ -1352,6 +1359,31 @@ func TestAIVerifySubscriptionFallback(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// TestAIVerifyFallbackSharesTheTimeLimit: the fallback's attempt gets the time
+// the primary's left, not a fresh CLI_MAX_TIME, so a refusal that came late
+// cannot run the step past the job's timeout-minutes (a cancelled job posts no
+// comment).
+func TestAIVerifyFallbackSharesTheTimeLimit(t *testing.T) {
+	t.Parallel()
+	requireTools(t, "bash", "jq", "iconv", "perl", "env")
+	_, bin, context := aiVerifyFixture(t, "2026-01-01")
+	if err := os.WriteFile(filepath.Join(bin, "claude"), []byte(stubClaudeByToken), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	r := runAIVerify(t, bin, context, "CLAUDE_CODE_OAUTH_TOKEN=p", "CLAUDE_CODE_OAUTH_TOKEN_FALLBACK=f", "MODE_p=slowlimited")
+	var limits []int
+	for line := range strings.SplitSeq(strings.TrimSpace(r.timeouts), "\n") {
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			t.Fatalf("time limit %q: %v", line, err)
+		}
+		limits = append(limits, n)
+	}
+	if len(limits) != 2 || limits[0] != 900 || limits[1] > 898 || limits[1] < 1 {
+		t.Errorf("the CLI ran under time limits %v, want 900 then at most 898 (the primary took 2 seconds)", limits)
 	}
 }
 
