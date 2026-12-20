@@ -271,3 +271,39 @@ func TestMergePeopleKeepsTheLifeSpanConsistent(t *testing.T) {
 		t.Errorf("notes %v do not name the dropped birth_year", tx.notes)
 	}
 }
+
+// A person's portraits fill style by style like the xref members: the survivor's own
+// portrait wins, the loser's fills a style it lacks (its URL keeping the retired
+// slug, which pkg/check accepts once the fold tombstones it onto the survivor), and a
+// portrait chosen away is named in the notes.
+func TestMergePeopleCarriesTheLosersPortraits(t *testing.T) {
+	url := func(style, slug string) string {
+		return "https://assets.fanart.tv/people/" + style + "/" + slug + ".webp?v=bf88609d"
+	}
+	files := hunterTree(t)
+	files["people/ja/james-a-hunter.json"] = testpack.WithFields(t, files["people/ja/james-a-hunter.json"],
+		map[string]any{"portraits": map[string]string{"flat": url("flat", "james-a-hunter")}})
+	files["people/ja/james-hunter.json"] = testpack.WithFields(t, files["people/ja/james-hunter.json"],
+		map[string]any{"portraits": map[string]string{"flat": url("flat", "james-hunter"), "painted": url("painted", "james-hunter")}})
+	data := seedTree(t, files)
+	rn, tx := planFixture(t, data)
+	if err := rn.mergePeople(tx, peopleFinding("james-a-hunter", "james-hunter")); err != nil {
+		t.Fatal(err)
+	}
+	got := rawentry.DecodeOr[map[string]string](tx.people.puts["james-a-hunter"]["portraits"])
+	want := map[string]string{"flat": url("flat", "james-a-hunter"), "painted": url("painted", "james-hunter")}
+	if len(got) != len(want) || got["flat"] != want["flat"] || got["painted"] != want["painted"] {
+		t.Errorf("portraits = %v, want %v", got, want)
+	}
+	if !slices.ContainsFunc(tx.notes, func(n string) bool {
+		return strings.Contains(n, "portraits.flat") && strings.Contains(n, url("flat", "james-hunter"))
+	}) {
+		t.Errorf("notes %v do not name the loser's flat portrait chosen away", tx.notes)
+	}
+	if err := tx.commit("fold"); err != nil {
+		t.Fatal(err)
+	}
+	if err := rn.apply(rn.plan.people.write); err != nil {
+		t.Fatalf("apply: %v (post-write problems %v)", err, rn.rep.PostProblems)
+	}
+}

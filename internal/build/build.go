@@ -45,13 +45,15 @@ import (
 // when recordings.abridgement retained the presence of the source's abridged
 // flag; bumped to 14 when the REVISION layer arrived - the page_revisions table
 // (each page's last meaningful content change) and meta(revisions_at,
-// revisions_base), which Build leaves empty and internal/revision fills.
+// revisions_base), which Build leaves empty and internal/revision fills;
+// bumped to 15 when a person's PORTRAITS arrived in the person_portraits table
+// (fanart.tv portrait URLs, one row per stated style).
 //
 // It versions what a reader may SELECT, so it is bumped only when a table or
 // column appears. Adding an index is invisible to every reader (the same rows
 // come back, faster), so the index additions below did not bump it - an older
 // artifact without them still serves correctly, just more slowly.
-const SchemaVersion = 14
+const SchemaVersion = 15
 
 const ddl = `
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -220,6 +222,17 @@ CREATE TABLE people (
 );
 
 CREATE INDEX idx_people_name_nocase ON people(name COLLATE NOCASE, id);
+
+-- schema_version 15: a person's portrait URLs (model.PersonPortraits), one row
+-- per stated style. The URL is a reference to an image fanart.tv hosts and
+-- licenses, not CC0 data of ours (LICENSING.md). The primary key IS the lookup
+-- index: every read is a person's rows.
+CREATE TABLE person_portraits (
+  person_id TEXT NOT NULL,
+  style     TEXT NOT NULL,
+  url       TEXT NOT NULL,
+  PRIMARY KEY (person_id, style)
+) WITHOUT ROWID;
 
 CREATE TABLE series (
   id       TEXT PRIMARY KEY,
@@ -513,8 +526,9 @@ func Build(cat *model.Catalog, outPath string, builtAt time.Time) (err error) {
 // through a statement prepared once instead. The handful of meta rows stay on a
 // plain tx.Exec - preparing for it would cost more than it saves.
 type stmts struct {
-	person    *sql.Stmt
-	personFTS *sql.Stmt
+	person         *sql.Stmt
+	personFTS      *sql.Stmt
+	personPortrait *sql.Stmt
 
 	work       *sql.Stmt
 	workAuthor *sql.Stmt
@@ -574,6 +588,7 @@ func prepareStmts(tx *sql.Tx) (*stmts, func(), error) {
 	}{
 		{&s.person, `INSERT INTO people(id, name, sort_name, description, wikidata, openlibrary, audible, license, librivox_reader_id, librivox_author_id, birth_year, death_year) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`},
 		{&s.personFTS, `INSERT INTO search_fts(kind, id, title, names, language) VALUES('person', ?, ?, '', '')`},
+		{&s.personPortrait, `INSERT INTO person_portraits(person_id, style, url) VALUES(?,?,?)`},
 
 		{&s.work, `INSERT INTO works(id, title, subtitle, language, first_published, description, added_at, wikidata, openlibrary, goodreads, license) VALUES(?,?,?,?,?,?,?,?,?,?,?)`},
 		{&s.workAuthor, `INSERT INTO work_authors(work_id, person_id, ord) VALUES(?,?,?)`},
@@ -636,6 +651,11 @@ func insertPeople(st *stmts, people []*model.Person) error {
 		}
 		if _, err := st.personFTS.Exec(p.ID, p.Name); err != nil {
 			return err
+		}
+		for style, url := range p.Portraits.All() {
+			if _, err := st.personPortrait.Exec(p.ID, style, url); err != nil {
+				return err
+			}
 		}
 	}
 	return nil

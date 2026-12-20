@@ -30,7 +30,7 @@ import (
 //
 // WHAT THE RECORD KEEPS. The target's own statements win, as a work merge's do, and
 // a loser fills only what the target does not state: sort_name, kind, description,
-// the life years, the xref members. Every value chosen away is named in the notes.
+// the life years, the xref members, the portrait styles. Every value chosen away is named in the notes.
 // sources union. A LibriVox id is identity, so a loser's id the target does not
 // state becomes the target's own, and one it states differently joins its alias list
 // (model.Person.LibrivoxAuthorAliases): the assertion is the evidenced decision the
@@ -162,6 +162,7 @@ func mergePersonFields(t *txn, merged, le entry, loser string) {
 		}
 	}
 	t.noteLost(fillXref(merged, le), loser)
+	t.noteLost(fillMembers(merged, le, "portraits"), loser)
 	for _, ns := range []struct{ id, aliases string }{
 		{"librivox_reader_id", "librivox_reader_aliases"},
 		{"librivox_author_id", "librivox_author_aliases"},

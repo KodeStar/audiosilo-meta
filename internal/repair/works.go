@@ -413,8 +413,16 @@ func fillStrings(into, from entry, fields ...string) []mergedFacts {
 // and only where the merged work states nothing, with the print-ISBN list unioned. A
 // recorded value is never replaced: two records of one book that disagree about a
 // QID are a fact somebody has to look at, not one to overwrite.
-func fillXref(merged, lw entry) []mergedFacts {
-	src, ok := lw["xref"]
+func fillXref(merged, lw entry) []mergedFacts { return fillMembers(merged, lw, "xref") }
+
+// fillMembers fills the merged record's object field from a loser's, member by
+// member and only where the merged record states nothing (fillXref's rule, which
+// a person's portraits share: the survivor's own portrait of a style wins, and the
+// loser's fills a style it lacks, its URL keeping the slug it was uploaded under -
+// which pkg/check accepts once the fold tombstones that slug onto the survivor).
+// Under xref, the print-ISBN list is unioned.
+func fillMembers(merged, lw entry, field string) []mergedFacts {
+	src, ok := lw[field]
 	if !ok {
 		return nil
 	}
@@ -423,14 +431,14 @@ func fillXref(merged, lw entry) []mergedFacts {
 		return nil
 	}
 	into := entry{}
-	if cur, ok := merged["xref"]; ok {
+	if cur, ok := merged[field]; ok {
 		if into, err = rawentry.Decode(cur); err != nil {
 			return nil
 		}
 	}
 	var lost []mergedFacts
 	for _, k := range rawentry.SortedKeys(from) {
-		if k == "isbn" {
+		if field == "xref" && k == "isbn" {
 			rawentry.SetListOrDrop(into, "isbn", rawentry.AppendUnique(into.Strs("isbn"), from.Strs("isbn")))
 			continue
 		}
@@ -441,14 +449,14 @@ func fillXref(merged, lw entry) []mergedFacts {
 		// Two records disagreeing about a QID is a fact somebody has to look at, and the
 		// surviving one is the reviewed record's - but the other must not vanish unrecorded.
 		if !sameRawMember(into, from, k) {
-			lost = append(lost, mergedFacts{field: "xref." + k, kept: factValue(into[k]), dropped: factValue(from[k])})
+			lost = append(lost, mergedFacts{field: field + "." + k, kept: factValue(into[k]), dropped: factValue(from[k])})
 		}
 	}
 	if len(into) == 0 {
-		merged.Drop("xref")
+		merged.Drop(field)
 		return lost
 	}
-	merged.SetRaw("xref", into.MustRaw())
+	merged.SetRaw(field, into.MustRaw())
 	return lost
 }
 

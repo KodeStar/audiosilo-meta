@@ -11,7 +11,7 @@ submission you agree to the terms below.
 | Code (tooling, schemas, CI, future server) | **AGPL-3.0-only** | See [`LICENSE`](LICENSE). Matches audiosilo-server. |
 | Data - factual core | **CC0-1.0** (public domain dedication) | The works, recordings, people, and series. Every such record carries `license: "CC0-1.0"`. |
 | Data - derived layer | **CC BY-SA 4.0** | Community-authored characters, recaps and work descriptions, and any Fandom / LibraryThing CK derived content. Kept in a **separate repository**, [KodeStar/audiosilo-meta-community](https://github.com/KodeStar/audiosilo-meta-community), as the `data/works-community/` pack family (each entry a work's `characters`, `recaps` and `description` members), so the boundary is a repository boundary as well as a schema-enforced one. |
-| Publisher blurbs, cover art | **Not accepted** | Referenced, never copied. Covers are URLs only; descriptions must be community-written. |
+| Publisher blurbs, cover art, person portraits | **Not accepted** | Referenced, never copied. Covers and fanart.tv portraits are URLs only (the image's licence is its host's); descriptions must be community-written. |
 
 ## Why two data licences
 
@@ -119,6 +119,8 @@ public domain under
 - People: author and narrator names, their identifiers, and the entity kind
   (individual / group / publisher / synthetic) when someone has classified the
   record - or, for `synthetic`, when the credit itself said so.
+  A person's portrait URLs are references, not images (see "Referenced, never
+  copied" below).
 - Series: names and the ordered list of member works (with string positions such
   as `"2.5"`).
 - Identifiers and cross-references of every kind.
@@ -132,12 +134,18 @@ not free to dedicate this way.
 
 ## Referenced, never copied
 
-Two categories of copyrighted expression are deliberately kept **out** of the
+These categories of copyrighted expression are deliberately kept **out** of the
 repository:
 
 - **Cover art** is stored as a URL (`cover_url`) pointing at the publisher's or
   retailer's own hosting. The repository never contains image files. This keeps
   the repo text-only and avoids redistributing copyrighted artwork.
+- **Person portraits** are stored as URLs (a person's `portraits`, one per
+  style) pointing at illustrations hosted by
+  [fanart.tv](https://fanart.tv). The URL is a reference and travels with the
+  CC0 record; the image itself is **not** part of the CC0 data and is not
+  licensed by this project - its licence is set by fanart.tv, and anyone
+  displaying it follows fanart.tv's terms.
 - **Publisher blurbs and marketing descriptions** are copyrighted and are not
   accepted. A book's description, if present, must be **community-written in the
   contributor's own words**. Pasting a publisher or retailer synopsis will be

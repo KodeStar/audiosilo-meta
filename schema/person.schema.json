@@ -71,11 +71,34 @@
       "description": "The year this person died, as a source stated it (LibriVox: an author's dod). Negative for a year BC; never before birth_year (pkg/check).",
       "$ref": "common.schema.json#/$defs/signed_year"
     },
+    "portraits": {
+      "description": "References to fanart.tv's illustrated portraits of this person, one URL per style. The URL is the data; the image is hosted by fanart.tv, is not part of the CC0 record and is licensed by fanart.tv (LICENSING.md). The URL's style directory must equal its key, and its slug must be this record's id or one that redirects to it (pkg/check): a file keeps the slug it was uploaded under when a merge later retires it.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "flat": {
+          "$ref": "#/$defs/portrait_url"
+        },
+        "painted": {
+          "$ref": "#/$defs/portrait_url"
+        },
+        "engraved": {
+          "$ref": "#/$defs/portrait_url"
+        }
+      }
+    },
     "license": {
       "$ref": "common.schema.json#/$defs/license"
     },
     "sources": {
       "$ref": "common.schema.json#/$defs/sources"
+    }
+  },
+  "$defs": {
+    "portrait_url": {
+      "type": "string",
+      "pattern": "^https://assets\\.fanart\\.tv/people/(flat|painted|engraved)/[a-z0-9]+(?:-[a-z0-9]+)*\\.webp\\?v=[0-9a-f]{8}$"
     }
   }
 }

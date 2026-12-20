@@ -480,6 +480,7 @@ func load(lst *pack.Listing, rdr *pack.Reader, opts LoadOptions) (Result, *pathI
 	checkAlternateTitles(cat, idx, add)
 	checkCreditPairs(cat, recs, idx, add)
 	checkPersonSlug(cat, idx, add)
+	checkPortraits(cat, idx, add)
 	checkUnslugFallback(cat, recs, idx, add)
 	checkReservedSlug(cat, idx, add)
 	checkRedirects(cat, workByID, peopleIDs, add)
