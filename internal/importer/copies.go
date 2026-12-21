@@ -318,20 +318,52 @@ func copyNamesCast(b sourceBook) bool {
 
 // copyCastRows is the narrator side of every listed copy whose fill may read
 // it, as rows carrying nothing else, for the run's credit decisions
-// (creditContextOf). A copy anchored on a catalogued recording that already
-// has narrators never fills, so its names stay out as the rest of the row does.
+// (creditContextOf). A copy that can never fill keeps its names out as the rest
+// of the row stays out, so it sways no other row's cleaning or initials
+// decision: one whose ASIN the catalogue already holds (the dedup skip), one
+// attachCopy refuses before reading the row (copyAnchorRec), and one whose
+// anchor's recording already has narrators.
 func (p *planner) copyCastRows(copies []sourceBook) []sourceBook {
+	present := make(map[string]bool, len(copies))
+	for _, b := range copies {
+		present[NormalizeASIN(b.str("asin"))] = true
+	}
 	var out []sourceBook
 	for _, b := range copies {
-		if !copyNamesCast(b) {
+		asin := NormalizeASIN(b.str("asin"))
+		if p.asins[asin] || !copyNamesCast(b) {
 			continue
 		}
-		if ri := p.recAt(p.asinLoc[p.copiesOf[NormalizeASIN(b.str("asin"))]]); ri != nil && len(ri.narrators) > 0 {
+		if ri := p.copyAnchorRec(asin, present); ri == nil || ri.librivox || len(ri.narrators) > 0 {
 			continue
 		}
 		out = append(out, sourceBook{narrators: b.narrators})
 	}
 	return out
+}
+
+// copyAnchorRec is the catalogued recording copy asin would join, as attachCopy
+// will locate it, nil where attachCopy refuses the anchor whatever the row says:
+// a copy of itself, a shared anchor, or one neither catalogued nor another copy
+// row of this run (planCopies attaches a chain from its catalogued head; a
+// cycle, or a chain whose head is not catalogued, attaches nothing). present is
+// the run's copy ASINs.
+func (p *planner) copyAnchorRec(asin string, present map[string]bool) *recInfo {
+	for seen := map[string]bool{}; !seen[asin]; {
+		seen[asin] = true
+		anchor := p.copiesOf[asin]
+		if anchor == asin || p.sharedASINs[anchor] {
+			return nil
+		}
+		if ref, located := p.asinLoc[anchor]; located {
+			return p.recAt(ref)
+		}
+		if !present[anchor] {
+			return nil
+		}
+		asin = anchor
+	}
+	return nil
 }
 
 // recAt is the recording ref names, nil when the plan holds none (the zero

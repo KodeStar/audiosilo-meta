@@ -324,6 +324,32 @@ func TestCopyFillReusesACataloguedNarrator(t *testing.T) {
 	}
 }
 
+// A copy attachCopy refuses whatever the row says (an unknown anchor, a copy of
+// itself, a chain whose head is not catalogued) never fills, so its narrators
+// stay out of the run's credit decisions: the list rule never reads them, and
+// no merge of theirs is reported.
+func TestRefusedCopyNarratorsStayOutOfTheCreditDecisions(t *testing.T) {
+	cast := `[{"name":"Kenichi"},{"name":"Kenichi Kenichi"}]`
+	for name, copies := range map[string]map[string]string{
+		"unknown anchor": {"B0HLR5UK01": "B0HLR5ZZZZ"},
+		"copy of itself": {"B0HLR5UK01": "B0HLR5UK01"},
+		"unrooted chain": {"B0HLR5UK01": "B0HLR5AU01", "B0HLR5AU01": "B0HLR5ZZZZ"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			dataDir := seedNarratorlessPreorder(t, "B0HLR5RWLZ", 600)
+			rows := []string{runeboundRow("B0HLR5UK01", "uk", preorderRelease, cast)}
+			if _, chained := copies["B0HLR5AU01"]; chained {
+				rows = append(rows, runeboundRow("B0HLR5AU01", "au", preorderRelease, cast))
+			}
+			sum := runCopies(t, dataDir, copies, rows...)
+			if sum.CopiesAttached != 0 || sum.FilledNarrators != 0 || len(sum.DoubledCreditMerges) != 0 {
+				t.Errorf("CopiesAttached/FilledNarrators/DoubledCreditMerges = %d/%d/%q, want 0/0/none",
+					sum.CopiesAttached, sum.FilledNarrators, sum.DoubledCreditMerges)
+			}
+		})
+	}
+}
+
 // --attach-editions lands a narrator-less preorder on the BARE work a
 // contributor added at its series position (meta#3389), as the work's first
 // recording; a released row with no narrator is not a candidate.
