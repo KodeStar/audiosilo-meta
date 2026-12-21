@@ -22,7 +22,8 @@ Four kinds of thing live in `data/`:
   `authors` when the source credited them there.
 - **Recording** - a *specific narration* of a work: its narrators (a **preorder**
   listed before its narrator is announced may leave them out until a listing
-  names them; a released recording always credits them), whether it is
+  names them; a released recording should credit them, and metacheck lists one
+  that does not as an advisory), whether it is
   abridged, its runtime, release date, publisher, region-scoped ASINs, ISBNs,
   cover URL, and chapters. One work can have many recordings. A production
   released in several marketplaces is still **one** recording - the region rides
