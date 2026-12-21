@@ -75,7 +75,9 @@ type FillTarget struct {
 	NeedChapters bool
 	// NeedNarrators marks a recording catalogued with NO narrators (a preorder
 	// whose listing named none, preorder.go): the fetched row's narrators fill
-	// it through the enrichment (fillNarrators).
+	// it through the enrichment (fillNarrators). Only SelectFillTargets reads
+	// it, as a reason to select; the fill itself is the row's whatever the
+	// target says, so the refresh's targets leave it unset.
 	NeedNarrators bool
 	// RefreshChapters asks for the chapters payload of a RELEASED listing even
 	// where the recording has a chapter list (SelectRefreshTargets): a release

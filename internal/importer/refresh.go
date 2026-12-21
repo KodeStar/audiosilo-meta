@@ -363,6 +363,6 @@ func (p *planner) reportRefreshes() {
 func SelectRefreshTargets(cat *model.Catalog, day string) []FillTarget {
 	return selectTargets(cat, func(r *model.Recording) (FillTarget, bool) {
 		ok := !releasedAfter(r.ReleaseDate, day) && awaitingRefresh(r.ReleaseDate, r.AddedAt, recordingFirstASIN(r), r.Sources)
-		return FillTarget{NeedCover: r.CoverURL == "", NeedChapters: len(r.Chapters) == 0, NeedNarrators: len(r.Narrators) == 0, RefreshChapters: true}, ok
+		return FillTarget{NeedCover: r.CoverURL == "", NeedChapters: len(r.Chapters) == 0, RefreshChapters: true}, ok
 	})
 }

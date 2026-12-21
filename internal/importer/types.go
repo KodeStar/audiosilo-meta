@@ -409,9 +409,11 @@ type Summary struct {
 	NarratorlessPreorders int
 	// FilledNarrators counts the narrator-less recordings whose narrators a row
 	// proven to be that production filled (fillNarrators): its own ASIN, or a
-	// --copies-of attachment. Not disjoint: a filled recording is also an
-	// Enriched, Attested or (for a copy) CopiesAttached one. Reported in a note
-	// of its own, never in the refresh's.
+	// --copies-of attachment. Mostly not disjoint: a filled recording is
+	// usually also an Enriched, Attested or (for a copy) CopiesAttached one. The
+	// exception is an exact-ASIN attestation of a record it may not overwrite,
+	// which fills the narrators and is counted here alone. Reported in a note of
+	// its own, never in the refresh's.
 	FilledNarrators int
 	// AttestedWorks / AttestedRecordings count the bulk-mirror-only records a
 	// USER-library run took over: the row's stated facts overwrote the mirror's
