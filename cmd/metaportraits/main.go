@@ -40,6 +40,9 @@ func run(args []string) int {
 	dryRun := fs.Bool("dry-run", false, "report what would change without writing anything")
 	base := fs.String("base", portraits.DefaultFeedBase, "the fanart.tv webservice base URL")
 	if err := fs.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return 0 // -h/--help is a successful outcome, not a usage error
+		}
 		return 2
 	}
 	if fs.NArg() > 0 {
