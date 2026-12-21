@@ -124,18 +124,6 @@ func (p *planner) fillNarrators(b sourceBook, ref RecRef, raw map[string]any, wa
 	return true
 }
 
-// fillNarratorsAt is fillNarrators for a caller holding no decoded record (the
-// --copies-of attachment): it reads the recording, fills it and commits it.
-func (p *planner) fillNarratorsAt(b sourceBook, ref RecRef, warn func(string, ...any)) {
-	entry, raw := p.recordingRaw(ref.Work, ref.Rec)
-	if raw == nil {
-		return
-	}
-	if p.fillNarrators(b, ref, raw, warn) {
-		p.commitRecording(ref, entry, raw)
-	}
-}
-
 // reportPreorderNarrators appends the run's aggregated notes: the preorders it
 // catalogued with no narrator, and the narrator-less recordings it filled. Both
 // are notes of their own, so the refresh's note (reportRefreshes), whose wording

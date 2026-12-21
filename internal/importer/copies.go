@@ -297,7 +297,10 @@ func (p *planner) fillCopyNarrators(b sourceBook, ref RecRef, warn func(string, 
 	if _, refused := refuseLibexCredits(nil, b.narrators); refused {
 		return
 	}
-	p.fillNarratorsAt(b, ref, warn)
+	entry, raw := p.recordingRaw(ref.Work, ref.Rec)
+	if raw != nil && p.fillNarrators(b, ref, raw, warn) {
+		p.commitRecording(ref, entry, raw)
+	}
 }
 
 // asinInRegion is the ASIN a recording's raw asin[] carries in region, "" when

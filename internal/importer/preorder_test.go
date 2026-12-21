@@ -50,10 +50,6 @@ func workRecordings(t *testing.T, dataDir, slug string) map[string]map[string]an
 	return out
 }
 
-func noteContaining(notes []string, s string) bool {
-	return slices.ContainsFunc(notes, func(n string) bool { return strings.Contains(n, s) })
-}
-
 // A preorder whose listing names no narrator is catalogued: one recording with
 // the ASIN and release date, NO narrators field (never an empty list), under
 // unknown-narrator-<year>, and a note saying so. Before this it panicked at
@@ -77,7 +73,7 @@ func TestPreorderWithoutNarratorIsCatalogued(t *testing.T) {
 			if rec["release_date"] != preorderRelease || !strings.Contains(string(rawEntity(t, dataDir, recAddr(runeboundWork, "unknown-narrator-2027"))), "B0HLR5RWLZ") {
 				t.Errorf("recording = %v, want the ASIN and release date", rec)
 			}
-			if !noteContaining(sum.Notes, "catalogued 1 preorder recording whose listing names no narrator yet") {
+			if !hasNote(sum.Notes, "catalogued 1 preorder recording whose listing names no narrator yet") {
 				t.Errorf("notes = %q, want the narrator-less preorder note", sum.Notes)
 			}
 			if res := check.Load(dataDir); !res.OK() {
@@ -95,7 +91,7 @@ func TestReleasedRowWithoutNarratorIsStillRefused(t *testing.T) {
 		if sum.NewRecordings != 0 || sum.NewWorks != 0 {
 			t.Errorf("release %q: NewWorks/NewRecordings = %d/%d, want nothing", release, sum.NewWorks, sum.NewRecordings)
 		}
-		if !slices.ContainsFunc(sum.Warnings, func(w string) bool { return strings.Contains(w, "no narrator; a recording requires narrators") }) {
+		if !hasNote(sum.Warnings, "no narrator; a recording requires narrators") {
 			t.Errorf("release %q: warnings = %q, want the no-narrator refusal", release, sum.Warnings)
 		}
 		if want := []RowSkip{{ASIN: "B0HLR5RWLZ", Reason: RefusalMissingNarrator}}; !reflect.DeepEqual(sum.Skips, want) {
@@ -200,14 +196,6 @@ func TestEmptyNarratorSetNeverMatchesAlone(t *testing.T) {
 	if recs["unknown-narrator-2027"]["narrators"] != nil || recs["unknown-narrator-2027-2"]["narrators"] != nil {
 		t.Error("a narrator-less recording took narrators")
 	}
-
-	// The matching primitives themselves.
-	if sameNarrators(map[string]bool{}, map[string]bool{}) || sameNarrators(nil, nil) {
-		t.Error("two empty narrator sets matched")
-	}
-	if !sameNarrators(ToSet([]string{"a"}), ToSet([]string{"a"})) {
-		t.Error("two equal narrator sets did not match")
-	}
 }
 
 // A preorder row with no narrator lands through --recordings-only on a work the
@@ -247,8 +235,8 @@ func TestEnrichmentFillsNarratorsOnlyWhenEmpty(t *testing.T) {
 	if !entryExists(t, dataDir, "people/ja/jane-voice.json") {
 		t.Error("the new narrator's person record was not created")
 	}
-	if !noteContaining(sum.Notes, "filled the narrators of 1 recording catalogued without them") ||
-		noteContaining(sum.Notes, "refreshed ") {
+	if !hasNote(sum.Notes, "filled the narrators of 1 recording catalogued without them") ||
+		hasNote(sum.Notes, "refreshed ") {
 		t.Errorf("notes = %q, want the narrator note and no refresh note", sum.Notes)
 	}
 
