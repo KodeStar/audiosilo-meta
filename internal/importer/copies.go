@@ -37,12 +37,15 @@ import (
 //     listing per marketplace, so a second is another product).
 //
 // What the pass never reads is the row's SERIES, nor its CREDITS but in one
-// case: a listed row is kept out of the batch's credit decisions and series
-// resolution (run), resolves no work by title and authors, and so forks no work
-// and touches no series, whatever its credits say. The one case is a recording
-// catalogued with NO narrators (a preorder whose listing named none,
-// preorder.go): a copy naming its cast fills them (fillCopyNarrators), after
-// every narrator refusal an unlisted row gets, and only that can mint a person.
+// case: a listed row is kept out of the batch's series resolution and of its
+// author-side credit decisions (run), resolves no work by title and authors,
+// and so forks no work and touches no series, whatever its credits say. The one
+// case is a recording catalogued with NO narrators (a preorder whose listing
+// named none, preorder.go): a copy naming its cast fills them
+// (fillCopyNarrators), after every narrator refusal an unlisted row gets, and
+// only that can mint a person. So a copy that may fill puts its narrators, and
+// nothing else, into the batch's credit decisions (copyCastRows), which the
+// fill resolves them through.
 // That is the point: the six regional copies of work reborn-as-a-demonic-tree-8
 // credit ["XKarnation","XKarnation XKarnation"], which the identity machinery
 // read as another author's book.
@@ -290,17 +293,52 @@ func (p *planner) attachCopy(b sourceBook, asin, anchor string) {
 // unlisted row's narrators get (refuseLibexCredits: the parse layer asked a
 // listed copy only the production rules), filling nothing from a list, a
 // placeholder or a name this catalogue cannot identify.
+//
+// Its names resolve as a created row's do, through the run's credit decisions
+// (planner.credits), which copyCastRows put this row's narrators into: a
+// narrator the catalogue holds under another spelling of the same initials is
+// that record, never a second person.
 func (p *planner) fillCopyNarrators(b sourceBook, ref RecRef, warn func(string, ...any)) {
-	if ws := p.works[ref.Work]; ws == nil || ws.recs[ref.Rec] == nil || len(ws.recs[ref.Rec].narrators) > 0 || len(b.narrators) == 0 {
-		return
-	}
-	if _, refused := refuseLibexCredits(nil, b.narrators); refused {
+	if ws := p.works[ref.Work]; ws == nil || ws.recs[ref.Rec] == nil || len(ws.recs[ref.Rec].narrators) > 0 || !copyNamesCast(b) {
 		return
 	}
 	entry, raw := p.recordingRaw(ref.Work, ref.Rec)
 	if raw != nil && p.fillNarrators(b, ref, raw, warn) {
 		p.commitRecording(ref, entry, raw)
 	}
+}
+
+// copyNamesCast reports whether copy row b names a cast its fill may take:
+// narrators, none of which a credit refusal an unlisted row gets would refuse
+// (refuseLibexCredits).
+func copyNamesCast(b sourceBook) bool {
+	if len(b.narrators) == 0 {
+		return false
+	}
+	_, refused := refuseLibexCredits(nil, b.narrators)
+	return !refused
+}
+
+// copyCastRows is the narrator side of every listed copy whose cast the fill
+// may read, as rows carrying nothing else, for the run's credit decisions
+// (creditContextOf): the copy's names are then resolved against the snapshot a
+// created row's are. A copy anchored on a catalogued recording that already has
+// narrators never fills, so its names stay out as the rest of the row does; one
+// anchored elsewhere (a row or copy of this run, or nothing) may, and is in.
+func (p *planner) copyCastRows(copies []sourceBook) []sourceBook {
+	var out []sourceBook
+	for _, b := range copies {
+		if !copyNamesCast(b) {
+			continue
+		}
+		if ref, ok := p.asinLoc[p.copiesOf[NormalizeASIN(b.str("asin"))]]; ok {
+			if ws := p.works[ref.Work]; ws != nil && ws.recs[ref.Rec] != nil && len(ws.recs[ref.Rec].narrators) > 0 {
+				continue
+			}
+		}
+		out = append(out, sourceBook{narrators: b.narrators})
+	}
+	return out
 }
 
 // asinInRegion is the ASIN a recording's raw asin[] carries in region, "" when

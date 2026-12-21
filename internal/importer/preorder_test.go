@@ -295,6 +295,35 @@ func TestCopyFillsTheNarratorsOfANarratorlessAnchor(t *testing.T) {
 	}
 }
 
+// A copy's narrators resolve through the run's credit decisions as a created
+// row's do, so a narrator the catalogue already holds is reused, never minted
+// again: by the same slug ("Existing Reader"), and by the initials decision
+// ("A.B. Kovacs" is the catalogued "AB Kovacs", which a decision taken without
+// the copy's names would have minted as a-b-kovacs).
+func TestCopyFillReusesACataloguedNarrator(t *testing.T) {
+	for name, tc := range map[string]struct{ credit, want string }{
+		"same slug":     {"Existing Reader", "existing-reader"},
+		"initials fold": {"A.B. Kovacs", "ab-kovacs"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			dataDir := seedNarratorlessPreorder(t, "B0HLR5RWLZ", 600)
+			seedTree(t, dataDir, map[string]string{
+				"people/ab/ab-kovacs.json": `{"id":"ab-kovacs","license":"CC0-1.0","name":"AB Kovacs","sources":[{"type":"user"}]}`,
+			})
+			sum := runCopies(t, dataDir, map[string]string{"B0HLR5UK01": "B0HLR5RWLZ"},
+				runeboundRow("B0HLR5UK01", "uk", preorderRelease, `[{"name":"`+tc.credit+`"}]`))
+			if sum.CopiesAttached != 1 || sum.FilledNarrators != 1 || sum.NewPeople != 0 {
+				t.Fatalf("CopiesAttached/FilledNarrators/NewPeople = %d/%d/%d, want 1/1/0; warnings %v",
+					sum.CopiesAttached, sum.FilledNarrators, sum.NewPeople, sum.Warnings)
+			}
+			rec := workRecordings(t, dataDir, runeboundWork)["unknown-narrator-2027"]
+			if !reflect.DeepEqual(rec["narrators"], []any{tc.want}) {
+				t.Errorf("narrators = %v, want [%s]", rec["narrators"], tc.want)
+			}
+		})
+	}
+}
+
 // --attach-editions lands a narrator-less preorder on the BARE work a
 // contributor added at its series position (meta#3389), as the work's first
 // recording; a released row with no narrator is not a candidate.

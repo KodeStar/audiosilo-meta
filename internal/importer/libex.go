@@ -354,8 +354,9 @@ func (lp *libexParse) parseRow(e rawBook) {
 	// once and handed to libexToBook, which would otherwise re-read them.
 	//
 	// A --copies-of row is the exception: the recordings-only pass attaches it
-	// by its anchor ASIN and never reads its credits (copies.go), so a credit
-	// that names nobody identifiable mints nothing there and refuses nothing.
+	// by its anchor ASIN and reads its credits only to fill a narrator-less
+	// recording, asking them these refusals first (fillCopyNarrators), so a
+	// credit that names nobody identifiable mints nothing there and refuses nothing.
 	// Only a credit that says the listing is another production still refuses
 	// it, whatever skuGroup it shares: an AI voice, a platform account, a
 	// placeholder narrator (refuseLibexCopyCredits).

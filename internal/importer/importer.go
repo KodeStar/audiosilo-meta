@@ -1020,14 +1020,17 @@ func (p *planner) run(books []sourceBook, opts Options) error {
 	// every other source.
 	p.decodeLibrivoxCredits(books)
 	// A --copies-of row is attached by its anchor ASIN alone (copies.go): it is
-	// kept out of every batch decision below, so its credits and series claims
-	// are never read and cannot sway another row's.
+	// kept out of every batch decision below, so its series claims and author
+	// credits are never read and cannot sway another row's. Its NARRATORS join
+	// the credit decisions when its fill may read them (copyCastRows), so the
+	// fill resolves them against the same snapshot a created row's narrators
+	// are resolved against.
 	books, copies := p.splitCopies(books)
 	if p.mode.plansRows() {
 		// The genre regeneration reads no credit, so it takes no credit
 		// decisions and runs no author rules over the unheld projects of its
 		// selection, whose notes would describe a create run it is not.
-		p.credits = p.creditContextOf(books)
+		p.credits = p.creditContextOf(append(slices.Clip(books), p.copyCastRows(copies)...))
 		p.resolveLibrivoxAuthors(books)
 	}
 	if p.mode == ModeRelocate {
