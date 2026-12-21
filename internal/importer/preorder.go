@@ -47,6 +47,15 @@ func (p *planner) preorderRow(b sourceBook) bool {
 	return p != nil && releasedAfter(b.str("release_date"), p.importDate)
 }
 
+// missingNarratorIn reports whether a row lacks the narrator a recording
+// requires: it names none (under ctx) and is no preorder. It is the one gate
+// every door that admits a row ahead of admitRecordingFacts asks (the series
+// pre-pass's claimPlacesIn, attachCandidate, relocateRecording), so none of
+// them refuses a preorder the writer admits.
+func (p *planner) missingNarratorIn(ctx creditContext, b sourceBook) bool {
+	return len(rowNarratorNamesIn(ctx, b)) == 0 && !p.preorderRow(b)
+}
+
 // isPlaceholderCredit judges one credit name as firstPlaceholderCredit does: the
 // name, and the cleaned name when cleaning changes it.
 func isPlaceholderCredit(n string) bool {

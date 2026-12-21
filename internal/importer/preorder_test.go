@@ -363,3 +363,23 @@ func TestFillTargetsSelectNarratorlessRecordings(t *testing.T) {
 		t.Errorf("UserLibraryOnly = %+v, want the narrator-less libex recording kept and the libex gap dropped", kept)
 	}
 }
+
+// The series pre-pass counts a narrator-less preorder's series claim as placing
+// a member, as addBook writes it; a released row with no narrator places none.
+func TestNarratorlessPreorderClaimPlaces(t *testing.T) {
+	p := &planner{mode: ModeCreate, importDate: testImportDate}
+	for _, tc := range []struct {
+		release string
+		want    bool
+	}{{preorderRelease, true}, {releasedRelease, false}} {
+		var row map[string]any
+		if err := json.Unmarshal([]byte(runeboundRow("B0HLR5RWLZ", "us", tc.release, "")), &row); err != nil {
+			t.Fatal(err)
+		}
+		b := libexToBook(rawBook(row), "B0HLR5RWLZ", "us", []string{"Ada Mapmaker"}, nil, &libexParse{})
+		b.authorCredits = p.rowAuthorCredits(b)
+		if places, _ := p.claimPlacesIn(p.credits, b, "B0HLR5RWLZ"); places != tc.want {
+			t.Errorf("release %s: claimPlacesIn = %v, want %v", tc.release, places, tc.want)
+		}
+	}
+}

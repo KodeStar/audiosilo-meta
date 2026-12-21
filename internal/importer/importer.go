@@ -3397,7 +3397,8 @@ func (p *planner) seriesCatalogue() seriesCatalogue {
 // run, which is what makes them evidence for the batch, and names the book when
 // the catalogue already holds it ("" lets claimsOf read it off the row). A create
 // row is written only if it survives addBook's admission tests - an ASIN (or a
-// store page) the catalogue already holds, a language the schema does not know, no narrator, no
+// store page) the catalogue already holds, a language the schema does not know, no narrator
+// on a released row (missingNarratorIn), no
 // author (or no individual one once the names that slug to nothing are left
 // off, unsluggableLeftNoAuthor), no title - and those are asked here, before
 // anything is planned; an enrichment row places only the work its ASIN matched,
@@ -3413,7 +3414,7 @@ func (p *planner) claimPlacesIn(ctx creditContext, b sourceBook, asin string) (p
 			return false, ""
 		}
 		lang, ok := b.language()
-		if !ok || len(rowNarratorNamesIn(ctx, b)) == 0 || len(b.authorCredits) == 0 ||
+		if !ok || p.missingNarratorIn(ctx, b) || len(b.authorCredits) == 0 ||
 			p.unsluggableLeftNoAuthor(b.authorCredits, b.unslugAuthors) {
 			return false, ""
 		}

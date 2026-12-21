@@ -60,7 +60,7 @@ func (p *planner) attachCandidate(b sourceBook, seriesName, occupant string, ref
 		return nil
 	}
 	lang, ok := b.language()
-	if !ok || lang == "" || ws.lang != lang || (len(rowNarratorNamesIn(creditContext{}, b)) == 0 && !p.preorderRow(b)) {
+	if !ok || lang == "" || ws.lang != lang || p.missingNarratorIn(creditContext{}, b) {
 		return nil
 	}
 	if vetoed(b, p.incumbentProduct(ws, seriesName), seriesName, ref) {
