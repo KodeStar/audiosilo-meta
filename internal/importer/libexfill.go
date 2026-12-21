@@ -137,10 +137,14 @@ func selectTargets(cat *model.Catalog, want func(*model.Recording) (FillTarget, 
 // is a bulk backfill with its own batching, not something an intake run should
 // start.
 //
-// A target that NEEDS NARRATORS is kept whatever its tier: the only recordings
-// written without narrators are libex preorders (preorder.go), by construction
-// bulk-mirror-only and few, and the default run is what fills their cast once a
-// listing names it.
+// A target that NEEDS NARRATORS is bound like any other. The default run is the
+// intake workflow's fill step, which writes into the contributor's own pull
+// request: a mirror-tier preorder there would put records the submission never
+// named into it, and every narrator-less preorder still waiting for its cast
+// would spend a lookup and a --limit slot on every intake run. The mirror's
+// narrator-less preorders are filled where mirror records are maintained: the
+// sync bot's --released-preorders refresh (SelectRefreshTargets) once the
+// release comes, and an --all-tiers run.
 func UserLibraryOnly(targets []FillTarget, cat *model.Catalog) []FillTarget {
 	tier := map[string]bool{}
 	for _, w := range cat.Works {
@@ -155,7 +159,7 @@ func UserLibraryOnly(targets []FillTarget, cat *model.Catalog) []FillTarget {
 	}
 	out := targets[:0:0]
 	for _, t := range targets {
-		if t.NeedNarrators || tier[t.Work+"\x00"+t.Recording] {
+		if tier[t.Work+"\x00"+t.Recording] {
 			out = append(out, t)
 		}
 	}

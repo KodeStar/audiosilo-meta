@@ -124,11 +124,12 @@
 // (internal/importer/refresh.go).
 //
 // libex-fill selects the rows itself and fetches them from the libex service:
-// by default the user-library recordings missing a cover or chapters, and every
-// recording missing narrators (a preorder catalogued before its cast was named);
-// --released-preorders instead selects every preorder-era recording whose
-// release date has passed (by --date) and refreshes it. With --dry-run it is the
-// count of what a refresh would change, per field, without writing.
+// by default the user-library recordings missing a cover, chapters or narrators
+// (a preorder catalogued before its cast was named), and with --all-tiers those
+// of every tier; --released-preorders instead selects every preorder-era
+// recording whose release date has passed (by --date) and refreshes it, filling
+// its narrators when it has none. With --dry-run it is the count of what a
+// refresh would change, per field, without writing.
 //
 // --recordings-only (libex only) switches to adding ALTERNATE NARRATIONS to
 // works the catalogue already holds: a row is resolved to an existing work by
@@ -846,11 +847,10 @@ func usage() {
 	fmt.Fprintln(os.Stderr, "    5 s apart, Retry-After honoured, resumable); the snapshot is never committed. librivox import")
 	fmt.Fprintln(os.Stderr, "    lands the --ids it selects (527, 1-2000, 5000-), deduplicating on the LibriVox project id;")
 	fmt.Fprintln(os.Stderr, "    with --regenerate-genres it re-derives the genres of the works holding them instead.")
-	fmt.Fprintln(os.Stderr, "  libex-fill looks up the recordings that carry an ASIN but no cover (or no chapters) and")
-	fmt.Fprintln(os.Stderr, "    enriches them from the live libex service. It covers USER-LIBRARY imports only unless")
-	fmt.Fprintln(os.Stderr, "    --all-tiers is given, except that a recording with no narrators (a preorder catalogued")
-	fmt.Fprintln(os.Stderr, "    before its cast was named) is always looked up, and filled once the listing names them;")
-	fmt.Fprintln(os.Stderr, "    --works limits it further to those work ids. --released-preorders instead")
+	fmt.Fprintln(os.Stderr, "  libex-fill looks up the recordings that carry an ASIN but no cover, no chapters or no narrators")
+	fmt.Fprintln(os.Stderr, "    (a preorder catalogued before its cast was named) and enriches them from the live libex")
+	fmt.Fprintln(os.Stderr, "    service, filling narrators only where none are recorded. It covers USER-LIBRARY imports only")
+	fmt.Fprintln(os.Stderr, "    unless --all-tiers is given; --works limits it further to those work ids. --released-preorders instead")
 	fmt.Fprintln(os.Stderr, "    selects the preorder-era recordings whose release date has passed (by --date, default today)")
 	fmt.Fprintln(os.Stderr, "    and refreshes their runtime, cover, chapters and release date from the released listing.")
 	fmt.Fprintln(os.Stderr, "  narrations is READ-ONLY: it looks up on libex every ASIN of each recording holding two or more")

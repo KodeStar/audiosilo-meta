@@ -331,8 +331,10 @@ func TestAttachEditionsPutsAPreorderOnABareWork(t *testing.T) {
 	}
 }
 
-// libex-fill selects a recording with no narrators whatever its tier, so the
-// default (user-library) run sweeps the narrator-less libex preorders too.
+// libex-fill selects a recording with no narrators (NeedNarrators), and the
+// default run's user-library bound holds for it like any other target: that run
+// is the intake workflow's fill step, which writes into the contributor's pull
+// request, so a mirror-tier preorder is left to the refresh and --all-tiers.
 func TestFillTargetsSelectNarratorlessRecordings(t *testing.T) {
 	libex := []model.Source{{Type: "libex-import"}}
 	cat := &model.Catalog{Works: []*model.Work{
@@ -347,8 +349,13 @@ func TestFillTargetsSelectNarratorlessRecordings(t *testing.T) {
 	if len(all) != 2 || all[0].ASIN != "B0HLR5RWLZ" || !all[0].NeedNarrators || all[0].NeedCover || all[1].NeedNarrators {
 		t.Fatalf("targets = %+v, want the narrator-less recording (NeedNarrators) and the coverless one", all)
 	}
-	if kept := UserLibraryOnly(all, cat); len(kept) != 1 || kept[0].ASIN != "B0HLR5RWLZ" {
-		t.Errorf("UserLibraryOnly = %+v, want the narrator-less libex recording kept and the libex gap dropped", kept)
+	if kept := UserLibraryOnly(all, cat); len(kept) != 0 {
+		t.Errorf("UserLibraryOnly = %+v, want every libex-tier target dropped, the narrator-less one included", kept)
+	}
+	// A user-library recording with no narrators is the default run's to fill.
+	cat.Works[0].Recordings[0].Sources = []model.Source{{Type: model.SourceAudiosiloBooksImport}}
+	if kept := UserLibraryOnly(all, cat); len(kept) != 1 || kept[0].ASIN != "B0HLR5RWLZ" || !kept[0].NeedNarrators {
+		t.Errorf("UserLibraryOnly = %+v, want the user-library narrator-less recording kept", kept)
 	}
 }
 
