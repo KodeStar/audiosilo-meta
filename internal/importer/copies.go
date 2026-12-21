@@ -36,12 +36,19 @@ import (
 //     carry ANOTHER ASIN in it (copy-region-held: one production has one
 //     listing per marketplace, so a second is another product).
 //
-// What the pass never reads is the row's CREDITS or SERIES: a listed row is
-// kept out of the batch's credit decisions and series resolution (run), resolves no
-// work by title and authors, and so can mint no person, fork no work and touch
-// no series, whatever its credits say. That is the point: the six regional
-// copies of work reborn-as-a-demonic-tree-8 credit ["XKarnation","XKarnation
-// XKarnation"], which the identity machinery read as another author's book.
+// What the pass never reads is the row's SERIES, nor its CREDITS but in one
+// case: a listed row is kept out of the batch's series resolution and of its
+// author-side credit decisions (run), resolves no work by title and authors,
+// and so forks no work and touches no series, whatever its credits say. The one
+// case is a recording catalogued with NO narrators (a preorder whose listing
+// named none, preorder.go): a copy naming its cast fills them
+// (fillCopyNarrators), after every narrator refusal an unlisted row gets, and
+// only that can mint a person. So a copy that may fill puts its narrators, and
+// nothing else, into the batch's credit decisions (copyCastRows), which the
+// fill resolves them through.
+// That is the point: the six regional copies of work reborn-as-a-demonic-tree-8
+// credit ["XKarnation","XKarnation XKarnation"], which the identity machinery
+// read as another author's book.
 //
 // A row the file does not list goes through the ordinary recordings-only path
 // in the same run.
@@ -208,11 +215,8 @@ func (p *planner) attachCopy(b sourceBook, asin, anchor string) {
 		p.noteSkip(b, reasonCopyAnchorUnknown)
 		return
 	}
-	ref, located := p.asinLoc[anchor]
-	var ri *recInfo
-	if ws := p.works[ref.Work]; located && ws != nil {
-		ri = ws.recs[ref.Rec]
-	}
+	ref := p.asinLoc[anchor]
+	ri := p.recAt(ref)
 	if ri == nil {
 		warn("copy of %s: the anchor ASIN is not in the catalogue; not attached", anchor)
 		p.noteSkip(b, reasonCopyAnchorUnknown)
@@ -275,6 +279,100 @@ func (p *planner) attachCopy(b sourceBook, asin, anchor string) {
 	// this one has to find the recording it now sits on.
 	p.asinLoc[asin] = ref
 	p.summary.CopiesAttached++
+	p.fillCopyNarrators(b, ref, warn)
+}
+
+// fillCopyNarrators fills the narrators of the recording a copy just joined
+// when it has none (a preorder catalogued before its cast was named,
+// preorder.go) and the copy names them: the skuGroup proof says the copy IS that
+// production, so its cast is the recording's. It is the one place this pass
+// reads a copy's credits, and so it first asks them every credit refusal an
+// unlisted row's narrators get (refuseLibexCredits: the parse layer asked a
+// listed copy only the production rules), filling nothing from a list, a
+// placeholder or a name this catalogue cannot identify.
+//
+// Its names resolve as a created row's do, through the run's credit decisions
+// (planner.credits), which copyCastRows put this row's narrators into: a
+// narrator the catalogue holds under another spelling of the same initials is
+// that record, never a second person.
+func (p *planner) fillCopyNarrators(b sourceBook, ref RecRef, warn func(string, ...any)) {
+	if ri := p.recAt(ref); ri == nil || len(ri.narrators) > 0 || !copyNamesCast(b) {
+		return
+	}
+	entry, raw := p.recordingRaw(ref.Work, ref.Rec)
+	if raw != nil && p.fillNarrators(b, ref, raw, warn) {
+		p.commitRecording(ref, entry, raw)
+	}
+}
+
+// copyNamesCast reports whether copy row b names a cast its fill may take:
+// narrators, none of which a credit refusal an unlisted row gets would refuse
+// (refuseLibexCredits).
+func copyNamesCast(b sourceBook) bool {
+	if len(b.narrators) == 0 {
+		return false
+	}
+	_, refused := refuseLibexCredits(nil, b.narrators)
+	return !refused
+}
+
+// copyCastRows is the narrator side of every listed copy whose fill may read
+// it, as rows carrying nothing else, for the run's credit decisions
+// (creditContextOf). A copy that can never fill keeps its names out as the rest
+// of the row stays out, so it sways no other row's cleaning or initials
+// decision: one whose ASIN the catalogue already holds (the dedup skip), one
+// attachCopy refuses before reading the row (copyAnchorRec), and one whose
+// anchor's recording already has narrators.
+func (p *planner) copyCastRows(copies []sourceBook) []sourceBook {
+	present := make(map[string]bool, len(copies))
+	for _, b := range copies {
+		present[NormalizeASIN(b.str("asin"))] = true
+	}
+	var out []sourceBook
+	for _, b := range copies {
+		asin := NormalizeASIN(b.str("asin"))
+		if p.asins[asin] || !copyNamesCast(b) {
+			continue
+		}
+		if ri := p.copyAnchorRec(asin, present); ri == nil || ri.librivox || len(ri.narrators) > 0 {
+			continue
+		}
+		out = append(out, sourceBook{narrators: b.narrators})
+	}
+	return out
+}
+
+// copyAnchorRec is the catalogued recording copy asin would join, as attachCopy
+// will locate it, nil where attachCopy refuses the anchor whatever the row says:
+// a copy of itself, a shared anchor, or one neither catalogued nor another copy
+// row of this run (planCopies attaches a chain from its catalogued head; a
+// cycle, or a chain whose head is not catalogued, attaches nothing). present is
+// the run's copy ASINs.
+func (p *planner) copyAnchorRec(asin string, present map[string]bool) *recInfo {
+	for seen := map[string]bool{}; !seen[asin]; {
+		seen[asin] = true
+		anchor := p.copiesOf[asin]
+		if anchor == asin || p.sharedASINs[anchor] {
+			return nil
+		}
+		if ref, located := p.asinLoc[anchor]; located {
+			return p.recAt(ref)
+		}
+		if !present[anchor] {
+			return nil
+		}
+		asin = anchor
+	}
+	return nil
+}
+
+// recAt is the recording ref names, nil when the plan holds none (the zero
+// ref included).
+func (p *planner) recAt(ref RecRef) *recInfo {
+	if ws := p.works[ref.Work]; ws != nil {
+		return ws.recs[ref.Rec]
+	}
+	return nil
 }
 
 // asinInRegion is the ASIN a recording's raw asin[] carries in region, "" when

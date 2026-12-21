@@ -643,7 +643,11 @@ const (
 	// (seriesdesignation.go) - the twin the normalized-identity key cannot join
 	// because the decorated work is not listed in the series it names.
 	AdvisorySeriesDesignationDup = "series-designation-duplicate-works"
-	AdvisoryUnclassified         = "unclassified"
+	// AdvisoryReleasedNoNarrators is a recording with no narrators that is not a
+	// preorder (narrators.go): catalogued before its cast was named, and its
+	// release has come without a listing filling them.
+	AdvisoryReleasedNoNarrators = "released-without-narrators"
+	AdvisoryUnclassified        = "unclassified"
 )
 
 // advisoryMarkers maps each class to the marker its rule's message carries. It is
@@ -691,6 +695,9 @@ var advisoryMarkers = []struct {
 	// The series-designation twins (seriesdesignation.go). Appended, like every
 	// class since the first: the census line is read by column position.
 	{AdvisorySeriesDesignationDup, seriesDesignationMarker, "series-designation duplicate work pairs"},
+	// The released recordings still without narrators (narrators.go). Appended,
+	// like every class since the first: the census line is read by column position.
+	{AdvisoryReleasedNoNarrators, releasedNoNarratorsMarker, "released recordings without narrators"},
 }
 
 // AdvisoryClass names the advisory class a warning belongs to, or

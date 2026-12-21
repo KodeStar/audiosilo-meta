@@ -21,8 +21,11 @@ import (
 //   - enrich: a row whose ASIN is UNKNOWN is counted (Summary.NotInCatalog) and
 //     ignored; a KNOWN ASIN fills only facts the catalogued records do not have.
 //
-// Enrichment NEVER creates a work, a recording, a person or a series, and never
-// overwrites a fact already recorded - the existing value always wins. That is
+// Enrichment NEVER creates a work, a recording or a series, and never
+// overwrites a fact already recorded - the existing value always wins. The one
+// person it may create is a narrator it fills onto a recording catalogued
+// without any (a preorder whose listing named none: fillNarrators, preorder.go),
+// resolved exactly as the create path resolves one. That is
 // what bounds a run by THIS catalogue rather than by the source's: only the rows
 // matching records already here do anything at all. The bound is on what a run
 // WRITES, though, not on what it reads - a source's parse layer still reads its
@@ -162,10 +165,13 @@ const (
 //
 // Deliberately never touched in either posture: abridged (a tri-state whose
 // absence the model cannot distinguish from a stated false, so a write could
-// invent a fact), narrators (a differing credit list means a different
-// production, not a fact to reconcile), asin[] (the row's own ASIN is by
-// definition already recorded - that is how we found this record) and added_at
-// (a creation stamp, not a fact an export states).
+// invent a fact), a recorded narrator list (a differing credit list means a
+// different production, not a fact to reconcile), asin[] (the row's own ASIN is
+// by definition already recorded - that is how we found this record) and
+// added_at (a creation stamp, not a fact an export states). An ABSENT narrator
+// list - a preorder catalogued before its listing named one - is filled from
+// the row in every scope but the merge's (fillNarrators): the row is that
+// recording's own listing, matched by its ASIN.
 func (p *planner) applyToRecording(b sourceBook, ref RecRef, warn func(string, ...any), scope applyScope) (usable bool) {
 	entry, raw := p.recordingRaw(ref.Work, ref.Rec)
 	if raw == nil {
@@ -195,8 +201,28 @@ func (p *planner) applyToRecording(b sourceBook, ref RecRef, warn func(string, .
 	if !refresh && p.rowNamesAnotherBook(b, ref, entry, scope) {
 		return false
 	}
+	// The narrators of a recording catalogued without them are the listing's
+	// own, read off the row its ASIN matched. On a PREORDER-ERA record
+	// (awaiting) the fill is independent of the runtime judgement (preorder.go):
+	// the runtime and date the guard below reads are the preorder listing's
+	// estimates, and a released row the guard refuses against them still names
+	// the cast. On any other record a contradiction is the guard's evidence that
+	// the ASIN sits on another production, and a narrator list is identity, never
+	// replaced, so it fills only after the guard - as an attestation does, whose
+	// conflict refuses the submission whole.
+	narrated := false
+	if scope == scopeFill && awaiting {
+		narrated = p.fillNarrators(b, ref, raw, warn)
+	}
 	if !refresh && p.recordingContradicts(b, ref, raw, redate, scope) {
+		if narrated {
+			p.commitRecording(ref, entry, raw)
+			p.summary.EnrichedRecordings++
+		}
 		return false
+	}
+	if scope == scopeAttestExact || scope == scopeFill && !awaiting {
+		narrated = p.fillNarrators(b, ref, raw, warn)
 	}
 	// A refresh whose runtime the judgement withheld is reported as a kept
 	// estimate only for a row the guard let through: a refused row is already
@@ -217,6 +243,9 @@ func (p *planner) applyToRecording(b sourceBook, ref RecRef, warn func(string, .
 	// tier: a second library naming this ASIN may hold an identifier the first did
 	// not state, and a re-run finds its own ISBNs already there and writes nothing.
 	if scope == scopeAttestExact && !overwrite {
+		if narrated {
+			p.commitRecording(ref, entry, raw)
+		}
 		p.addRowISBNs(ref, entry, raw, b.isbns, warn)
 		return true
 	}
@@ -226,7 +255,7 @@ func (p *planner) applyToRecording(b sourceBook, ref RecRef, warn func(string, .
 	}
 	p.curRefresh = refresh // per row: setSource resets it (importer.go)
 	replace := overwrite || refresh
-	changed := refresh
+	changed := refresh || narrated
 
 	// The runtime reaches here only in agreement (recordingContradicts refused
 	// the row otherwise), so an overwrite is a precision improvement - 601

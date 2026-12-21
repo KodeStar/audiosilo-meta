@@ -28,7 +28,7 @@ import (
 
 var (
 	asinPattern = regexp.MustCompile(`^[A-Z0-9]{10}$`)
-	datePattern = regexp.MustCompile(`^\d{4}(-\d{2}(-\d{2})?)?$`)
+	datePattern = model.DateFlexPattern
 	// unabridgedMarkerRE / abridgedMarkerRE detect which edition a title's marker
 	// states. unabridged is checked first because "(Unabridged)" contains the
 	// substring "abridged" but never immediately after a bracket.
@@ -576,6 +576,10 @@ type planner struct {
 	refreshed struct {
 		examples, movedExamples []string
 	}
+	// narratorlessExamples and narratorFills name a few of the preorders
+	// catalogued with no narrator and of the narrator fills, for the aggregated
+	// notes (preorder.go, reportPreorderNarrators).
+	narratorlessExamples, narratorFills []string
 	// mode is the planning pass this run was asked for. It is kept only so a
 	// conflict worklist row can name the run that wrote it; the pass itself is
 	// selected once, by runBooks' switch.
@@ -751,6 +755,10 @@ type sourceBook struct {
 	// one person. Empty means the source only has the joined string.
 	authors   []string
 	narrators []string
+	// narratorSlugs are narrators already resolved to person ids, set only by an
+	// attestation (AttestAt: the intake form resolved them and created any new
+	// person itself); fillNarrators writes them as they are.
+	narratorSlugs []string
 	// authorCredits caches rowAuthorCredits once the series pre-pass has
 	// computed it (the censuses it reads are fixed by then), and unslugAuthors
 	// the credits it left off because their names slug to nothing
@@ -1012,14 +1020,15 @@ func (p *planner) run(books []sourceBook, opts Options) error {
 	// every other source.
 	p.decodeLibrivoxCredits(books)
 	// A --copies-of row is attached by its anchor ASIN alone (copies.go): it is
-	// kept out of every batch decision below, so its credits and series claims
-	// are never read and cannot sway another row's.
+	// kept out of every batch decision below, so its series claims and author
+	// credits are never read and cannot sway another row's. Its NARRATORS join
+	// the credit decisions when its fill may read them (copyCastRows).
 	books, copies := p.splitCopies(books)
 	if p.mode.plansRows() {
 		// The genre regeneration reads no credit, so it takes no credit
 		// decisions and runs no author rules over the unheld projects of its
 		// selection, whose notes would describe a create run it is not.
-		p.credits = p.creditContextOf(books)
+		p.credits = p.creditContextOf(append(slices.Clip(books), p.copyCastRows(copies)...))
 		p.resolveLibrivoxAuthors(books)
 	}
 	if p.mode == ModeRelocate {
@@ -1060,6 +1069,7 @@ func (p *planner) run(books []sourceBook, opts Options) error {
 	p.reportSeriesPositionLookups()
 	p.reportEstimates()
 	p.reportRefreshes()
+	p.reportPreorderNarrators()
 	p.reportDuplicateIdentities()
 	p.finishLibrivoxHolds()
 	p.reportLibrivoxVariants()
@@ -1885,10 +1895,13 @@ func (p *planner) admitLanguage(b sourceBook, warn func(string, ...any)) (string
 }
 
 // admitRecordingFacts validates the two things a RECORDING cannot be built
-// without - a language the schema knows and at least one narrator - and returns
-// them, with the narrator names left off because they slug to nothing
-// (unsluggable, reported once the row lands: reportUnsluggable). ok=false means
-// the row was warned about and must be dropped.
+// without - a language the schema knows and at least one narrator, unless the
+// row is a PREORDER whose listing names none yet (preorderRow: admitted with no
+// narrator names, preorder.go) - and returns them, with the narrator names left
+// off because they slug to nothing (unsluggable, reported once the row lands:
+// reportUnsluggable). ok=false means the row was warned about and must be
+// dropped. A preorder whose every narrator slugs to nothing is still refused:
+// it does name a narrator, one this catalogue cannot record.
 //
 // It is shared by the create and recordings-only planners so the two can never
 // drift on what a usable row is, or on how a rejected one is worded. They differ
@@ -1910,8 +1923,10 @@ func (p *planner) admitRecordingFacts(b sourceBook, warn func(string, ...any)) (
 		p.noteSkip(b, reasonMissingNarrator)
 		p.summary.SkippedUnsluggable++
 		return "", nil, nil, false
+	case len(narratorNames) == 0 && p.preorderRow(b):
+		return lang, nil, nil, true
 	case len(narratorNames) == 0:
-		warn("no narrator; a recording requires narrators; skipped")
+		warn("no narrator; a recording requires narrators (only a preorder may name none yet); skipped")
 		p.noteSkip(b, reasonMissingNarrator)
 		return "", nil, nil, false
 	}
@@ -3383,7 +3398,8 @@ func (p *planner) seriesCatalogue() seriesCatalogue {
 // run, which is what makes them evidence for the batch, and names the book when
 // the catalogue already holds it ("" lets claimsOf read it off the row). A create
 // row is written only if it survives addBook's admission tests - an ASIN (or a
-// store page) the catalogue already holds, a language the schema does not know, no narrator, no
+// store page) the catalogue already holds, a language the schema does not know, no narrator
+// on a released row (missingNarratorIn), no
 // author (or no individual one once the names that slug to nothing are left
 // off, unsluggableLeftNoAuthor), no title - and those are asked here, before
 // anything is planned; an enrichment row places only the work its ASIN matched,
@@ -3399,7 +3415,7 @@ func (p *planner) claimPlacesIn(ctx creditContext, b sourceBook, asin string) (p
 			return false, ""
 		}
 		lang, ok := b.language()
-		if !ok || len(rowNarratorNamesIn(ctx, b)) == 0 || len(b.authorCredits) == 0 ||
+		if !ok || p.missingNarratorIn(ctx, b) || len(b.authorCredits) == 0 ||
 			p.unsluggableLeftNoAuthor(b.authorCredits, b.unslugAuthors) {
 			return false, ""
 		}
@@ -3455,12 +3471,14 @@ func (p *planner) rowWorkKeyIn(ctx creditContext, b sourceBook, title, lang stri
 // placement does.
 func (p *planner) addRecording(ws *workState, b sourceBook, title, asin, lang string, narratorSlugs []string, warn func(string, ...any)) recOutcome {
 	p.landedRec = ""
-	// Defensive only: personSlug substitutes "person" for an unslugifiable name
-	// and admitRecordingFacts guarantees at least one narrator, so the slug is
-	// never empty. Checked before the year so the guard cannot produce "-2020".
-	base := narratorSlugs[0]
-	if base == "" {
-		base = "unknown-narrator"
+	// A PREORDER whose listing names no narrator yet arrives with none
+	// (admitRecordingFacts, preorder.go) and is minted "unknown-narrator-<year>",
+	// an id it keeps when its narrators are filled later. An empty first slug is
+	// defensive only: personSlug substitutes "person" for an unslugifiable name.
+	// Checked before the year so the guard cannot produce "-2020".
+	base := "unknown-narrator"
+	if len(narratorSlugs) > 0 && narratorSlugs[0] != "" {
+		base = narratorSlugs[0]
 	}
 	// The year is bounded onto the narrator slug, which Slugify already capped at
 	// MaxSlugLen: a long full-cast or corporate credit would otherwise overrun
@@ -3621,6 +3639,12 @@ func (p *planner) addRecording(ws *workState, b sourceBook, title, asin, lang st
 	ws.recs[slug] = ri
 	p.putRecording(ws.slug, slug, rec)
 	p.summary.NewRecordings++
+	if len(narratorSlugs) == 0 {
+		p.summary.NarratorlessPreorders++
+		if len(p.narratorlessExamples) < maxWarnExamples {
+			p.narratorlessExamples = append(p.narratorlessExamples, ws.slug+"/"+slug)
+		}
+	}
 	p.landedRec = slug
 	return recNew
 }
@@ -4436,11 +4460,13 @@ func sameNarratorRecs(ws *workState, base string, narrators map[string]bool) (ma
 }
 
 // sameNarratorMatches is sameNarratorRecs' match scan alone: every recording
-// under ws whose narrator set is narrators, in slug order.
+// under ws whose narrator set is narrators, in slug order. An EMPTY set matches
+// nothing (SameNarrators): a narrator-less preorder is never the same production
+// as another one on the narrators it does not state (preorder.go).
 func sameNarratorMatches(ws *workState, narrators map[string]bool) []recCandidate {
 	slugs := make([]string, 0, len(ws.recs))
 	for slug, existing := range ws.recs {
-		if SameSet(existing.narrators, narrators) {
+		if SameNarrators(existing.narrators, narrators) {
 			slugs = append(slugs, slug)
 		}
 	}
@@ -4738,6 +4764,15 @@ func SameSet(a, b map[string]bool) bool {
 		}
 	}
 	return true
+}
+
+// SameNarrators is SameSet for two recordings' (or a row's and a recording's)
+// narrator sets, where two EMPTY sets are not a match: a preorder catalogued
+// with no narrators states nothing a comparison could agree with, so only an
+// identifier joins it to another production (preorder.go). The intake's
+// duplicate gate (issueform) asks it too.
+func SameNarrators(a, b map[string]bool) bool {
+	return len(a) > 0 && SameSet(a, b)
 }
 
 func problemLines(ps []check.Problem) string {

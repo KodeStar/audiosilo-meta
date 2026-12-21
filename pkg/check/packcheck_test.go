@@ -312,7 +312,9 @@ func TestPackProblemPaths(t *testing.T) {
 			mutate: func(f map[string]string) {
 				f["works/0/0.json"] = packOf(map[string]string{
 					"book-one": composite(pkWorkOne, map[string]string{
-						"rec-one": strings.Replace(pkRecOne, `"narrators":["narrator-one"],`, "", 1),
+						// An EMPTY narrator list: the field may be absent (a
+						// narrator-less preorder) but never present and empty.
+						"rec-one": strings.Replace(pkRecOne, `"narrators":["narrator-one"],`, `"narrators":[],`, 1),
 					}),
 				})
 			},

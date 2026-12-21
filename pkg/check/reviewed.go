@@ -2,6 +2,7 @@ package check
 
 import (
 	"slices"
+	"time"
 
 	"github.com/kodestar/audiosilo-meta/pkg/model"
 )
@@ -41,6 +42,12 @@ type LoadOptions struct {
 	// so withheld. Problems are never touched - a review is about a census, not about
 	// what is valid.
 	Distinct []ReviewedDistinct
+	// Now is the clock the released-without-narrators advisory reads (narrators.go):
+	// a recording whose release date is on or before its UTC day is released.
+	// nil is time.Now. A test fixes it; nothing else in a load reads a clock, and
+	// the advisory it feeds never fails a load, so the passage of time can list a
+	// recording but never block a writer.
+	Now func() time.Time
 }
 
 // reviewedPairs is the load's resolved form of LoadOptions.Distinct: every pair of

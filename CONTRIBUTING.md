@@ -20,7 +20,10 @@ Four kinds of thing live in `data/`:
   `{"person": "<slug>", "role": "<role>"}` pair. Credits are optional and only
   ever recorded when a source *stated* the role; the person also stays in
   `authors` when the source credited them there.
-- **Recording** - a *specific narration* of a work: its narrators, whether it is
+- **Recording** - a *specific narration* of a work: its narrators (a **preorder**
+  listed before its narrator is announced may leave them out until a listing
+  names them; a released recording should credit them, and metacheck lists one
+  that does not as an advisory), whether it is
   abridged, its runtime, release date, publisher, region-scoped ASINs, ISBNs,
   cover URL, and chapters. One work can have many recordings. A production
   released in several marketplaces is still **one** recording - the region rides
@@ -415,7 +418,8 @@ up the alternate narrations with `--recordings-only`) is documented in
   warnings) **without writing anything**. Run it first.
 - A real run writes the new and changed files, then validates the whole tree and
   reports. It only fails on an I/O/parse error or if validation fails; per-book
-  warnings (a title skipped for a missing narrator, an unknown language, odd
+  warnings (a released title skipped for a missing narrator - a preorder is
+  catalogued without one, and filled when a listing names it - an unknown language, odd
   chapter offsets) are informational.
 - `--date YYYY-MM-DD` sets the `imported_at` stamp on every created record
   (defaults to today, UTC).

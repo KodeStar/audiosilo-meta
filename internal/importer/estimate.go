@@ -129,16 +129,9 @@ import (
 // releasedAfter reports whether a stated release date is strictly LATER than
 // day (YYYY-MM-DD, or an RFC 3339 timestamp read by its UTC day), compared at
 // the release date's own precision. An empty or unparseable side is never
-// later.
-func releasedAfter(release, day string) bool {
-	if len(day) > 10 {
-		day = model.TimeKey(day)[:10]
-	}
-	if release == "" || len(day) != 10 || len(release) > len(day) || release <= day[:len(release)] {
-		return false
-	}
-	return datePattern.MatchString(release)
-}
+// later. The rule is model.ReleasedAfter, shared with pkg/check's narrator
+// advisory (a preorder may be catalogued with no narrators: preorderRow).
+func releasedAfter(release, day string) bool { return model.ReleasedAfter(release, day) }
 
 // estimateTolerancePct is the bound a same-production comparison holds an
 // estimate WITH NO TIMELINE to (see the header's measurement): two runtimes

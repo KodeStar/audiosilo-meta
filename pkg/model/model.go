@@ -336,9 +336,11 @@ type RecordingLinks struct {
 
 // Recording is a specific narration/production of a work.
 type Recording struct {
-	ID        string   `json:"id"`
-	Work      string   `json:"work"`
-	Narrators []string `json:"narrators"`
+	ID   string `json:"id"`
+	Work string `json:"work"`
+	// Narrators is absent (nil) only on a preorder whose listing names no
+	// narrator yet (schema: never an empty list), so it is omitted when empty.
+	Narrators []string `json:"narrators,omitempty"`
 	Abridged  bool     `json:"abridged"`
 	// AbridgedKnown preserves an explicitly stated false. A true Abridged value
 	// always states abridgement, including values built by older Go callers.

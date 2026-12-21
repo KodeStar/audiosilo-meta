@@ -185,8 +185,8 @@ func TestSchemaMessagesAtRecordingPrecision(t *testing.T) {
 		want string
 	}{
 		"missing a required property": {
-			rec:  strings.Replace(pkRecOne, `"narrators":["narrator-one"],`, "", 1),
-			want: "(root): missing property 'narrators'",
+			rec:  strings.Replace(pkRecOne, `"language":"en",`, "", 1),
+			want: "(root): missing property 'language'",
 		},
 		"wrong type": {
 			rec:  strings.Replace(pkRecOne, `"language":"en"`, `"language":"en","runtime_min":"nope"`, 1),

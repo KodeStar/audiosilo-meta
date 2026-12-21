@@ -56,6 +56,9 @@ type storeParse struct {
 	books    []sourceBook
 	skipped  int
 	warnings []string
+	// day is the run's date: a preorder's placeholder narrator is left off
+	// rather than refusing the row (dropPreorderPlaceholders).
+	day string
 }
 
 // RunStore imports path (a store-listing file) into opts.DataDir. Only the
@@ -70,7 +73,7 @@ func RunStore(path string, opts Options) (Summary, error) {
 		return Summary{}, fmt.Errorf("read %s: %w", path, err)
 	}
 	defer func() { _ = f.Close() }()
-	parsed, err := parseStoreRows(f)
+	parsed, err := parseStoreRows(f, opts.ImportDate)
 	if err != nil {
 		return Summary{}, err
 	}
@@ -83,8 +86,8 @@ func RunStore(path string, opts Options) (Summary, error) {
 // parseStoreRows decodes a store-listing file row by row through the libex
 // reader (NDJSON or one array), so the two files share one decoder; a lone
 // object is a row when it names a store.
-func parseStoreRows(r io.Reader) (storeParse, error) {
-	var sp storeParse
+func parseStoreRows(r io.Reader, day string) (storeParse, error) {
+	sp := storeParse{day: day}
 	if err := streamRows(r, false, "store", func(_ []byte, e rawBook) { sp.parseRow(e) }); err != nil {
 		return storeParse{}, fmt.Errorf("store listings: %w", err)
 	}
@@ -117,7 +120,10 @@ func (sp *storeParse) parseRow(e rawBook) {
 		sp.refuse(label, "it carries an ASIN (%s); a listing with an ASIN is imported through `metaimport libex`", e.str("asin"))
 		return
 	}
-	authors, narrators := libexNames(e["authors"]), libexNames(e["narrators"])
+	// A preorder's placeholder narrator is left off, as on a libex row
+	// (dropPreorderPlaceholders).
+	authors := libexNames(e["authors"])
+	narrators := libexRowNarrators(e, sp.day)
 	if r, refused := refuseLibexCredits(authors, narrators); refused {
 		sp.refuse(label, "%s", r.detail)
 		return

@@ -3,6 +3,7 @@ package audit
 import (
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/kodestar/audiosilo-meta/internal/titlerule"
 	"github.com/kodestar/audiosilo-meta/pkg/model"
@@ -61,6 +62,7 @@ type hygieneStats struct {
 func detectHygiene(ix *index) (*findings, hygieneStats) {
 	f := &findings{class: ClassHygiene}
 	var st hygieneStats
+	today := time.Now().UTC().Format(time.DateOnly)
 
 	for _, w := range ix.cat.Works {
 		// The citation is built LAZILY, inside add: it costs a workBrief (several
@@ -106,7 +108,11 @@ func detectHygiene(ix *index) (*findings, hygieneStats) {
 					},
 				})
 			}
-			if len(r.Narrators) == 0 {
+			// A PREORDER may state no narrators until its listing names them
+			// (internal/importer's preorder.go), so only a recording whose release
+			// has come is a finding - the rule pkg/check's
+			// released-without-narrators advisory reads, on the same UTC day.
+			if len(r.Narrators) == 0 && !model.ReleasedAfter(r.ReleaseDate, today) {
 				addRec(hygRecNoNarrators, "narrators",
 					"credit the narrator(s); an uncredited narration cannot be told from an alternate one, which is how a "+
 						"second production ends up merged into the first")

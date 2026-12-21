@@ -677,7 +677,7 @@ func selectLibexRow(e rawBook, idx seriesIndex, st *selectState, opts SelectOpti
 	if !posOK {
 		return selectedRow{}, asin, reasonNoPosition
 	}
-	if r := refuseRowFacts(e); r != (refusal{}) {
+	if r := refuseRowFacts(e, idx.day()); r != (refusal{}) {
 		return selectedRow{}, asin, r
 	}
 
@@ -719,17 +719,35 @@ func selectLibexRow(e rawBook, idx seriesIndex, st *selectState, opts SelectOpti
 // would be counted as a work the tranche does not actually deliver, and - because
 // a completion's position claim is first-seen-wins - it would take the slot away
 // from a sibling row that IS importable. The zero refusal means none applies.
-func refuseRowFacts(e rawBook) refusal {
+func refuseRowFacts(e rawBook, day string) refusal {
 	if _, langOK := mapLanguage(e.str("language")); !langOK {
 		return reasonLanguage
 	}
 	if _, _, regionOK := libexRegion(e); !regionOK {
 		return reasonRegion
 	}
-	if r, refused := refuseLibexCredits(libexNames(e["authors"]), libexNames(e["narrators"])); refused {
+	if r, refused := refuseLibexCredits(libexNames(e["authors"]), libexRowNarrators(e, day)); refused {
 		return r.reason
 	}
 	return refusal{}
+}
+
+// libexRowNarrators is a libex row's narrator list as the import's parse layer
+// keeps it on day: a preorder's placeholder credits left off
+// (dropPreorderPlaceholders). Every libex door reads it (libex, store,
+// libex-select), so a selection refuses and keeps exactly the rows the import
+// does.
+func libexRowNarrators(e rawBook, day string) []string {
+	return dropPreorderPlaceholders(libexNames(e["narrators"]), isoDatePart(e.str("releaseDate")), day)
+}
+
+// day is the selection's run date (SelectOptions.ImportDate), "" when no
+// catalogue could be loaded.
+func (idx seriesIndex) day() string {
+	if idx.p == nil {
+		return ""
+	}
+	return idx.p.importDate
 }
 
 // statesNoSeries reports that a row's series field says nothing about a series: it
@@ -759,7 +777,7 @@ func statesNoSeries(v any) bool {
 // ones that do not (refuseRowFacts) stand, and it claims no slot. With no claims
 // there is nothing to resolve, and nothing the import could found.
 func selectStandalone(e rawBook, idx seriesIndex, asin string) (selectedRow, string, refusal) {
-	if r := refuseRowFacts(e); r != (refusal{}) {
+	if r := refuseRowFacts(e, idx.day()); r != (refusal{}) {
 		return selectedRow{}, asin, r
 	}
 	book := idx.libexBook(e, asin)
@@ -1019,7 +1037,7 @@ func loadSeriesIndex(opts SelectOptions) (seriesIndex, []string) {
 // the row's marketplace), which is what the planner resolves its series claims from.
 func (idx seriesIndex) libexBook(e rawBook, asin string) sourceBook {
 	region, _, _ := libexRegion(e)
-	book := libexToBook(e, asin, region, libexNames(e["authors"]), libexNames(e["narrators"]), &libexParse{})
+	book := libexToBook(e, asin, region, libexNames(e["authors"]), libexRowNarrators(e, idx.day()), &libexParse{})
 	// This door composes a book runBooks never sees, so it decodes the book's
 	// text itself - exactly once, as runBooks does for the import (entities.go) -
 	// and resolves its comparable runtime as planner.run does (estimate.go).

@@ -242,6 +242,13 @@ func (p *planner) reportUnsluggable(b sourceBook, asin, work string, authors []c
 	if p.landedRec == "" {
 		return
 	}
+	p.recordUnsluggable(b, asin, work, authors, narrators)
+}
+
+// recordUnsluggable is reportUnsluggable's report without its landing test, for
+// a caller that has written the row's credits itself: a narrator fill onto a
+// recording catalogued without any (fillNarrators, preorder.go).
+func (p *planner) recordUnsluggable(b sourceBook, asin, work string, authors []credit, narrators []string) {
 	all := slices.Clone(authors)
 	for _, name := range narrators {
 		all = append(all, credit{name: name, roles: []string{narratorRole}})

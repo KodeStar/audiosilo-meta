@@ -103,9 +103,9 @@ func TestSelectFillTargetsPicksOnlyTheGaps(t *testing.T) {
 	cat := &model.Catalog{Works: []*model.Work{{
 		ID: "book-one",
 		Recordings: []*model.Recording{
-			{ID: "complete", CoverURL: "https://x/c.jpg", Chapters: []model.Chapter{{Title: "One"}}, ASIN: []model.ASIN{{Region: "us", ASIN: "B1"}}},
-			{ID: "no-cover", Chapters: []model.Chapter{{Title: "One"}}, ASIN: []model.ASIN{{Region: "us", ASIN: "B2"}}},
-			{ID: "no-chapters", CoverURL: "https://x/c.jpg", ASIN: []model.ASIN{{Region: "us", ASIN: "B3"}}},
+			{ID: "complete", Narrators: []string{"n"}, CoverURL: "https://x/c.jpg", Chapters: []model.Chapter{{Title: "One"}}, ASIN: []model.ASIN{{Region: "us", ASIN: "B1"}}},
+			{ID: "no-cover", Narrators: []string{"n"}, Chapters: []model.Chapter{{Title: "One"}}, ASIN: []model.ASIN{{Region: "us", ASIN: "B2"}}},
+			{ID: "no-chapters", Narrators: []string{"n"}, CoverURL: "https://x/c.jpg", ASIN: []model.ASIN{{Region: "us", ASIN: "B3"}}},
 			{ID: "no-asin"},
 		},
 	}}}
@@ -441,11 +441,11 @@ func TestFetchRowsSurvivesAChaptersFailure(t *testing.T) {
 func TestUserLibraryOnlyBoundsTheAutomaticPass(t *testing.T) {
 	cat := &model.Catalog{Works: []*model.Work{
 		{ID: "mine", Recordings: []*model.Recording{{
-			ID: "r", ASIN: []model.ASIN{{Region: "us", ASIN: "B1"}},
+			ID: "r", Narrators: []string{"n"}, ASIN: []model.ASIN{{Region: "us", ASIN: "B1"}},
 			Sources: []model.Source{{Type: model.SourceAudiosiloBooksImport}},
 		}}},
 		{ID: "mirror", Recordings: []*model.Recording{{
-			ID: "r", ASIN: []model.ASIN{{Region: "us", ASIN: "B2"}},
+			ID: "r", Narrators: []string{"n"}, ASIN: []model.ASIN{{Region: "us", ASIN: "B2"}},
 			Sources: []model.Source{{Type: model.SourceLibexImport}},
 		}}},
 	}}

@@ -73,6 +73,11 @@ type FillTarget struct {
 	Recording    string
 	NeedCover    bool
 	NeedChapters bool
+	// NeedNarrators marks a recording catalogued with NO narrators (a preorder
+	// whose listing named none, preorder.go): the fetched row's narrators fill
+	// it through the enrichment (fillNarrators). Only SelectFillTargets reads
+	// it, as a reason to select; the fill itself runs whatever the target says.
+	NeedNarrators bool
 	// RefreshChapters asks for the chapters payload of a RELEASED listing even
 	// where the recording has a chapter list (SelectRefreshTargets): a release
 	// most often corrects the table a preorder listing carried.
@@ -80,14 +85,15 @@ type FillTarget struct {
 }
 
 // SelectFillTargets returns the recordings that carry an ASIN but lack a cover,
-// a chapter list, or both.
+// a chapter list or narrators (a preorder catalogued before its cast was
+// named), in any combination.
 //
 // Sorted by ASIN so a run's fetch order - and therefore its output, its rate
 // limiting and its --limit truncation - does not depend on map iteration.
 func SelectFillTargets(cat *model.Catalog) []FillTarget {
 	return selectTargets(cat, func(r *model.Recording) (FillTarget, bool) {
-		t := FillTarget{NeedCover: r.CoverURL == "", NeedChapters: len(r.Chapters) == 0}
-		return t, t.NeedCover || t.NeedChapters
+		t := FillTarget{NeedCover: r.CoverURL == "", NeedChapters: len(r.Chapters) == 0, NeedNarrators: len(r.Narrators) == 0}
+		return t, t.NeedCover || t.NeedChapters || t.NeedNarrators
 	})
 }
 
@@ -131,6 +137,15 @@ func selectTargets(cat *model.Catalog, want func(*model.Recording) (FillTarget, 
 // Chapters are a different story (79% of libex records have none), but that gap
 // is a bulk backfill with its own batching, not something an intake run should
 // start.
+//
+// A target that NEEDS NARRATORS is bound like any other. The default run is the
+// intake workflow's fill step, which writes into the contributor's own pull
+// request: a mirror-tier preorder there would put records the submission never
+// named into it, and every narrator-less preorder still waiting for its cast
+// would spend a lookup and a --limit slot on every intake run. The mirror's
+// narrator-less preorders are filled where mirror records are maintained: the
+// sync bot's --released-preorders refresh (SelectRefreshTargets) once the
+// release comes, and an --all-tiers run.
 func UserLibraryOnly(targets []FillTarget, cat *model.Catalog) []FillTarget {
 	tier := map[string]bool{}
 	for _, w := range cat.Works {

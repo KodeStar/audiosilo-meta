@@ -113,6 +113,11 @@ func SameProduction(a, b Obj) (string, bool) {
 		return fmt.Sprintf("only one is a LibriVox project (librivox_id %d), which is a production of its own", max(la, lb)), false
 	}
 	na, nb := a.Strs("narrators"), b.Strs("narrators")
+	// Two narrator-less recordings (preorders whose listings named no narrator
+	// yet) agree on nothing: an empty set is never evidence of one production.
+	if len(na) == 0 && len(nb) == 0 {
+		return "neither states its narrators (a preorder catalogued before its cast was named), so nothing shows they are one production", false
+	}
 	if !sameStringSet(na, nb) {
 		return fmt.Sprintf("narrators differ: [%s] vs [%s]", strings.Join(na, ", "), strings.Join(nb, ", ")), false
 	}
