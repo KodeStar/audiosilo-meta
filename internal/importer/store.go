@@ -123,7 +123,7 @@ func (sp *storeParse) parseRow(e rawBook) {
 	// A preorder's placeholder narrator is left off, as on a libex row
 	// (dropPreorderPlaceholders).
 	authors := libexNames(e["authors"])
-	narrators := dropPreorderPlaceholders(libexNames(e["narrators"]), isoDatePart(e.str("releaseDate")), sp.day)
+	narrators := libexRowNarrators(e, sp.day)
 	if r, refused := refuseLibexCredits(authors, narrators); refused {
 		sp.refuse(label, "%s", r.detail)
 		return

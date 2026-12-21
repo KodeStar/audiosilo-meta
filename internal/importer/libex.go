@@ -363,12 +363,10 @@ func (lp *libexParse) parseRow(e rawBook) {
 	// A PREORDER's placeholder narrator is left off instead (preorder.go): the
 	// row is catalogued with no narrator until a listing names one. A listed
 	// copy keeps its placeholder, which still refuses it.
-	authors, narrators := libexNames(e["authors"]), libexNames(e["narrators"])
+	authors, narrators := libexNames(e["authors"]), libexRowNarrators(e, lp.day)
 	refuse := refuseLibexCredits
 	if _, listed := lp.copies[asin]; listed {
-		refuse = refuseLibexCopyCredits
-	} else {
-		narrators = dropPreorderPlaceholders(narrators, isoDatePart(e.str("releaseDate")), lp.day)
+		refuse, narrators = refuseLibexCopyCredits, libexNames(e["narrators"])
 	}
 	if r, refused := refuse(authors, narrators); refused {
 		lp.skipped++

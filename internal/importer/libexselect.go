@@ -734,8 +734,9 @@ func refuseRowFacts(e rawBook, day string) refusal {
 
 // libexRowNarrators is a libex row's narrator list as the import's parse layer
 // keeps it on day: a preorder's placeholder credits left off
-// (dropPreorderPlaceholders), so a selection refuses and keeps exactly the rows
-// the import does.
+// (dropPreorderPlaceholders). Every libex door reads it (libex, store,
+// libex-select), so a selection refuses and keeps exactly the rows the import
+// does.
 func libexRowNarrators(e rawBook, day string) []string {
 	return dropPreorderPlaceholders(libexNames(e["narrators"]), isoDatePart(e.str("releaseDate")), day)
 }
