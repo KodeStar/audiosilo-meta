@@ -160,6 +160,10 @@ func Run(ctx context.Context, src Source, start State, opts Options) (Summary, S
 	r := &run{store: store, reds: reds, people: map[string]*person{}}
 
 	st, newest := start, start.Date
+	// seen holds every cursor this run has asked, so a feed whose pages name each
+	// other in a cycle (c1 -> c2 -> c1, or a page naming itself) is refused instead
+	// of followed forever.
+	seen := map[string]bool{st.Cursor: true}
 pages:
 	for {
 		page, err := src.Page(ctx, st.Date, st.Cursor)
@@ -182,9 +186,10 @@ pages:
 			st = State{Date: newest}
 			break
 		}
-		if page.NextCursor == st.Cursor {
-			return Summary{}, start, fmt.Errorf("fanart.tv feed: the page at cursor %q names itself as the next page", st.Cursor)
+		if seen[page.NextCursor] {
+			return Summary{}, start, fmt.Errorf("fanart.tv feed: the page at cursor %q names %q as the next page, which this run has already read", st.Cursor, page.NextCursor)
 		}
+		seen[page.NextCursor] = true
 		st.Cursor = page.NextCursor
 	}
 

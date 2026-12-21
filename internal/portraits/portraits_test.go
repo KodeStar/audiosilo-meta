@@ -228,15 +228,25 @@ func TestRunRetiredSlugRowsSpeakForTheirOwnImage(t *testing.T) {
 
 // TestRunRefusesASelfNamingCursor: a page naming its own cursor as the next one
 // would be read forever.
-func TestRunRefusesASelfNamingCursor(t *testing.T) {
+// TestRunRefusesACursorCycle: a page naming itself, or an earlier page, as the
+// next one is refused rather than followed forever.
+func TestRunRefusesACursorCycle(t *testing.T) {
 	data := seed(t)
-	src := &pages{byCursor: map[string]Page{
-		"":   {People: []Row{approved("neil-gaiman", "flat", 1)}, NextCursor: "c1"},
-		"c1": {People: []Row{approved("neil-gaiman", "painted", 2)}, NextCursor: "c1"},
-	}}
-	_, _, err := Run(context.Background(), src, State{}, Options{DataDir: data, Profile: pack.ProfileCore})
-	if err == nil || !strings.Contains(err.Error(), "names itself") {
-		t.Fatalf("err = %v, want the self-naming cursor refused", err)
+	for name, src := range map[string]*pages{
+		"self": {byCursor: map[string]Page{
+			"":   {People: []Row{approved("neil-gaiman", "flat", 1)}, NextCursor: "c1"},
+			"c1": {People: []Row{approved("neil-gaiman", "painted", 2)}, NextCursor: "c1"},
+		}},
+		"two pages": {byCursor: map[string]Page{
+			"":   {People: []Row{approved("neil-gaiman", "flat", 1)}, NextCursor: "c1"},
+			"c1": {People: []Row{approved("neil-gaiman", "painted", 2)}, NextCursor: "c2"},
+			"c2": {People: []Row{approved("neil-gaiman", "engraved", 3)}, NextCursor: "c1"},
+		}},
+	} {
+		_, _, err := Run(context.Background(), src, State{}, Options{DataDir: data, Profile: pack.ProfileCore})
+		if err == nil || !strings.Contains(err.Error(), "already read") {
+			t.Errorf("%s: err = %v, want the cursor cycle refused", name, err)
+		}
 	}
 }
 
