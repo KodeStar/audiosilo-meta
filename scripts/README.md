@@ -104,7 +104,12 @@ refused:
    choice, an unknown identity is a gap.
 3. **Booking placeholders** - the retailer's scheduling artifact, naming nobody
    at all: *to be announced*, *to be confirmed*, *tbd*, *tba*, *tbc*, *n/a*.
-   These are **refused**, whole-row, in both the query and the importer.
+   These are **refused**, whole-row, in both the query and the importer -
+   except a placeholder *narrator* on a **preorder** (a release date after the
+   run day), which the importer leaves off: the book is catalogued with no
+   narrators until a listing names them. The dump-to-rows query still drops
+   every placeholder row, so such a preorder reaches the importer from the
+   live service or the sync bot.
 4. **Branded ensembles** - a named troupe (*The Colonial Radio Players*,
    *Museum Audiobooks cast*, *Das Schauspiel-Ensemble vom Landestheater
    Detmold*, *Linguistics Team*). A real group with a real name, so it keeps

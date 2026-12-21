@@ -72,9 +72,14 @@ func (c *composer) addRecording(s sections) {
 	// ASIN it carries, which the takeover is not keyed on: a maintainer decides
 	// (failDuplicate). An ASIN of that recording never reaches here - the
 	// identifier gate above took the submission over.
+	//
+	// A recording that records NO narrators (a preorder catalogued before its
+	// cast was named) is never a duplicate by narrators: it is fillable, and
+	// only its ASIN can say this submission is that production (the takeover
+	// above fills it); without one the narration is composed as its own.
 	want := importer.ToSet(narratorSlugs)
 	for _, r := range work.Recordings {
-		if importer.SameSet(importer.ToSet(r.Narrators), want) {
+		if len(r.Narrators) > 0 && importer.SameSet(importer.ToSet(r.Narrators), want) {
 			ref := recRef{Work: workSlug, Rec: r.ID}
 			c.failDuplicate(ref, matchedByNarrators(asins), "a recording with these narrators already exists at %s", c.recLocation(ref))
 			return

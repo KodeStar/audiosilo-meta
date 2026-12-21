@@ -198,7 +198,8 @@ func (p *planner) relocateRecording(rec *model.Recording, asins map[string]bool,
 	for _, i := range indices {
 		b := books[i]
 		credits := p.rowAuthorCredits(b)
-		if len(p.rowNarratorNames(b)) == 0 {
+		// A preorder may name no narrator yet (preorder.go), as on the create path.
+		if len(p.rowNarratorNames(b)) == 0 && !p.preorderRow(b) {
 			p.refuseRelocation(rec, asins, reasonMissingNarrator)
 			return
 		}

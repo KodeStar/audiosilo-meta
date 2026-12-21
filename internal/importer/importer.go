@@ -576,6 +576,10 @@ type planner struct {
 	refreshed struct {
 		examples, movedExamples []string
 	}
+	// narratorlessExamples and narratorFills name a few of the preorders
+	// catalogued with no narrator and of the narrator fills, for the aggregated
+	// notes (preorder.go, reportPreorderNarrators).
+	narratorlessExamples, narratorFills []string
 	// mode is the planning pass this run was asked for. It is kept only so a
 	// conflict worklist row can name the run that wrote it; the pass itself is
 	// selected once, by runBooks' switch.
@@ -751,6 +755,10 @@ type sourceBook struct {
 	// one person. Empty means the source only has the joined string.
 	authors   []string
 	narrators []string
+	// narratorSlugs are narrators already resolved to person ids, set only by an
+	// attestation (AttestAt: the intake form resolved them and created any new
+	// person itself); fillNarrators writes them as they are.
+	narratorSlugs []string
 	// authorCredits caches rowAuthorCredits once the series pre-pass has
 	// computed it (the censuses it reads are fixed by then), and unslugAuthors
 	// the credits it left off because their names slug to nothing
@@ -1060,6 +1068,7 @@ func (p *planner) run(books []sourceBook, opts Options) error {
 	p.reportSeriesPositionLookups()
 	p.reportEstimates()
 	p.reportRefreshes()
+	p.reportPreorderNarrators()
 	p.reportDuplicateIdentities()
 	p.finishLibrivoxHolds()
 	p.reportLibrivoxVariants()
@@ -1885,10 +1894,13 @@ func (p *planner) admitLanguage(b sourceBook, warn func(string, ...any)) (string
 }
 
 // admitRecordingFacts validates the two things a RECORDING cannot be built
-// without - a language the schema knows and at least one narrator - and returns
-// them, with the narrator names left off because they slug to nothing
-// (unsluggable, reported once the row lands: reportUnsluggable). ok=false means
-// the row was warned about and must be dropped.
+// without - a language the schema knows and at least one narrator, unless the
+// row is a PREORDER whose listing names none yet (preorderRow: admitted with no
+// narrator names, preorder.go) - and returns them, with the narrator names left
+// off because they slug to nothing (unsluggable, reported once the row lands:
+// reportUnsluggable). ok=false means the row was warned about and must be
+// dropped. A preorder whose every narrator slugs to nothing is still refused:
+// it does name a narrator, one this catalogue cannot record.
 //
 // It is shared by the create and recordings-only planners so the two can never
 // drift on what a usable row is, or on how a rejected one is worded. They differ
@@ -1910,8 +1922,10 @@ func (p *planner) admitRecordingFacts(b sourceBook, warn func(string, ...any)) (
 		p.noteSkip(b, reasonMissingNarrator)
 		p.summary.SkippedUnsluggable++
 		return "", nil, nil, false
+	case len(narratorNames) == 0 && p.preorderRow(b):
+		return lang, nil, nil, true
 	case len(narratorNames) == 0:
-		warn("no narrator; a recording requires narrators; skipped")
+		warn("no narrator; a recording requires narrators (only a preorder may name none yet); skipped")
 		p.noteSkip(b, reasonMissingNarrator)
 		return "", nil, nil, false
 	}
@@ -3455,12 +3469,14 @@ func (p *planner) rowWorkKeyIn(ctx creditContext, b sourceBook, title, lang stri
 // placement does.
 func (p *planner) addRecording(ws *workState, b sourceBook, title, asin, lang string, narratorSlugs []string, warn func(string, ...any)) recOutcome {
 	p.landedRec = ""
-	// Defensive only: personSlug substitutes "person" for an unslugifiable name
-	// and admitRecordingFacts guarantees at least one narrator, so the slug is
-	// never empty. Checked before the year so the guard cannot produce "-2020".
-	base := narratorSlugs[0]
-	if base == "" {
-		base = "unknown-narrator"
+	// A PREORDER whose listing names no narrator yet arrives with none
+	// (admitRecordingFacts, preorder.go) and is minted "unknown-narrator-<year>",
+	// an id it keeps when its narrators are filled later. An empty first slug is
+	// defensive only: personSlug substitutes "person" for an unslugifiable name.
+	// Checked before the year so the guard cannot produce "-2020".
+	base := "unknown-narrator"
+	if len(narratorSlugs) > 0 && narratorSlugs[0] != "" {
+		base = narratorSlugs[0]
 	}
 	// The year is bounded onto the narrator slug, which Slugify already capped at
 	// MaxSlugLen: a long full-cast or corporate credit would otherwise overrun
@@ -3621,6 +3637,12 @@ func (p *planner) addRecording(ws *workState, b sourceBook, title, asin, lang st
 	ws.recs[slug] = ri
 	p.putRecording(ws.slug, slug, rec)
 	p.summary.NewRecordings++
+	if len(narratorSlugs) == 0 {
+		p.summary.NarratorlessPreorders++
+		if len(p.narratorlessExamples) < maxWarnExamples {
+			p.narratorlessExamples = append(p.narratorlessExamples, ws.slug+"/"+slug)
+		}
+	}
 	p.landedRec = slug
 	return recNew
 }
@@ -4436,11 +4458,13 @@ func sameNarratorRecs(ws *workState, base string, narrators map[string]bool) (ma
 }
 
 // sameNarratorMatches is sameNarratorRecs' match scan alone: every recording
-// under ws whose narrator set is narrators, in slug order.
+// under ws whose narrator set is narrators, in slug order. An EMPTY set matches
+// nothing (sameNarrators): a narrator-less preorder is never the same production
+// as another one on the narrators it does not state (preorder.go).
 func sameNarratorMatches(ws *workState, narrators map[string]bool) []recCandidate {
 	slugs := make([]string, 0, len(ws.recs))
 	for slug, existing := range ws.recs {
-		if SameSet(existing.narrators, narrators) {
+		if sameNarrators(existing.narrators, narrators) {
 			slugs = append(slugs, slug)
 		}
 	}
@@ -4738,6 +4762,14 @@ func SameSet(a, b map[string]bool) bool {
 		}
 	}
 	return true
+}
+
+// sameNarrators is SameSet for two recordings' (or a row's and a recording's)
+// narrator sets, where two EMPTY sets are not a match: a preorder catalogued
+// with no narrators states nothing a comparison could agree with, so only an
+// identifier joins it to another production (preorder.go).
+func sameNarrators(a, b map[string]bool) bool {
+	return len(a) > 0 && SameSet(a, b)
 }
 
 func problemLines(ps []check.Problem) string {

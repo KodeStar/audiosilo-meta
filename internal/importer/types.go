@@ -105,9 +105,12 @@ type outChapter struct {
 }
 
 type outRecording struct {
-	ID          string       `json:"id"`
-	Work        string       `json:"work"`
-	Narrators   []string     `json:"narrators"`
+	ID   string `json:"id"`
+	Work string `json:"work"`
+	// Narrators is empty only on a PREORDER whose listing names no narrator
+	// (admitRecordingFacts), and omitted then: the schema refuses an empty list,
+	// and absence is the catalogue's "unknown".
+	Narrators   []string     `json:"narrators,omitempty"`
 	Abridged    *bool        `json:"abridged,omitempty"`
 	Language    string       `json:"language"`
 	RuntimeMin  int          `json:"runtime_min,omitempty"`
@@ -400,6 +403,16 @@ type Summary struct {
 	// row, or a released one the refresh refused (refresh.go); each is also an
 	// EnrichedRecordings one.
 	MovedPreorderDates int
+	// NarratorlessPreorders counts the recordings a run CREATED with no
+	// narrators: a preorder whose listing names none yet (preorder.go). Each is
+	// also a NewRecordings one.
+	NarratorlessPreorders int
+	// FilledNarrators counts the narrator-less recordings whose narrators a row
+	// proven to be that production filled (fillNarrators): its own ASIN, or a
+	// --copies-of attachment. Not disjoint: a filled recording is also an
+	// Enriched, Attested or (for a copy) CopiesAttached one. Reported in a note
+	// of its own, never in the refresh's.
+	FilledNarrators int
 	// AttestedWorks / AttestedRecordings count the bulk-mirror-only records a
 	// USER-library run took over: the row's stated facts overwrote the mirror's
 	// and the run's source entry was appended, so the record is user-attested
@@ -693,9 +706,12 @@ type Summary struct {
 // opposite of a change (the second is a REFUSAL that its caller reports on its own
 // terms - see internal/issueform's import composer), and the
 // Enriched*/Matched/NotInCatalog family, which only a libex mode ever sets.
+// FilledNarrators is included: a user-library row of a catalogued ASIN that
+// fills a narrator-less recording (fillNarrators) changed the tree.
 func (s Summary) Produced() int {
 	return s.NewWorks + s.NewRecordings + s.NewPeople + s.NewSeries + s.MergedASINs +
-		s.AttestedWorks + s.AttestedRecordings + s.GenreWorks + s.ISBNRecordings + s.StoreLinksAdded
+		s.AttestedWorks + s.AttestedRecordings + s.GenreWorks + s.ISBNRecordings + s.StoreLinksAdded +
+		s.FilledNarrators
 }
 
 // RowWarnings is the per-row tail of Warnings: the lines that each name one

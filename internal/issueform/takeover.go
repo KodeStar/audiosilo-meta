@@ -103,6 +103,13 @@ func (c *composer) applyTakeover(s sections, t *takeover, genres []string, named
 		return
 	}
 	runtimeMin, releaseDate, coverURL := c.recordingFacts(s)
+	// The narrators of a recording that records none are filled from the
+	// submission (importer.Attestation.Narrators); resolving them creates any new
+	// person in the store the takeover writes through.
+	narrators := c.fillableNarrators(s, t)
+	if c.failed() {
+		return
+	}
 	srcs := c.sources(s.get(fSources))
 	unapplied, titleDiffers := c.outsideTakeover(s, t)
 	// Nothing below reads the catalogue again, and the importer's post-write
@@ -116,7 +123,7 @@ func (c *composer) applyTakeover(s sections, t *takeover, genres []string, named
 		// already carries that one.
 		Source:     srcs[len(srcs)-1],
 		RuntimeMin: runtimeMin, ReleaseDate: releaseDate, CoverURL: coverURL,
-		Publisher: s.get(fRecPublisher), ISBNs: isbns, Genres: genres,
+		Publisher: s.get(fRecPublisher), ISBNs: isbns, Genres: genres, Narrators: narrators,
 		// no reviewed decisions: an attestation plans no credits, so no fold reads them.
 	}, importer.Options{DataDir: c.dataDir, Profile: c.profile, ImportDate: c.date})
 	switch {
@@ -146,6 +153,10 @@ func (c *composer) applyTakeover(s sections, t *takeover, genres []string, named
 	}
 	if len(genres) > 0 {
 		c.note("your genres were added to the work's genres rather than replacing them")
+	}
+	if sum.FilledNarrators > 0 {
+		c.note("the recording had no narrators (a preorder catalogued before its cast was named), so your narrators " +
+			"were recorded on it")
 	}
 	if len(unapplied) > 0 {
 		c.note("not applied - a takeover replaces a recording's facts, not the rest of the form: %s. "+
@@ -206,7 +217,8 @@ func (c *composer) outsideTakeover(s sections, t *takeover) (unapplied []string,
 // identityMismatch lists how the submission describes a different book or
 // edition than the recording its ASIN names: authors by the catalogue's
 // author-nesting rule (check.IdentityAuthorsMatch), narrators by the importer's
-// same-person rule (samePeople), and the language by its primary subtag (en and
+// same-person rule (samePeople) when the recording records any, and the
+// language by its primary subtag (en and
 // en-gb are one language; a regional tag is not a different book). A form that
 // does not state a field (add-recording states no authors or language) is not
 // compared on it.
@@ -221,7 +233,9 @@ func (c *composer) identityMismatch(s sections, t *takeover) []string {
 			out = append(out, fmt.Sprintf("authors (%s; recorded %s)", strings.Join(names, ", "), c.personNames(w.Authors)))
 		}
 	}
-	if names := splitNarratorNames(s.get(fRecNarrators)); len(names) > 0 && !c.samePeople(names, rec.Narrators) {
+	// A recording that records NO narrators (a preorder catalogued before its cast
+	// was named) disagrees with nobody: the takeover fills them (applyTakeover).
+	if names := splitNarratorNames(s.get(fRecNarrators)); len(names) > 0 && len(rec.Narrators) > 0 && !c.samePeople(names, rec.Narrators) {
 		out = append(out, fmt.Sprintf("narrators (%s; recorded %s)", strings.Join(names, ", "), c.personNames(rec.Narrators)))
 	}
 	if raw := s.get(fWorkLanguage); raw != "" {
@@ -260,6 +274,22 @@ func titleKey(title, series string) string {
 		title = cleaned
 	}
 	return titlerule.CompareKeyWhole(title)
+}
+
+// fillableNarrators resolves the submission's narrators to person ids when the
+// recording the takeover names records NONE (a preorder catalogued before its
+// cast was named), creating any new person as a composed recording would
+// (slugsFor); nil when the recording has narrators, or the form states none.
+func (c *composer) fillableNarrators(s sections, t *takeover) []string {
+	rec := c.recordingAt(t.ref)
+	if rec == nil || len(rec.Narrators) > 0 {
+		return nil
+	}
+	names := splitNarratorNames(s.get(fRecNarrators))
+	if len(names) == 0 {
+		return nil
+	}
+	return c.slugsFor(names, s.get(fSources))
 }
 
 // releaseCatalogue drops the composer's whole-catalogue state - the dedup maps

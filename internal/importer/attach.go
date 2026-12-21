@@ -36,7 +36,7 @@ import (
 //
 // THE DECISION IS SPLIT IN TWO, by what it depends on. attachCandidate is
 // CENSUS-INDEPENDENT - the occupant, a title the machinery could resolve to it,
-// a compatible language, a narrator, no veto - so libex-select can ask it while
+// a compatible language, a narrator unless the row is a preorder, no veto - so libex-select can ask it while
 // the export streams. attachFor adds the AUTHORS, which depend on the batch's
 // credit decisions (creditContext), and is asked with the batch's context: by
 // libex-select's batch re-check and by the import. Both sides therefore agree on
@@ -49,8 +49,10 @@ import (
 
 // attachCandidate is the census-independent half of the rule: the loaded work
 // occupant, when the row could be another edition of it - a title the identity
-// machinery could resolve to it, a compatible language, a narrator, and no veto.
-// nil otherwise. seriesName is the catalogued series' name, ref the row's
+// machinery could resolve to it, a compatible language, a narrator (or a
+// preorder that names none yet, preorder.go: the bare work a contributor added
+// at its series position takes the preorder as its first recording), and no
+// veto. nil otherwise. seriesName is the catalogued series' name, ref the row's
 // completion claim.
 func (p *planner) attachCandidate(b sourceBook, seriesName, occupant string, ref seriesRef) *workState {
 	ws := p.works[occupant]
@@ -58,7 +60,7 @@ func (p *planner) attachCandidate(b sourceBook, seriesName, occupant string, ref
 		return nil
 	}
 	lang, ok := b.language()
-	if !ok || lang == "" || ws.lang != lang || len(rowNarratorNamesIn(creditContext{}, b)) == 0 {
+	if !ok || lang == "" || ws.lang != lang || (len(rowNarratorNamesIn(creditContext{}, b)) == 0 && !p.preorderRow(b)) {
 		return nil
 	}
 	if vetoed(b, p.incumbentProduct(ws, seriesName), seriesName, ref) {

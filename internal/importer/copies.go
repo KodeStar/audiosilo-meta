@@ -36,12 +36,16 @@ import (
 //     carry ANOTHER ASIN in it (copy-region-held: one production has one
 //     listing per marketplace, so a second is another product).
 //
-// What the pass never reads is the row's CREDITS or SERIES: a listed row is
-// kept out of the batch's credit decisions and series resolution (run), resolves no
-// work by title and authors, and so can mint no person, fork no work and touch
-// no series, whatever its credits say. That is the point: the six regional
-// copies of work reborn-as-a-demonic-tree-8 credit ["XKarnation","XKarnation
-// XKarnation"], which the identity machinery read as another author's book.
+// What the pass never reads is the row's SERIES, nor its CREDITS but in one
+// case: a listed row is kept out of the batch's credit decisions and series
+// resolution (run), resolves no work by title and authors, and so forks no work
+// and touches no series, whatever its credits say. The one case is a recording
+// catalogued with NO narrators (a preorder whose listing named none,
+// preorder.go): a copy naming its cast fills them (fillCopyNarrators), after
+// every narrator refusal an unlisted row gets, and only that can mint a person.
+// That is the point: the six regional copies of work reborn-as-a-demonic-tree-8
+// credit ["XKarnation","XKarnation XKarnation"], which the identity machinery
+// read as another author's book.
 //
 // A row the file does not list goes through the ordinary recordings-only path
 // in the same run.
@@ -275,6 +279,25 @@ func (p *planner) attachCopy(b sourceBook, asin, anchor string) {
 	// this one has to find the recording it now sits on.
 	p.asinLoc[asin] = ref
 	p.summary.CopiesAttached++
+	p.fillCopyNarrators(b, ref, warn)
+}
+
+// fillCopyNarrators fills the narrators of the recording a copy just joined
+// when it has none (a preorder catalogued before its cast was named,
+// preorder.go) and the copy names them: the skuGroup proof says the copy IS that
+// production, so its cast is the recording's. It is the one place this pass
+// reads a copy's credits, and so it first asks them every credit refusal an
+// unlisted row's narrators get (refuseLibexCredits: the parse layer asked a
+// listed copy only the production rules), filling nothing from a list, a
+// placeholder or a name this catalogue cannot identify.
+func (p *planner) fillCopyNarrators(b sourceBook, ref RecRef, warn func(string, ...any)) {
+	if ws := p.works[ref.Work]; ws == nil || ws.recs[ref.Rec] == nil || len(ws.recs[ref.Rec].narrators) > 0 || len(b.narrators) == 0 {
+		return
+	}
+	if _, refused := refuseLibexCredits(nil, b.narrators); refused {
+		return
+	}
+	p.fillNarratorsAt(b, ref, warn)
 }
 
 // asinInRegion is the ASIN a recording's raw asin[] carries in region, "" when

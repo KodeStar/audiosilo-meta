@@ -38,8 +38,9 @@ import (
 //     entered the database, which is not a fact an export states. Nothing in
 //     this file writes it; the only branches that ever do are the ones that
 //     CREATE a record.
-//   - identity: a work's title/authors, a recording's narrators and language,
-//     and the asin[]/isbn[] identifier sets (ASINs are only ever added, ISBNs
+//   - identity: a work's title/authors, a recording's narrators (an ABSENT
+//     list, a preorder catalogued before its cast was named, is filled:
+//     fillNarrators) and language, and the asin[]/isbn[] identifier sets (ASINs are only ever added, ISBNs
 //     are globally unique and only ever appended). Changing one of those is a
 //     correction - the correct-data form - not an import.
 //   - abridged, whose absence the on-disk model cannot tell from a stated
@@ -85,7 +86,9 @@ func (p *planner) attestExisting(b sourceBook, asin string) {
 // facts the takeover reads. It is the form's counterpart of an export row, and
 // deliberately carries only what an export row can state about an edition the
 // catalogue already holds: identity (title, authors, narrators, the identifier
-// sets) is never rewritten by an attestation, so it has no field here.
+// sets) is never rewritten by an attestation, so it has no field here - but
+// for the narrators of a recording that records NONE (a preorder catalogued
+// before its cast was named), which are filled rather than rewritten.
 type Attestation struct {
 	// ASIN is the catalogued ASIN the submission names. It IS the match:
 	// LICENSING.md's rule takes over a mirror seed a user names BY ASIN, so
@@ -105,6 +108,11 @@ type Attestation struct {
 	// Genres are values of the project's own vocabulary (the form validates them
 	// against the schema enum), unioned into the work's set - LICENSING.md rule 5.
 	Genres []string
+	// Narrators are the submission's narrators as PERSON IDS, written onto the
+	// recording only when it records none (fillNarrators, preorder.go). The
+	// caller resolves them and creates any new person record in the same store
+	// (an attestation loads no people); nil leaves the narrators alone.
+	Narrators []string
 }
 
 // AttestAt applies the user-overwrite rule (LICENSING.md, "Trust tiers and the
@@ -186,9 +194,10 @@ func (p *planner) attest(a Attestation, asin string, opts Options) (Summary, err
 			"asin": asin, "release_date": a.ReleaseDate,
 			"publisher": a.Publisher, "image_url": a.CoverURL,
 		},
-		runtimeMin:  a.RuntimeMin,
-		isbns:       a.ISBNs,
-		vocabGenres: a.Genres,
+		runtimeMin:    a.RuntimeMin,
+		isbns:         a.ISBNs,
+		vocabGenres:   a.Genres,
+		narratorSlugs: a.Narrators,
 	}
 	// The submission is a row door of its own (estimate.go).
 	p.setEvidenceRuntime(&b)

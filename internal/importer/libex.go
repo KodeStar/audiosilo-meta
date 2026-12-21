@@ -78,12 +78,12 @@ func RunLibex(exportPath string, opts Options) (Summary, error) {
 	)
 	if opts.Mode == ModeRelocate {
 		var evidence []relocationEvidence
-		parsed, evidence, err = parseLibexRelocation(f)
+		parsed, evidence, err = parseLibexRelocation(f, opts.ImportDate)
 		if err == nil {
 			setup = append(setup, relocationSetup(evidence, parsed.skips))
 		}
 	} else {
-		parsed, err = parseLibexStream(f, opts.CopiesOf)
+		parsed, err = parseLibexStream(f, opts.CopiesOf, opts.ImportDate)
 	}
 	if err != nil {
 		return Summary{}, err
@@ -173,6 +173,10 @@ type libexParse struct {
 	// copies is Options.CopiesOf: parseRow asks a row it lists only the
 	// production rules (refuseLibexCopyCredits).
 	copies map[string]string
+	// day is the run's date (Options.ImportDate): a row released after it is a
+	// preorder, whose placeholder narrator is left off rather than refusing the
+	// row (dropPreorderPlaceholders). "" reads no row as a preorder.
+	day string
 	// strs holds one copy of each genre-claim string the parse has kept
 	// (intern). nil leaves strings as they are: a one-row parse, such as
 	// libex-select's libexBook, keeps nothing that could share them.
@@ -266,9 +270,9 @@ func (lp libexParse) warningLines(aggregate bool) []string {
 // dropped as soon as its row is parsed, so the parse layer retains the compact
 // sourceBook of each ACCEPTED row plus the warnings - never the file and never
 // the row maps, which for libex's full dump was most of its memory. copies is
-// Options.CopiesOf (nil outside a --copies-of run).
-func parseLibexStream(r io.Reader, copies map[string]string) (libexParse, error) {
-	lp := libexParse{strs: map[string]string{}, copies: copies}
+// Options.CopiesOf (nil outside a --copies-of run), day the run's date.
+func parseLibexStream(r io.Reader, copies map[string]string, day string) (libexParse, error) {
+	lp := libexParse{strs: map[string]string{}, copies: copies, day: day}
 	if err := streamLibexRows(r, false, func(_ []byte, e rawBook) { lp.parseRow(e) }); err != nil {
 		return libexParse{}, err
 	}
@@ -289,7 +293,7 @@ type relocationEvidence struct {
 // duplicate and regional rows arrive in. The rows are therefore held until the
 // sort (relocation's input is bounded by its candidates); only the compact
 // evidence outlives the parse.
-func parseLibexRelocation(r io.Reader) (libexParse, []relocationEvidence, error) {
+func parseLibexRelocation(r io.Reader, day string) (libexParse, []relocationEvidence, error) {
 	type keyedRow struct {
 		key string
 		row rawBook
@@ -303,7 +307,7 @@ func parseLibexRelocation(r io.Reader) (libexParse, []relocationEvidence, error)
 		return libexParse{}, nil, err
 	}
 	sort.SliceStable(rows, func(i, j int) bool { return rows[i].key < rows[j].key })
-	lp := libexParse{strs: map[string]string{}}
+	lp := libexParse{strs: map[string]string{}, day: day}
 	evidence := make([]relocationEvidence, 0, len(rows))
 	for _, kr := range rows {
 		lang, _ := mapLanguage(kr.row.str("language"))
@@ -355,10 +359,16 @@ func (lp *libexParse) parseRow(e rawBook) {
 	// Only a credit that says the listing is another production still refuses
 	// it, whatever skuGroup it shares: an AI voice, a platform account, a
 	// placeholder narrator (refuseLibexCopyCredits).
+	//
+	// A PREORDER's placeholder narrator is left off instead (preorder.go): the
+	// row is catalogued with no narrator until a listing names one. A listed
+	// copy keeps its placeholder, which still refuses it.
 	authors, narrators := libexNames(e["authors"]), libexNames(e["narrators"])
 	refuse := refuseLibexCredits
 	if _, listed := lp.copies[asin]; listed {
 		refuse = refuseLibexCopyCredits
+	} else {
+		narrators = dropPreorderPlaceholders(narrators, isoDatePart(e.str("releaseDate")), lp.day)
 	}
 	if r, refused := refuse(authors, narrators); refused {
 		lp.skipped++
@@ -1209,6 +1219,12 @@ func firstListCredit(authors, narrators []string) (name string, isList bool) {
 // names nobody at all, not even a party, and it is the only one of the four
 // kinds of nameless credit that is still refused.
 //
+// Except on a PREORDER (preorder.go): there a placeholder NARRATOR states what a
+// narrator-less preorder records, a cast not booked yet, so the parse doors
+// leave it off (dropPreorderPlaceholders) and the row is catalogued with no
+// narrator. A placeholder author, and any placeholder on a released row, still
+// refuses the row.
+//
 // So this list is now exactly ONE family, and it is the one that clears the
 // "cannot be a person, a group, or an unnamed party under any reading" bar: the
 // TBD forms, which are an administrative state rather than a credit at all. The
@@ -1298,10 +1314,7 @@ func isPlaceholderCreditName(name string) bool {
 func firstPlaceholderCredit(authors, narrators []string) (name string, placeholder bool) {
 	for _, list := range [][]string{authors, narrators} {
 		for _, n := range list {
-			if isPlaceholderCreditName(n) {
-				return n, true
-			}
-			if cleaned := CleanCreditName(n); cleaned != n && isPlaceholderCreditName(cleaned) {
+			if isPlaceholderCredit(n) {
 				return n, true
 			}
 		}

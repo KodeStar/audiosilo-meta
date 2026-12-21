@@ -124,7 +124,8 @@
 // (internal/importer/refresh.go).
 //
 // libex-fill selects the rows itself and fetches them from the libex service:
-// by default the user-library recordings missing a cover or chapters;
+// by default the user-library recordings missing a cover or chapters, and every
+// recording missing narrators (a preorder catalogued before its cast was named);
 // --released-preorders instead selects every preorder-era recording whose
 // release date has passed (by --date) and refreshes it. With --dry-run it is the
 // count of what a refresh would change, per field, without writing.
@@ -847,7 +848,9 @@ func usage() {
 	fmt.Fprintln(os.Stderr, "    with --regenerate-genres it re-derives the genres of the works holding them instead.")
 	fmt.Fprintln(os.Stderr, "  libex-fill looks up the recordings that carry an ASIN but no cover (or no chapters) and")
 	fmt.Fprintln(os.Stderr, "    enriches them from the live libex service. It covers USER-LIBRARY imports only unless")
-	fmt.Fprintln(os.Stderr, "    --all-tiers is given; --works limits it further to those work ids. --released-preorders instead")
+	fmt.Fprintln(os.Stderr, "    --all-tiers is given, except that a recording with no narrators (a preorder catalogued")
+	fmt.Fprintln(os.Stderr, "    before its cast was named) is always looked up, and filled once the listing names them;")
+	fmt.Fprintln(os.Stderr, "    --works limits it further to those work ids. --released-preorders instead")
 	fmt.Fprintln(os.Stderr, "    selects the preorder-era recordings whose release date has passed (by --date, default today)")
 	fmt.Fprintln(os.Stderr, "    and refreshes their runtime, cover, chapters and release date from the released listing.")
 	fmt.Fprintln(os.Stderr, "  narrations is READ-ONLY: it looks up on libex every ASIN of each recording holding two or more")
@@ -859,7 +862,7 @@ func usage() {
 // runLibexFill parses the flags for the libex-fill subcommand and runs it.
 //
 // It is the automatic counterpart to `libex --enrich`: instead of being handed
-// rows, it works out which recordings are missing a cover or a chapter list,
+// rows, it works out which recordings are missing a cover, a chapter list or narrators,
 // fetches just those ASINs from the live libex service, and feeds the rows
 // through the ordinary enrichment pass. Every guard that pass applies still
 // applies - a runtime contradiction refuses its row here exactly as it would
@@ -915,7 +918,7 @@ func runLibexFill(args []string) int {
 		if *released {
 			fmt.Println("libex-fill: nothing to refresh (no preorder-era recording has reached its release date)")
 		} else {
-			fmt.Println("libex-fill: nothing to fill (every ASIN-bearing recording already has a cover and chapters)")
+			fmt.Println("libex-fill: nothing to fill (every ASIN-bearing recording already has a cover, chapters and narrators)")
 		}
 		return 0
 	}

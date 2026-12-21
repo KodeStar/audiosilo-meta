@@ -1,0 +1,365 @@
+package importer
+
+import (
+	"encoding/json"
+	"reflect"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/kodestar/audiosilo-meta/internal/testpack"
+	"github.com/kodestar/audiosilo-meta/pkg/check"
+	"github.com/kodestar/audiosilo-meta/pkg/model"
+	"github.com/kodestar/audiosilo-meta/pkg/pack"
+)
+
+// Narrator-less PREORDERS (preorder.go). testImportDate is 2026-07-11, so a
+// release in 2027 is a preorder on the run day and one in January 2026 is not.
+
+const (
+	preorderRelease = "2027-03-16"
+	releasedRelease = "2026-01-05"
+	runeboundWork   = "return-of-the-runebound-professor-10"
+)
+
+// runeboundRow is a libex row for Return of the Runebound Professor 10, as
+// Audible listed it months ahead of its release: narrators is the row's
+// narrator array as JSON ("" leaves the key out).
+func runeboundRow(asin, region, release, narrators string) string {
+	row := `{"asin":"` + asin + `","title":"Return of the Runebound Professor 10","region":"` + region +
+		`","language":"english","authors":[{"name":"Ada Mapmaker"}],"releaseDate":"` + release +
+		`","lengthMinutes":600,"publisher":"Podium Audio"`
+	if narrators != "" {
+		row += `,"narrators":` + narrators
+	}
+	return row + `}`
+}
+
+// workRecordings decodes every recording of work slug, keyed by recording id,
+// as raw JSON maps (so an ABSENT field can be told from an empty one).
+func workRecordings(t *testing.T, dataDir, slug string) map[string]map[string]any {
+	t.Helper()
+	out := map[string]map[string]any{}
+	for _, rec := range testpack.Recordings(t, dataDir, slug) {
+		var raw map[string]any
+		if err := json.Unmarshal(rawEntity(t, dataDir, recAddr(slug, rec)), &raw); err != nil {
+			t.Fatal(err)
+		}
+		out[rec] = raw
+	}
+	return out
+}
+
+func noteContaining(notes []string, s string) bool {
+	return slices.ContainsFunc(notes, func(n string) bool { return strings.Contains(n, s) })
+}
+
+// A preorder whose listing names no narrator is catalogued: one recording with
+// the ASIN and release date, NO narrators field (never an empty list), under
+// unknown-narrator-<year>, and a note saying so. Before this it panicked at
+// addRecording's narratorSlugs[0] once admitted, and was refused before that.
+func TestPreorderWithoutNarratorIsCatalogued(t *testing.T) {
+	for name, narrators := range map[string]string{"no key": "", "empty list": `[]`} {
+		t.Run(name, func(t *testing.T) {
+			sum, dataDir := runLibex(t, runeboundRow("B0HLR5RWLZ", "us", preorderRelease, narrators), false)
+			if sum.NewWorks != 1 || sum.NewRecordings != 1 || sum.NarratorlessPreorders != 1 {
+				t.Fatalf("NewWorks/NewRecordings/NarratorlessPreorders = %d/%d/%d, want 1/1/1; warnings %v",
+					sum.NewWorks, sum.NewRecordings, sum.NarratorlessPreorders, sum.Warnings)
+			}
+			recs := workRecordings(t, dataDir, runeboundWork)
+			rec, ok := recs["unknown-narrator-2027"]
+			if !ok || len(recs) != 1 {
+				t.Fatalf("recordings = %v, want exactly unknown-narrator-2027", recs)
+			}
+			if _, has := rec["narrators"]; has {
+				t.Errorf("narrators = %v, want the field absent", rec["narrators"])
+			}
+			if rec["release_date"] != preorderRelease || !strings.Contains(string(rawEntity(t, dataDir, recAddr(runeboundWork, "unknown-narrator-2027"))), "B0HLR5RWLZ") {
+				t.Errorf("recording = %v, want the ASIN and release date", rec)
+			}
+			if !noteContaining(sum.Notes, "catalogued 1 preorder recording whose listing names no narrator yet") {
+				t.Errorf("notes = %q, want the narrator-less preorder note", sum.Notes)
+			}
+			if res := check.Load(dataDir); !res.OK() {
+				t.Errorf("the tree does not validate: %v", res.Problems)
+			}
+		})
+	}
+}
+
+// A RELEASED row with no narrator is still refused, with the long-standing
+// warning and code; a row released on the run day itself is released.
+func TestReleasedRowWithoutNarratorIsStillRefused(t *testing.T) {
+	for _, release := range []string{releasedRelease, testImportDate, ""} {
+		sum, dataDir := runLibex(t, runeboundRow("B0HLR5RWLZ", "us", release, `[]`), false)
+		if sum.NewRecordings != 0 || sum.NewWorks != 0 {
+			t.Errorf("release %q: NewWorks/NewRecordings = %d/%d, want nothing", release, sum.NewWorks, sum.NewRecordings)
+		}
+		if !slices.ContainsFunc(sum.Warnings, func(w string) bool { return strings.Contains(w, "no narrator; a recording requires narrators") }) {
+			t.Errorf("release %q: warnings = %q, want the no-narrator refusal", release, sum.Warnings)
+		}
+		if want := []RowSkip{{ASIN: "B0HLR5RWLZ", Reason: RefusalMissingNarrator}}; !reflect.DeepEqual(sum.Skips, want) {
+			t.Errorf("release %q: skips = %+v, want %+v", release, sum.Skips, want)
+		}
+		if len(testpack.Slugs(t, dataDir, pack.FamilyWorks)) != 0 {
+			t.Errorf("release %q: a work was written", release)
+		}
+	}
+}
+
+// A placeholder narrator on a preorder states the same as no narrator: the row
+// is admitted with none. On a released row it still refuses the row, and a
+// placeholder AUTHOR refuses a preorder too.
+func TestPreorderPlaceholderNarrator(t *testing.T) {
+	tba := `[{"name":"To Be Announced"}]`
+	sum, dataDir := runLibex(t, runeboundRow("B0HLR5RWLZ", "us", preorderRelease, tba), false)
+	if sum.NarratorlessPreorders != 1 || len(sum.Skips) != 0 {
+		t.Fatalf("NarratorlessPreorders = %d, skips %+v; want the preorder admitted", sum.NarratorlessPreorders, sum.Skips)
+	}
+	if rec := workRecordings(t, dataDir, runeboundWork)["unknown-narrator-2027"]; rec == nil || rec["narrators"] != nil {
+		t.Errorf("recording = %v, want unknown-narrator-2027 with no narrators", rec)
+	}
+	if slices.Contains(testpack.Slugs(t, dataDir, pack.FamilyPeople), "to-be-announced") {
+		t.Error("the placeholder was minted as a person")
+	}
+
+	sum, _ = runLibex(t, runeboundRow("B0HLR5RWLZ", "us", releasedRelease, tba), false)
+	if want := []RowSkip{{ASIN: "B0HLR5RWLZ", Reason: RefusalCreditCastPlaceholder}}; sum.NewRecordings != 0 || !reflect.DeepEqual(sum.Skips, want) {
+		t.Errorf("released: NewRecordings %d, skips %+v; want refused as %+v", sum.NewRecordings, sum.Skips, want)
+	}
+
+	author := strings.Replace(runeboundRow("B0HLR5RWLZ", "us", preorderRelease, ""), "Ada Mapmaker", "To Be Announced", 1)
+	sum, _ = runLibex(t, author, false)
+	if want := []RowSkip{{ASIN: "B0HLR5RWLZ", Reason: RefusalCreditCastPlaceholder}}; sum.NewRecordings != 0 || !reflect.DeepEqual(sum.Skips, want) {
+		t.Errorf("placeholder author: NewRecordings %d, skips %+v; want refused as %+v", sum.NewRecordings, sum.Skips, want)
+	}
+}
+
+// libex-select keeps and refuses the rows the import does: a preorder's
+// placeholder narrator does not refuse it, a released one's does.
+func TestRefuseRowFactsReadsThePreorderPlaceholder(t *testing.T) {
+	row := func(release string) rawBook {
+		var e rawBook
+		if err := jsonInto(runeboundRow("B0HLR5RWLZ", "us", release, `[{"name":"To Be Announced"}]`), &e); err != nil {
+			t.Fatal(err)
+		}
+		return e
+	}
+	if r := refuseRowFacts(row(preorderRelease), testImportDate); r != (refusal{}) {
+		t.Errorf("preorder: refused as %q", r.code)
+	}
+	if r := refuseRowFacts(row(releasedRelease), testImportDate); r != reasonPlaceholder {
+		t.Errorf("released: %q, want %q", r.code, reasonPlaceholder.code)
+	}
+	if r := refuseRowFacts(row(preorderRelease), ""); r != reasonPlaceholder {
+		t.Errorf("no run day: %q, want %q (nothing is a preorder)", r.code, reasonPlaceholder.code)
+	}
+}
+
+// seedNarratorlessPreorder is a catalogue holding Runebound 10 as the importer
+// catalogues a narrator-less preorder: one libex-sourced recording,
+// unknown-narrator-2027, carrying asin (us) and no narrators. runtime is its
+// runtime_min.
+func seedNarratorlessPreorder(t *testing.T, asin string, runtime int) string {
+	t.Helper()
+	dataDir := t.TempDir()
+	seedTree(t, dataDir, map[string]string{
+		"people/ad/ada-mapmaker.json": `{"id":"ada-mapmaker","license":"CC0-1.0","name":"Ada Mapmaker","sources":[{"type":"user"}]}`,
+		"people/ex/existing-reader.json": `{"id":"existing-reader","license":"CC0-1.0","name":"Existing Reader",` +
+			`"sources":[{"type":"user"}]}`,
+		workAddr(runeboundWork): `{"authors":["ada-mapmaker"],"id":"` + runeboundWork + `","language":"en","license":"CC0-1.0",` +
+			`"sources":[{"type":"libex-import","ref":"` + asin + `","imported_at":"2026-07-01"}],"title":"Return of the Runebound Professor 10"}`,
+		recAddr(runeboundWork, "unknown-narrator-2027"): `{"added_at":"2026-07-01","asin":[{"asin":"` + asin + `","region":"us"}],` +
+			`"id":"unknown-narrator-2027","language":"en","license":"CC0-1.0","release_date":"` + preorderRelease + `",` +
+			`"runtime_min":` + itoa(runtime) + `,"sources":[{"type":"libex-import","ref":"` + asin + `","imported_at":"2026-07-01"}],` +
+			`"work":"` + runeboundWork + `"}`,
+	})
+	return dataDir
+}
+
+// An empty narrator set never matches on its own: a second narrator-less
+// preorder of the work (another marketplace, no identifier joining them) and a
+// narrated row with no shared ASIN are recordings of their own, and the
+// catalogued preorder keeps no narrators.
+func TestEmptyNarratorSetNeverMatchesAlone(t *testing.T) {
+	dataDir := seedNarratorlessPreorder(t, "B0HLR5RWLZ", 600)
+	sum := runLibexWith(t, dataDir, Options{Mode: ModeRecordingsOnly},
+		runeboundRow("B0HLR5UK01", "uk", preorderRelease, ""),
+		runeboundRow("B0HLR5AU01", "au", preorderRelease, `[{"name":"Jane Voice"}]`),
+	)
+	if sum.NewRecordings != 2 || sum.MergedASINs != 0 || sum.FilledNarrators != 0 {
+		t.Fatalf("NewRecordings/MergedASINs/FilledNarrators = %d/%d/%d, want 2/0/0; warnings %v",
+			sum.NewRecordings, sum.MergedASINs, sum.FilledNarrators, sum.Warnings)
+	}
+	recs := workRecordings(t, dataDir, runeboundWork)
+	for _, id := range []string{"unknown-narrator-2027", "unknown-narrator-2027-2", "jane-voice-2027"} {
+		if recs[id] == nil {
+			t.Errorf("no recording %q in %v", id, recs)
+		}
+	}
+	if recs["unknown-narrator-2027"]["narrators"] != nil || recs["unknown-narrator-2027-2"]["narrators"] != nil {
+		t.Error("a narrator-less recording took narrators")
+	}
+
+	// The matching primitives themselves.
+	if sameNarrators(map[string]bool{}, map[string]bool{}) || sameNarrators(nil, nil) {
+		t.Error("two empty narrator sets matched")
+	}
+	if !sameNarrators(ToSet([]string{"a"}), ToSet([]string{"a"})) {
+		t.Error("two equal narrator sets did not match")
+	}
+}
+
+// A preorder row with no narrator lands through --recordings-only on a work the
+// catalogue holds, as it does through the create path.
+func TestRecordingsOnlyAdmitsANarratorlessPreorder(t *testing.T) {
+	dataDir := seedNarratorlessPreorder(t, "B0HLR5RWLZ", 600)
+	sum := runLibexWith(t, dataDir, Options{Mode: ModeRecordingsOnly}, runeboundRow("B0HLR5CA01", "ca", "2027-04-01", ""))
+	if sum.NewRecordings != 1 || sum.NarratorlessPreorders != 1 {
+		t.Fatalf("NewRecordings/NarratorlessPreorders = %d/%d, want 1/1; warnings %v", sum.NewRecordings, sum.NarratorlessPreorders, sum.Warnings)
+	}
+	sum = runLibexWith(t, dataDir, Options{Mode: ModeRecordingsOnly}, runeboundRow("B0HLR5CA02", "ca", releasedRelease, ""))
+	if sum.NewRecordings != 0 || !reflect.DeepEqual(sum.Skips, []RowSkip{{ASIN: "B0HLR5CA02", Reason: RefusalMissingNarrator}}) {
+		t.Errorf("released: NewRecordings %d, skips %+v; want refused missing-narrator", sum.NewRecordings, sum.Skips)
+	}
+}
+
+// Enrichment fills the narrators of a narrator-less recording from a row of its
+// own ASIN, creating the people as the create path does, keeping the recording's
+// id, and reporting it in a note of its own (the refresh's note is untouched).
+// A recorded narrator list is never replaced.
+func TestEnrichmentFillsNarratorsOnlyWhenEmpty(t *testing.T) {
+	dataDir := seedNarratorlessPreorder(t, "B0HLR5RWLZ", 600)
+	row := runeboundRow("B0HLR5RWLZ", "us", preorderRelease, `[{"name":"Jane Voice"},{"name":"Existing Reader"}]`)
+	sum := runLibexWith(t, dataDir, Options{Mode: ModeEnrich}, row)
+	if sum.FilledNarrators != 1 || sum.NewPeople != 1 || sum.EnrichedRecordings != 1 {
+		t.Fatalf("FilledNarrators/NewPeople/EnrichedRecordings = %d/%d/%d, want 1/1/1; warnings %v",
+			sum.FilledNarrators, sum.NewPeople, sum.EnrichedRecordings, sum.Warnings)
+	}
+	recs := workRecordings(t, dataDir, runeboundWork)
+	rec := recs["unknown-narrator-2027"]
+	if len(recs) != 1 || rec == nil {
+		t.Fatalf("recordings = %v, want unknown-narrator-2027 kept", recs)
+	}
+	if got := rec["narrators"]; !reflect.DeepEqual(got, []any{"jane-voice", "existing-reader"}) {
+		t.Errorf("narrators = %v, want [jane-voice existing-reader]", got)
+	}
+	if !entryExists(t, dataDir, "people/ja/jane-voice.json") {
+		t.Error("the new narrator's person record was not created")
+	}
+	if !noteContaining(sum.Notes, "filled the narrators of 1 recording catalogued without them") ||
+		noteContaining(sum.Notes, "refreshed ") {
+		t.Errorf("notes = %q, want the narrator note and no refresh note", sum.Notes)
+	}
+
+	// The list is recorded now: another row of the ASIN never replaces it.
+	sum = runLibexWith(t, dataDir, Options{Mode: ModeEnrich}, runeboundRow("B0HLR5RWLZ", "us", preorderRelease, `[{"name":"Someone Else"}]`))
+	if sum.FilledNarrators != 0 || sum.NewPeople != 0 {
+		t.Errorf("FilledNarrators/NewPeople = %d/%d on a narrated recording, want 0/0", sum.FilledNarrators, sum.NewPeople)
+	}
+	if got := workRecordings(t, dataDir, runeboundWork)["unknown-narrator-2027"]["narrators"]; !reflect.DeepEqual(got, []any{"jane-voice", "existing-reader"}) {
+		t.Errorf("narrators = %v after a second row, want them unchanged", got)
+	}
+}
+
+// The fill is independent of the runtime judgement: a row the contradiction
+// guard refuses on its runtime still names the listing's cast, which is filled,
+// while none of its other facts is.
+func TestNarratorFillSurvivesARefusedRuntime(t *testing.T) {
+	dataDir := seedNarratorlessPreorder(t, "B0HLR5RWLZ", 600)
+	row := strings.Replace(runeboundRow("B0HLR5RWLZ", "us", preorderRelease, `[{"name":"Jane Voice"}]`),
+		`"lengthMinutes":600`, `"lengthMinutes":1500,"imageUrl":"https://m.media-amazon.com/images/I/new.jpg"`, 1)
+	sum := runLibexWith(t, dataDir, Options{Mode: ModeEnrich}, row)
+	refused := slices.ContainsFunc(sum.Warnings, func(w string) bool { return strings.Contains(w, "the row was not used for enrichment") })
+	if !refused || sum.FilledNarrators != 1 {
+		t.Fatalf("refused/FilledNarrators = %v/%d, want the runtime refused and the narrators filled; warnings %v", refused, sum.FilledNarrators, sum.Warnings)
+	}
+	rec := workRecordings(t, dataDir, runeboundWork)["unknown-narrator-2027"]
+	if !reflect.DeepEqual(rec["narrators"], []any{"jane-voice"}) || rec["cover_url"] != nil || rec["runtime_min"] != float64(600) {
+		t.Errorf("recording = %v, want the narrators filled and nothing else", rec)
+	}
+}
+
+// A copy the sync bot proved to share the preorder's skuGroup (--copies-of)
+// joins it and fills its narrators; the recording keeps its id.
+func TestCopyFillsTheNarratorsOfANarratorlessAnchor(t *testing.T) {
+	dataDir := seedNarratorlessPreorder(t, "B0HLR5RWLZ", 600)
+	sum := runCopies(t, dataDir, map[string]string{"B0HLR5UK01": "B0HLR5RWLZ"},
+		runeboundRow("B0HLR5UK01", "uk", preorderRelease, `[{"name":"Jane Voice"}]`))
+	if sum.CopiesAttached != 1 || sum.FilledNarrators != 1 {
+		t.Fatalf("CopiesAttached/FilledNarrators = %d/%d, want 1/1; warnings %v", sum.CopiesAttached, sum.FilledNarrators, sum.Warnings)
+	}
+	recs := workRecordings(t, dataDir, runeboundWork)
+	rec := recs["unknown-narrator-2027"]
+	if len(recs) != 1 || rec == nil || !reflect.DeepEqual(rec["narrators"], []any{"jane-voice"}) {
+		t.Fatalf("recordings = %v, want unknown-narrator-2027 holding both ASINs and narrated by jane-voice", recs)
+	}
+	if asins, _ := rec["asin"].([]any); len(asins) != 2 {
+		t.Errorf("asin = %v, want both marketplaces", rec["asin"])
+	}
+
+	// A copy whose narrator credit names nobody identifiable fills nothing.
+	dataDir = seedNarratorlessPreorder(t, "B0HLR5RWLZ", 600)
+	sum = runCopies(t, dataDir, map[string]string{"B0HLR5UK01": "B0HLR5RWLZ"},
+		runeboundRow("B0HLR5UK01", "uk", preorderRelease, `[{"name":"Jane Voice; John Voice"}]`))
+	if sum.CopiesAttached != 1 || sum.FilledNarrators != 0 {
+		t.Errorf("list credit: CopiesAttached/FilledNarrators = %d/%d, want 1/0", sum.CopiesAttached, sum.FilledNarrators)
+	}
+}
+
+// --attach-editions lands a narrator-less preorder on the BARE work a
+// contributor added at its series position (meta#3389), as the work's first
+// recording; a released row with no narrator is not a candidate.
+func TestAttachEditionsPutsAPreorderOnABareWork(t *testing.T) {
+	seed := func() string {
+		dataDir := t.TempDir()
+		seedTree(t, dataDir, map[string]string{
+			"people/ad/ada-mapmaker.json": `{"id":"ada-mapmaker","license":"CC0-1.0","name":"Ada Mapmaker","sources":[{"type":"user"}]}`,
+			workAddr(runeboundWork): `{"authors":["ada-mapmaker"],"id":"` + runeboundWork + `","language":"en","license":"CC0-1.0",` +
+				`"sources":[{"type":"user"}],"title":"Return of the Runebound Professor 10"}`,
+			"series/re/return-of-the-runebound-professor.json": `{"id":"return-of-the-runebound-professor","license":"CC0-1.0",` +
+				`"name":"Return of the Runebound Professor","sources":[{"type":"user"}],"works":[{"position":"10","work":"` + runeboundWork + `"}]}`,
+		})
+		return dataDir
+	}
+	row := func(release string) string {
+		return strings.Replace(runeboundRow("B0HLR5RWLZ", "us", release, ""), `"publisher"`,
+			`"series":[{"name":"Return of the Runebound Professor","position":"10"}],"publisher"`, 1)
+	}
+	dataDir := seed()
+	sum := runLibexWith(t, dataDir, Options{ExistingSeriesOnly: true, AttachEditions: true}, row(preorderRelease))
+	if sum.Attached != 1 || sum.NewWorks != 0 || sum.NarratorlessPreorders != 1 {
+		t.Fatalf("Attached/NewWorks/NarratorlessPreorders = %d/%d/%d, want 1/0/1; warnings %v skips %+v",
+			sum.Attached, sum.NewWorks, sum.NarratorlessPreorders, sum.Warnings, sum.Skips)
+	}
+	if recs := workRecordings(t, dataDir, runeboundWork); recs["unknown-narrator-2027"] == nil {
+		t.Errorf("recordings = %v, want unknown-narrator-2027 on the bare work", recs)
+	}
+
+	dataDir = seed()
+	sum = runLibexWith(t, dataDir, Options{ExistingSeriesOnly: true, AttachEditions: true}, row(releasedRelease))
+	if sum.Attached != 0 || sum.NewRecordings != 0 || len(testpack.Recordings(t, dataDir, runeboundWork)) != 0 {
+		t.Errorf("released: Attached/NewRecordings = %d/%d, want nothing attached; skips %+v", sum.Attached, sum.NewRecordings, sum.Skips)
+	}
+}
+
+// libex-fill selects a recording with no narrators whatever its tier, so the
+// default (user-library) run sweeps the narrator-less libex preorders too.
+func TestFillTargetsSelectNarratorlessRecordings(t *testing.T) {
+	libex := []model.Source{{Type: "libex-import"}}
+	cat := &model.Catalog{Works: []*model.Work{
+		{ID: "w1", Recordings: []*model.Recording{{ID: "unknown-narrator-2027", CoverURL: "https://x/c.jpg",
+			Chapters: []model.Chapter{{Title: "1"}}, ASIN: []model.ASIN{{ASIN: "B0HLR5RWLZ", Region: "us"}}, Sources: libex}}},
+		{ID: "w2", Recordings: []*model.Recording{{ID: "jane-voice-2026", Narrators: []string{"jane-voice"}, CoverURL: "https://x/c.jpg",
+			Chapters: []model.Chapter{{Title: "1"}}, ASIN: []model.ASIN{{ASIN: "B0COMPLETE", Region: "us"}}, Sources: libex}}},
+		{ID: "w3", Recordings: []*model.Recording{{ID: "jane-voice-2025", Narrators: []string{"jane-voice"},
+			ASIN: []model.ASIN{{ASIN: "B0NOCOVER1", Region: "us"}}, Sources: libex}}},
+	}}
+	all := SelectFillTargets(cat)
+	if len(all) != 2 || all[0].ASIN != "B0HLR5RWLZ" || !all[0].NeedNarrators || all[0].NeedCover || all[1].NeedNarrators {
+		t.Fatalf("targets = %+v, want the narrator-less recording (NeedNarrators) and the coverless one", all)
+	}
+	if kept := UserLibraryOnly(all, cat); len(kept) != 1 || kept[0].ASIN != "B0HLR5RWLZ" {
+		t.Errorf("UserLibraryOnly = %+v, want the narrator-less libex recording kept and the libex gap dropped", kept)
+	}
+}

@@ -14,7 +14,7 @@ import (
 // parseLibex is parseLibexStream over an export already in memory (the tests'
 // door; RunLibex streams the file).
 func parseLibex(data []byte) (libexParse, error) {
-	return parseLibexStream(bytes.NewReader(data), nil)
+	return parseLibexStream(bytes.NewReader(data), nil, "")
 }
 
 // libexStreamRow is one well-formed libex row; extra is spliced in verbatim.
@@ -140,11 +140,11 @@ func TestLibexRelocationOrderIsCanonical(t *testing.T) {
 	slices.Reverse(reversed)
 	join := func(rs []string) string { return strings.Join(rs, "\n") + "\n" }
 
-	a, aEv, err := parseLibexRelocation(strings.NewReader(join(rows)))
+	a, aEv, err := parseLibexRelocation(strings.NewReader(join(rows)), "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, bEv, err := parseLibexRelocation(strings.NewReader(join(reversed)))
+	b, bEv, err := parseLibexRelocation(strings.NewReader(join(reversed)), "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -154,7 +154,7 @@ func TestLibexRelocationOrderIsCanonical(t *testing.T) {
 	if len(aEv) != len(rows) || a.skipped != 3 || len(a.warnings) != 4 {
 		t.Errorf("evidence %d rows, skipped %d, %d warnings; want %d, 3, 4", len(aEv), a.skipped, len(a.warnings), len(rows))
 	}
-	plain, err := parseLibexStream(strings.NewReader(join(rows)), nil)
+	plain, err := parseLibexStream(strings.NewReader(join(rows)), nil, "")
 	if err != nil {
 		t.Fatal(err)
 	}
