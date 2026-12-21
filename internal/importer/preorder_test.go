@@ -359,6 +359,38 @@ func TestFillTargetsSelectNarratorlessRecordings(t *testing.T) {
 	}
 }
 
+// A preorder whose every narrator slugs to nothing names a cast this catalogue
+// cannot record, so admitRecordingFacts refuses it - and so must every door
+// asking missingNarratorIn ahead of it (the series pre-pass, the attach rule,
+// relocation), or they place a claim the writer never lands.
+func TestMissingNarratorAgreesWithTheWriterOnAnUnsluggablePreorder(t *testing.T) {
+	p := &planner{mode: ModeCreate, importDate: testImportDate}
+	for _, tc := range []struct {
+		release   string
+		narrators []string
+		missing   bool
+	}{
+		{preorderRelease, nil, false},
+		{preorderRelease, []string{"Борис"}, true},
+		{preorderRelease, []string{"Борис", "Jane Voice"}, false},
+		{releasedRelease, nil, true},
+		{releasedRelease, []string{"Jane Voice"}, false},
+	} {
+		var row map[string]any
+		if err := json.Unmarshal([]byte(runeboundRow("B0HLR5RWLZ", "us", tc.release, "")), &row); err != nil {
+			t.Fatal(err)
+		}
+		b := libexToBook(rawBook(row), "B0HLR5RWLZ", "us", []string{"Ada Mapmaker"}, tc.narrators, &libexParse{})
+		if got := p.missingNarratorIn(p.credits, b); got != tc.missing {
+			t.Errorf("release %s, narrators %q: missingNarratorIn = %v, want %v", tc.release, tc.narrators, got, tc.missing)
+		}
+		_, _, _, admitted := p.admitRecordingFacts(b, func(string, ...any) {})
+		if admitted == tc.missing {
+			t.Errorf("release %s, narrators %q: admitRecordingFacts admitted = %v, disagreeing with missingNarratorIn", tc.release, tc.narrators, admitted)
+		}
+	}
+}
+
 // On a record whose release has been refreshed (no longer preorder-era), a row
 // the contradiction guard refuses fills no narrators: the contradiction is the
 // guard's evidence that the ASIN sits on another production, and a narrator list

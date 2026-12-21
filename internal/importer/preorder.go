@@ -60,12 +60,15 @@ func (p *planner) preorderRow(b sourceBook) bool {
 }
 
 // missingNarratorIn reports whether a row lacks the narrator a recording
-// requires: it names none (under ctx) and is no preorder. It is the one gate
-// every door that admits a row ahead of admitRecordingFacts asks (the series
-// pre-pass's claimPlacesIn, attachCandidate, relocateRecording), so none of
-// them refuses a preorder the writer admits.
+// requires, by admitRecordingFacts' own rule: it keeps no narrator (under ctx)
+// and is no preorder, or every narrator it names slugs to nothing (a preorder
+// that names a cast this catalogue cannot record is still refused). It is the
+// one gate every door that admits a row ahead of admitRecordingFacts asks (the
+// series pre-pass's claimPlacesIn, attachCandidate, relocateRecording), so none
+// of them refuses a preorder the writer admits, or admits one it refuses.
 func (p *planner) missingNarratorIn(ctx creditContext, b sourceBook) bool {
-	return len(rowNarratorNamesIn(ctx, b)) == 0 && !p.preorderRow(b)
+	kept, dropped := rowNarratorSplitIn(ctx, b)
+	return len(kept) == 0 && (len(dropped) > 0 || !p.preorderRow(b))
 }
 
 // isPlaceholderCredit judges one credit name as firstPlaceholderCredit does: the
