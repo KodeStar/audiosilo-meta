@@ -391,6 +391,32 @@ func TestMissingNarratorAgreesWithTheWriterOnAnUnsluggablePreorder(t *testing.T)
 	}
 }
 
+// A narrator fill reports a name it leaves off because it slugs to nothing, as
+// the create path does, rather than dropping it silently. A libex row naming one
+// is refused at parse, so the door is a user-library row of the ASIN.
+func TestNarratorFillReportsUnsluggableNames(t *testing.T) {
+	dataDir := seedNarratorlessPreorder(t, "B0HLR5RWLZ", 600)
+	sum := runUserImport(t, dataDir, `[{
+  "asin": "B0HLR5RWLZ",
+  "title_short": "Return of the Runebound Professor 10",
+  "author": "Ada Mapmaker",
+  "narrated_by": "Jane Voice, Борис",
+  "language": "english",
+  "region": "us",
+  "release_date": "`+preorderRelease+`",
+  "seconds": 36000
+}]`)
+	if sum.FilledNarrators != 1 {
+		t.Fatalf("FilledNarrators = %d, want 1; warnings %v", sum.FilledNarrators, sum.Warnings)
+	}
+	if got := workRecordings(t, dataDir, runeboundWork)["unknown-narrator-2027"]["narrators"]; !reflect.DeepEqual(got, []any{"jane-voice"}) {
+		t.Errorf("narrators = %v, want [jane-voice]", got)
+	}
+	if len(sum.UnrecordedCredits) != 1 || sum.UnrecordedCredits[0].Name != "Борис" || sum.UnrecordedCredits[0].Reason != unsluggableReason {
+		t.Errorf("UnrecordedCredits = %+v, want the unsluggable narrator reported", sum.UnrecordedCredits)
+	}
+}
+
 // On a record whose release has been refreshed (no longer preorder-era), a row
 // the contradiction guard refuses fills no narrators: the contradiction is the
 // guard's evidence that the ASIN sits on another production, and a narrator list

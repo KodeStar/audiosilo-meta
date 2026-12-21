@@ -115,8 +115,10 @@ func (p *planner) fillNarrators(b sourceBook, ref RecRef, raw map[string]any, wa
 		return false
 	}
 	slugs := b.narratorSlugs
+	var unsluggable []string
 	if slugs == nil {
-		names, _ := rowNarratorSplitIn(p.credits, b)
+		var names []string
+		names, unsluggable = rowNarratorSplitIn(p.credits, b)
 		if len(names) == 0 {
 			return false
 		}
@@ -126,6 +128,9 @@ func (p *planner) fillNarrators(b sourceBook, ref RecRef, raw map[string]any, wa
 		return false
 	}
 	setDecoded(raw, "narrators", slugs)
+	// A name left off because it slugs to nothing is reported, as the create
+	// path reports one (reportUnsluggable), never dropped silently.
+	p.recordUnsluggable(b, NormalizeASIN(b.str("asin")), ref.Work, nil, unsluggable)
 	// A later row of the run matches the recording by its narrators now.
 	if ws := p.works[ref.Work]; ws != nil {
 		if ri := ws.recs[ref.Rec]; ri != nil {
