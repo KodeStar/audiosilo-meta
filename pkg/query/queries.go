@@ -1129,13 +1129,17 @@ type NarratedEntry struct {
 // works and grow with the catalogue. The new fields are additive - existing
 // consumers that read only authored/narrated keep working.
 type PersonDetail struct {
-	ID            string          `json:"id"`
-	Name          string          `json:"name"`
-	SortName      string          `json:"sort_name,omitempty"`
-	Authored      []*WorkCard     `json:"authored"`
-	Narrated      []NarratedEntry `json:"narrated"`
-	AuthoredTotal int             `json:"authored_total"`
-	NarratedTotal int             `json:"narrated_total"`
+	ID       string `json:"id"`
+	Name     string `json:"name"`
+	SortName string `json:"sort_name,omitempty"`
+	// Portraits are fanart.tv portrait URLs, one per stated style (artifact
+	// portraitsSchemaVersion). Omitted when the person states none, and on an
+	// older artifact. The image is fanart.tv's, referenced by URL.
+	Portraits     *model.PersonPortraits `json:"portraits,omitempty"`
+	Authored      []*WorkCard            `json:"authored"`
+	Narrated      []NarratedEntry        `json:"narrated"`
+	AuthoredTotal int                    `json:"authored_total"`
+	NarratedTotal int                    `json:"narrated_total"`
 	// Translated is the recordings this person is credited on as translator in
 	// the recording's own credits (a LibriVox project's translator, the
 	// LIBRIVOX RECORDING layer), paged like Narrated. Omitted, with its total,
@@ -1189,6 +1193,9 @@ func (s *DB) Person(id string, limit, offset int) (*PersonDetail, error) {
 	}
 	d.SortName = sortName.String
 	d.Limit, d.Offset = limit, offset
+	if d.Portraits, err = s.personPortraits(id); err != nil {
+		return nil, err
+	}
 
 	// The totals count over the SAME join as the page queries, so "showing 4 of
 	// 5" can never be reported when the 5th row references a work the artifact

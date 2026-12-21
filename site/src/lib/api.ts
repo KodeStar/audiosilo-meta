@@ -276,10 +276,25 @@ export interface RecordingCredit {
   recording_id: string
 }
 
+/** The portrait styles, the keys of a person's `portraits`, in their fixed
+    order (the API's and the artifact's; the first is the one a page prefers).
+    Mirrors person.schema.json's `portraits` properties; api.test.ts pins the two. */
+export const PORTRAIT_STYLES = ['flat', 'painted', 'engraved'] as const
+
+/** A portrait style. */
+export type PortraitStyle = (typeof PORTRAIT_STYLES)[number]
+
+/** fanart.tv portrait URLs, one per stated style. The URL is a reference: the
+    image is hosted and licensed by fanart.tv, not part of the CC0 data. */
+export type PersonPortraits = Partial<Record<PortraitStyle, string>>
+
 export interface Person {
   id: string
   name: string
   sort_name?: string
+  /** Absent when the person has none, and on an artifact older than
+      schema_version 15. */
+  portraits?: PersonPortraits
   authored: WorkCard[]
   narrated: RecordingCredit[]
   authored_total: number

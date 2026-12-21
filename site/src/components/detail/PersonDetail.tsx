@@ -9,6 +9,7 @@ import {
   translationNote,
   workCount,
 } from '../../lib/person-credits'
+import { choosePortrait } from '../../lib/person-portrait'
 import PersonRecordings from './PersonRecordings'
 import WorkCard from '../cards/WorkCard'
 import { TEXT_LINK } from '../ui'
@@ -65,6 +66,34 @@ function Section({
   )
 }
 
+/** A person's portrait: fanart.tv's illustration, referenced by URL and licensed
+    by fanart.tv, so it is credited where it is shown. A portrait fanart.tv has
+    since removed (this page's release predates the next metaportraits run) or
+    that fails to load shows nothing rather than a broken image beside the
+    credit; the parent keys it by URL so a new URL gets a fresh try. */
+function Portrait({ src, name }: { src: string; name: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return null
+  return (
+    <figure className="shrink-0">
+      <img
+        src={src}
+        alt={`Portrait of ${name}`}
+        width={112}
+        height={112}
+        decoding="async"
+        onError={() => setFailed(true)}
+        className="h-24 w-24 rounded-full border border-edge bg-surface object-cover sm:h-28 sm:w-28"
+      />
+      <figcaption className="mt-1 text-center text-[10px] text-dim">
+        <a className={TEXT_LINK} href="https://fanart.tv" target="_blank" rel="noopener">
+          fanart.tv
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+
 function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean; page: number }) {
   usePageTitle(person.name, hydrated)
 
@@ -84,6 +113,7 @@ function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean;
   if (authoredTotal > 0) roles.push('Author')
   if (narratedTotal > 0) roles.push('Narrator')
   if (translatedTotal > 0) roles.push('Translator')
+  const portrait = choosePortrait(person.portraits)
 
   return (
     <div className="container py-10">
@@ -91,20 +121,23 @@ function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean;
         <BackLink />
       </div>
 
-      <header className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{person.name}</h1>
-        {roles.length > 0 ? (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {roles.map((r) => (
-              <span
-                key={r}
-                className="rounded-full border border-edge bg-surface px-3 py-1 text-xs font-medium text-dim"
-              >
-                {r}
-              </span>
-            ))}
-          </div>
-        ) : null}
+      <header className="mb-10 flex items-center gap-6">
+        {portrait ? <Portrait key={portrait} src={portrait} name={person.name} /> : null}
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{person.name}</h1>
+          {roles.length > 0 ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {roles.map((r) => (
+                <span
+                  key={r}
+                  className="rounded-full border border-edge bg-surface px-3 py-1 text-xs font-medium text-dim"
+                >
+                  {r}
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </div>
       </header>
 
       {/* One rule for both sections: the heading counts the cards rendered below

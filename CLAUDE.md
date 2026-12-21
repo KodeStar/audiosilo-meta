@@ -699,6 +699,19 @@ it, `pkg/check` and every writer now refuse it loudly.
   refusal's hint is `model.WantPersonID`. One person under two LibriVox ids keeps
   the second in `librivox_reader_aliases` / `librivox_author_aliases`, which an
   import resolves to the record; the rule is on `model.Person`.
+  Optional `portraits` (`model.PersonPortraits`, `pkg/model/portraits.go`):
+  fanart.tv portrait URLs keyed `flat`/`painted`/`engraved`, each
+  `https://assets.fanart.tv/people/<style>/<slug>.webp?v=<8 hex>` - a REFERENCE
+  to an image fanart.tv hosts and licenses, never CC0 data of ours (LICENSING.md
+  "Referenced, never copied"). pkg/check's `checkPortraits` holds the URL's style
+  to its key and its slug to the record: the record's own id OR a people
+  tombstone whose survivor is this record (one `Redirects.Live` lookup), because
+  fanart.tv keeps the slug a file was uploaded under after a merge-people fold
+  retires it (and that fold fills the survivor's missing styles from the loser's,
+  URLs unchanged). The only writer is `cmd/metaportraits` (fanart.tv's feed,
+  batches of about 100 people per pull request; it skips and reports an id no
+  record holds, never creating one); metabuild writes `person_portraits`
+  (schema_version 15) and `GET /people/{id}` returns `portraits`.
 - **series** - an entry in the series family: name + ordered works with **string**
   positions ("1", "2.5") including omnibus ranges ("1-3.5"); no two works may
   share a position. Optional `translation_of` (the work's slug set and rules one
@@ -828,7 +841,9 @@ names) in **schema_version 12**; the recordings' `abridgement` column in
 revised_at)`, each page's last meaningful content change, plus
 meta(`revisions_at`, `revisions_base`), which metabuild leaves empty unless given
 `--previous` and internal/revision fills at release time (PACKAGES.md
-`internal/revision`) - in **schema_version 14** (the current version);
+`internal/revision`) - in **schema_version 14**; a person's PORTRAITS
+(`person_portraits(person_id, style, url)`, fanart.tv URLs) in **schema_version
+15** (the current version);
 character `ord`/recap
 position order preserved, deterministic), and `metaserve` returns
 them inline on `GET /works/{id}`
@@ -840,18 +855,19 @@ the recap summary on >= 3, genres on >= 4, the slug redirects on >= 5, the
 community description on >= 6, the languages layer on >= 7, the LibriVox
 layer on >= 8, the LibriVox recording layer on >= 9, the position scales on
 >= 10, the store links on >= 11, the alternate titles on >= 12, the
-recordings' abridgement on >= 13 and the page revisions on >= 14, so a
+recordings' abridgement on >= 13, the page revisions on >= 14 and the person
+portraits on >= 15, so a
 table's absence is "no data" (for redirects: a retired slug 404s as it did before
 the mechanism existed), not a 500. The redirect, description and languages gates
 are asked ONCE at load rather than per request - those tables are EMPTY in every
 release until their first record lands, and all sit on ordinary 200 paths (the
 description on every work page, both guide pages and every ABS candidate; the
 translations and the ordering family on every work and series page) - so an
-artifact that CLAIMS version 5, 6, 7, 8, 9, 10, 11, 12, 13 or 14 without its table (for 7: the
+artifact that CLAIMS version 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 or 15 without its table (for 7: the
 translations table or the series ordering columns; for 8: `librivoxShapeSQL`;
 for 9: `librivoxRecordingShapeSQL`; for 11: `storeLinksShapeSQL`; for 12:
 `alternateTitlesShapeSQL`; for 13: the `recordings.abridgement` column; for 14:
-`page_revisions`) fails to open, with an
+`page_revisions`; for 15: `portraitsShapeSQL`) fails to open, with an
 error naming that claim; the builder writes the version and the table together,
 so the combination is a corrupt file rather than an old one. **Authoring the expressive
 layer is documented in the COMMUNITY repository's `AUTHORING.md`** (the reusable
@@ -874,6 +890,7 @@ keep this index in step (one line per topic).
   - `cmd/metaextract`
   - `cmd/metascan`
   - `cmd/metaimport`
+  - `cmd/metaportraits`
   - `cmd/metaissue`
   - `cmd/metamigrate`
   - `cmd/metaremediate`
@@ -889,6 +906,7 @@ keep this index in step (one line per topic).
   - `pkg/extract`
   - `pkg/scan`
   - `internal/importer`
+  - `internal/portraits`
   - `internal/creditvocab`
   - `internal/issueform`
   - `internal/format`

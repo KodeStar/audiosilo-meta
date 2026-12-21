@@ -103,10 +103,17 @@ type Person struct {
 	// source stated them (today LibriVox's author dob/dod): a signed year, a
 	// negative one BC, 0 = not stated. There is no year 0, so the zero value
 	// can never be a real year; pkg/check holds DeathYear >= BirthYear.
-	BirthYear int      `json:"birth_year,omitempty"`
-	DeathYear int      `json:"death_year,omitempty"`
-	License   string   `json:"license"`
-	Sources   []Source `json:"sources"`
+	BirthYear int `json:"birth_year,omitempty"`
+	DeathYear int `json:"death_year,omitempty"`
+	// Portraits references fanart.tv's illustrations of this person, one URL
+	// per style (portraits.go). A REFERENCE, not data: the image is fanart.tv's
+	// and licensed by it, so the record holds a URL as a recording holds its
+	// cover_url (LICENSING.md). Written by cmd/metaportraits from fanart.tv's
+	// feed; pkg/check holds each URL to its key and to this record's slug or one
+	// that redirects here. nil = none.
+	Portraits *PersonPortraits `json:"portraits,omitempty"`
+	License   string           `json:"license"`
+	Sources   []Source         `json:"sources"`
 }
 
 // Contributor roles: the controlled vocabulary of
