@@ -30,6 +30,10 @@ type Feed struct {
 // maxFeedBody caps one response, so a misbehaving server cannot exhaust memory.
 const maxFeedBody = 32 << 20
 
+// defaultClient serves every Feed whose Client is nil: one client for the whole
+// run, not one per page.
+var defaultClient = &http.Client{Timeout: 60 * time.Second}
+
 // Page fetches one page of the feed.
 func (f Feed) Page(ctx context.Context, date int64, cursor string) (Page, error) {
 	q := url.Values{"date": {strconv.FormatInt(date, 10)}}
@@ -45,7 +49,7 @@ func (f Feed) Page(ctx context.Context, date int64, cursor string) (Page, error)
 	req.Header.Set("Accept", "application/json")
 	client := f.Client
 	if client == nil {
-		client = &http.Client{Timeout: 60 * time.Second}
+		client = defaultClient
 	}
 	resp, err := client.Do(req)
 	if err != nil {
