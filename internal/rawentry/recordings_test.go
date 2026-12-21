@@ -82,6 +82,24 @@ func TestSameProductionReadsTheLibrivoxProject(t *testing.T) {
 	}
 }
 
+// An empty narrator set is never evidence of one production: two narrator-less
+// preorders are refused, as is one beside a narrated recording, while two
+// recordings stating the same narrators still match.
+func TestSameProductionNeverMatchesOnNoNarrators(t *testing.T) {
+	for _, tc := range []struct {
+		a, b string
+		same bool
+	}{
+		{`{"runtime_min":600}`, `{"runtime_min":600}`, false},
+		{`{"runtime_min":600}`, `{"narrators":["n"],"runtime_min":600}`, false},
+		{`{"narrators":["n"],"runtime_min":600}`, `{"narrators":["n"],"runtime_min":600}`, true},
+	} {
+		if why, same := SameProduction(mustObj(t, tc.a), mustObj(t, tc.b)); same != tc.same {
+			t.Errorf("SameProduction(%s, %s) = %v (%s), want %v", tc.a, tc.b, same, why, tc.same)
+		}
+	}
+}
+
 // Links merge per key: a store page on each side keeps both, and a key both
 // state differently keeps the keeper's and reports the mover's.
 func TestMergeRecordingsMergesLinksPerKey(t *testing.T) {

@@ -218,3 +218,30 @@ func TestAddedAtCountsReadTheTwoAcceptedSpellings(t *testing.T) {
 		t.Errorf("addedAtCounts = %+v, want one of each", c)
 	}
 }
+
+// A recording with no narrators is a finding once its release has come, and
+// not while it is a PREORDER, whose listing may name no narrator yet.
+func TestHygieneExemptsANarratorlessPreorder(t *testing.T) {
+	for _, tc := range []struct {
+		release string
+		want    int
+	}{
+		{"2999-01-01", 0}, // a preorder: not a finding
+		{"2000-01-01", 1}, // released: still a finding
+		{"", 1},           // no release date: no preorder
+	} {
+		rec := &model.Recording{ID: "only", Work: "plain", Language: "en", ReleaseDate: tc.release, License: "CC0-1.0"}
+		work := &model.Work{ID: "plain", Title: "Plain Story", License: "CC0-1.0", Recordings: []*model.Recording{rec}}
+		f, _ := detectHygiene(newIndex(&model.Catalog{Works: []*model.Work{work}}))
+		f.finalize()
+		got := 0
+		for _, r := range f.rows {
+			if r.Subclass == hygRecNoNarrators {
+				got++
+			}
+		}
+		if got != tc.want {
+			t.Errorf("release %q: %d %s findings, want %d", tc.release, got, hygRecNoNarrators, tc.want)
+		}
+	}
+}

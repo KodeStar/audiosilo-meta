@@ -512,6 +512,7 @@ func load(lst *pack.Listing, rdr *pack.Reader, opts LoadOptions) (Result, *pathI
 	checkSidecarPositionScale(cat, idx, warn)
 	checkSeriesRecordingQualifier(cat, idx, warn)
 	checkDuplicateSeries(cat, idx, reviewed, warn)
+	checkReleasedWithoutNarrators(recs, opts.Now, warn)
 
 	sortProblems(l.probs)
 	sortProblems(l.warns)

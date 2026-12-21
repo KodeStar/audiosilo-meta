@@ -586,7 +586,11 @@ it, `pkg/check` and every writer now refuse it loudly.
   with its survivor), not the work itself, in a different primary subtag
   (`model.PrimarySubtag`), and not itself a translation (no chains).
 - **recording** - a member of its work entry's recordings map: a specific
-  narration/production, with narrators, abridged (**optional**: absence =
+  narration/production, with narrators (**absent**, never `[]`, only on a
+  PREORDER whose listing names none yet: the importer writes it as
+  `unknown-narrator-<year>`, an id kept when the cast is filled in, and metacheck
+  lists a released recording without narrators as an advisory, never an error;
+  internal/importer/preorder.go), abridged (**optional**: absence =
   unknown, so importers omit it rather than guess; `model.Recording.AbridgedKnown`
   preserves explicit false on JSON round trips), runtime_min, release_date,
   publisher and identifiers.
