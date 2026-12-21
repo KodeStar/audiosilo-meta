@@ -359,6 +359,39 @@ func TestFillTargetsSelectNarratorlessRecordings(t *testing.T) {
 	}
 }
 
+// On a record whose release has been refreshed (no longer preorder-era), a row
+// the contradiction guard refuses fills no narrators: the contradiction is the
+// guard's evidence that the ASIN sits on another production, and a narrator list
+// is never replaced. A preorder-era record's estimates are no such evidence
+// (TestNarratorFillSurvivesARefusedRuntime).
+func TestNarratorFillHonoursTheGuardOnAReleasedRecord(t *testing.T) {
+	dataDir := t.TempDir()
+	seedTree(t, dataDir, map[string]string{
+		"people/ad/ada-mapmaker.json": `{"id":"ada-mapmaker","license":"CC0-1.0","name":"Ada Mapmaker","sources":[{"type":"user"}]}`,
+		workAddr(runeboundWork): `{"authors":["ada-mapmaker"],"id":"` + runeboundWork + `","language":"en","license":"CC0-1.0",` +
+			`"sources":[{"type":"libex-import","ref":"B0HLR5RWLZ","imported_at":"2026-01-01"}],"title":"Return of the Runebound Professor 10"}`,
+		recAddr(runeboundWork, "unknown-narrator-2025"): `{"added_at":"2026-01-01","asin":[{"asin":"B0HLR5RWLZ","region":"us"}],` +
+			`"id":"unknown-narrator-2025","language":"en","license":"CC0-1.0","release_date":"2025-06-01",` +
+			`"runtime_min":600,"sources":[{"type":"libex-import","ref":"B0HLR5RWLZ","imported_at":"2026-01-01"}],` +
+			`"work":"` + runeboundWork + `"}`,
+	})
+	row := strings.Replace(runeboundRow("B0HLR5RWLZ", "us", "2025-06-01", `[{"name":"Jane Voice"}]`),
+		`"lengthMinutes":600`, `"lengthMinutes":1500`, 1)
+	sum := runLibexWith(t, dataDir, Options{Mode: ModeEnrich}, row)
+	if sum.FilledNarrators != 0 || sum.NewPeople != 0 {
+		t.Fatalf("FilledNarrators/NewPeople = %d/%d, want 0/0 from a contradicted row; warnings %v", sum.FilledNarrators, sum.NewPeople, sum.Warnings)
+	}
+	if rec := workRecordings(t, dataDir, runeboundWork)["unknown-narrator-2025"]; rec["narrators"] != nil {
+		t.Errorf("narrators = %v, want none", rec["narrators"])
+	}
+
+	// The same row agreeing with the record fills them.
+	sum = runLibexWith(t, dataDir, Options{Mode: ModeEnrich}, runeboundRow("B0HLR5RWLZ", "us", "2025-06-01", `[{"name":"Jane Voice"}]`))
+	if sum.FilledNarrators != 1 {
+		t.Errorf("FilledNarrators = %d from an agreeing row, want 1; warnings %v", sum.FilledNarrators, sum.Warnings)
+	}
+}
+
 // The series pre-pass counts a narrator-less preorder's series claim as placing
 // a member, as addBook writes it; a released row with no narrator places none.
 func TestNarratorlessPreorderClaimPlaces(t *testing.T) {

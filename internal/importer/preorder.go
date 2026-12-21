@@ -32,7 +32,10 @@ import (
 //     proven to be that production - its own ASIN (enrichment, libex-fill, the
 //     user-library attestation) or the sync bot's skuGroup proof (a --copies-of
 //     attachment) - and only ever when the recording has none (fillNarrators):
-//     a narrator list is identity, never replaced.
+//     a narrator list is identity, never replaced. Enrichment fills ahead of
+//     the contradiction guard only on a preorder-era record, whose runtime and
+//     date are the preorder listing's estimates; on any other record a
+//     contradicted row fills nothing (applyToRecording).
 //
 // A released recording left without narrators is pkg/check's
 // released-without-narrators advisory, never an error: the check has a clock of

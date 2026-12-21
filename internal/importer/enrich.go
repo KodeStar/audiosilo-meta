@@ -202,13 +202,16 @@ func (p *planner) applyToRecording(b sourceBook, ref RecRef, warn func(string, .
 		return false
 	}
 	// The narrators of a recording catalogued without them are the listing's
-	// own, read off the row its ASIN matched, and the fill is independent of the
-	// runtime judgement (preorder.go): a released row whose runtime the guard
-	// below refuses against a preorder estimate still names the cast. Only an
-	// enrichment fills before the guard; an attestation's conflict refuses the
-	// submission whole, so it fills after it.
+	// own, read off the row its ASIN matched. On a PREORDER-ERA record
+	// (awaiting) the fill is independent of the runtime judgement (preorder.go):
+	// the runtime and date the guard below reads are the preorder listing's
+	// estimates, and a released row the guard refuses against them still names
+	// the cast. On any other record a contradiction is the guard's evidence that
+	// the ASIN sits on another production, and a narrator list is identity, never
+	// replaced, so it fills only after the guard - as an attestation does, whose
+	// conflict refuses the submission whole.
 	narrated := false
-	if scope == scopeFill {
+	if scope == scopeFill && awaiting {
 		narrated = p.fillNarrators(b, ref, raw, warn)
 	}
 	if !refresh && p.recordingContradicts(b, ref, raw, redate, scope) {
@@ -218,7 +221,7 @@ func (p *planner) applyToRecording(b sourceBook, ref RecRef, warn func(string, .
 		}
 		return false
 	}
-	if scope == scopeAttestExact {
+	if scope == scopeAttestExact || scope == scopeFill && !awaiting {
 		narrated = p.fillNarrators(b, ref, raw, warn)
 	}
 	// A refresh whose runtime the judgement withheld is reported as a kept
