@@ -296,12 +296,14 @@ func (r *run) apply(row Row, limit int) (bool, error) {
 }
 
 // person returns the record id's working state, reading it on first use, or nil
-// when no record holds the id.
+// when no record holds the id. A miss is remembered too (a nil entry), so the
+// other styles of an id this catalogue does not hold cost no second lookup.
 func (r *run) person(id string) (*person, error) {
 	if p, ok := r.people[id]; ok {
 		return p, nil
 	}
 	if !model.ValidSlug(id) {
+		r.people[id] = nil
 		return nil, nil
 	}
 	raw, ok, err := r.store.Get(pack.FamilyPeople, id)
@@ -309,6 +311,7 @@ func (r *run) person(id string) (*person, error) {
 		return nil, fmt.Errorf("read person %q: %w", id, err)
 	}
 	if !ok {
+		r.people[id] = nil
 		return nil, nil
 	}
 	entry, err := rawentry.Decode(raw)
@@ -330,7 +333,7 @@ func (r *run) person(id string) (*person, error) {
 func (r *run) tally() {
 	for _, id := range slices.Sorted(maps.Keys(r.people)) {
 		p := r.people[id]
-		if p.now == p.start {
+		if p == nil || p.now == p.start { // nil: an id no record holds (person)
 			continue
 		}
 		r.sum.PeopleChanged = append(r.sum.PeopleChanged, id)
