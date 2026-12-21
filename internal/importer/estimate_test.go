@@ -96,32 +96,6 @@ func readEstRecording(t *testing.T, dataDir string) recordingFile {
 	return rec
 }
 
-func TestReleasedAfterComparesAtTheReleasePrecision(t *testing.T) {
-	for _, tc := range []struct {
-		release, day string
-		want         bool
-	}{
-		{"2026-09-08", "2026-08-02", true},
-		{"2026-09-08", "2026-09-08", false}, // released that day
-		{"2026-09-08", "2026-10-07", false},
-		{"2026-09", "2026-08-31", true},
-		{"2026-09", "2026-09-30", false},
-		{"2026", "2026-01-01", false}, // a year names no later day of itself
-		{"2027", "2026-12-31", true},
-		{"2026-09-08", "2026-08-02T10:00:00+02:00", true}, // a backfilled timestamp is read by its day
-		// ... its UTC day: 01:00 at +02:00 on the release day is 23:00 UTC the day before.
-		{"2026-09-08", "2026-09-08T01:00:00+02:00", true},
-		{"2026-09-08", "2026-09-07T23:30:00-02:00", false}, // 01:30 UTC on the release day
-		{"", "2026-08-02", false},
-		{"2026-09-08", "", false},
-		{"soon", "2026-08-02", false},
-	} {
-		if got := releasedAfter(tc.release, tc.day); got != tc.want {
-			t.Errorf("releasedAfter(%q, %q) = %v, want %v", tc.release, tc.day, got, tc.want)
-		}
-	}
-}
-
 func TestRuntimeEstimatedReadsProvenanceAndDates(t *testing.T) {
 	mirror := func(days ...string) []model.Source {
 		var out []model.Source

@@ -20,6 +20,13 @@ func TestReleasedAfter(t *testing.T) {
 		{"", "2026-12-21", false},
 		{"2027-03-16", "", false},
 		{"soon", "2026-12-21", false},
+		{"2026-09", "2026-08-31", true},
+		{"2026-09", "2026-09-30", false},
+		{"2026", "2026-01-01", false}, // a year names no later day of itself
+		// A timestamp is read by its UTC day: 01:00 at +02:00 on the release
+		// day is 23:00 UTC the day before; 23:30 at -02:00 is 01:30 UTC after.
+		{"2026-09-08", "2026-09-08T01:00:00+02:00", true},
+		{"2026-09-08", "2026-09-07T23:30:00-02:00", false},
 	} {
 		if got := ReleasedAfter(c.release, c.day); got != c.want {
 			t.Errorf("ReleasedAfter(%q, %q) = %v, want %v", c.release, c.day, got, c.want)

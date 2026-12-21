@@ -28,7 +28,7 @@ import (
 
 var (
 	asinPattern = regexp.MustCompile(`^[A-Z0-9]{10}$`)
-	datePattern = regexp.MustCompile(`^\d{4}(-\d{2}(-\d{2})?)?$`)
+	datePattern = model.DateFlexPattern
 	// unabridgedMarkerRE / abridgedMarkerRE detect which edition a title's marker
 	// states. unabridged is checked first because "(Unabridged)" contains the
 	// substring "abridged" but never immediately after a bracket.
@@ -4460,12 +4460,12 @@ func sameNarratorRecs(ws *workState, base string, narrators map[string]bool) (ma
 
 // sameNarratorMatches is sameNarratorRecs' match scan alone: every recording
 // under ws whose narrator set is narrators, in slug order. An EMPTY set matches
-// nothing (sameNarrators): a narrator-less preorder is never the same production
+// nothing (SameNarrators): a narrator-less preorder is never the same production
 // as another one on the narrators it does not state (preorder.go).
 func sameNarratorMatches(ws *workState, narrators map[string]bool) []recCandidate {
 	slugs := make([]string, 0, len(ws.recs))
 	for slug, existing := range ws.recs {
-		if sameNarrators(existing.narrators, narrators) {
+		if SameNarrators(existing.narrators, narrators) {
 			slugs = append(slugs, slug)
 		}
 	}
@@ -4765,11 +4765,12 @@ func SameSet(a, b map[string]bool) bool {
 	return true
 }
 
-// sameNarrators is SameSet for two recordings' (or a row's and a recording's)
+// SameNarrators is SameSet for two recordings' (or a row's and a recording's)
 // narrator sets, where two EMPTY sets are not a match: a preorder catalogued
 // with no narrators states nothing a comparison could agree with, so only an
-// identifier joins it to another production (preorder.go).
-func sameNarrators(a, b map[string]bool) bool {
+// identifier joins it to another production (preorder.go). The intake's
+// duplicate gate (issueform) asks it too.
+func SameNarrators(a, b map[string]bool) bool {
 	return len(a) > 0 && SameSet(a, b)
 }
 

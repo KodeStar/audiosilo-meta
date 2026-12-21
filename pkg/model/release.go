@@ -2,9 +2,9 @@ package model
 
 import "regexp"
 
-// releaseDatePattern is the shape of a release date at any of its precisions
+// DateFlexPattern is the shape of a release date at any of its precisions
 // (`$defs/date_flex`): a year, a year and month, or a full date.
-var releaseDatePattern = regexp.MustCompile(`^\d{4}(-\d{2}(-\d{2})?)?$`)
+var DateFlexPattern = regexp.MustCompile(`^\d{4}(-\d{2}(-\d{2})?)?$`)
 
 // ReleasedAfter reports whether a stated release date is strictly LATER than day
 // (YYYY-MM-DD, or an RFC 3339 timestamp read by its UTC day), compared at the
@@ -23,5 +23,5 @@ func ReleasedAfter(release, day string) bool {
 	if release == "" || len(day) != 10 || len(release) > len(day) || release <= day[:len(release)] {
 		return false
 	}
-	return releaseDatePattern.MatchString(release)
+	return DateFlexPattern.MatchString(release)
 }

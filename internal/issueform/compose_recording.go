@@ -79,7 +79,7 @@ func (c *composer) addRecording(s sections) {
 	// above fills it); without one the narration is composed as its own.
 	want := importer.ToSet(narratorSlugs)
 	for _, r := range work.Recordings {
-		if len(r.Narrators) > 0 && importer.SameSet(importer.ToSet(r.Narrators), want) {
+		if importer.SameNarrators(importer.ToSet(r.Narrators), want) {
 			ref := recRef{Work: workSlug, Rec: r.ID}
 			c.failDuplicate(ref, matchedByNarrators(asins), "a recording with these narrators already exists at %s", c.recLocation(ref))
 			return

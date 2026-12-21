@@ -321,7 +321,7 @@ func (rp *rowProduction) narratorSet() map[string]bool {
 
 // sameProductionAs reports whether the row is the same production as recording
 // ri, by the importer's OWN definition - the one the ASIN merge in addRecording
-// applies: the identical narrator set (sameNarrators: two empty sets are no
+// applies: the identical narrator set (SameNarrators: two empty sets are no
 // match), compatible runtimes and no
 // abridged conflict (abridgedConflict). Two tightenings, because this is
 // evidence rather than a merge decision: BOTH runtimes must be stated, since an
@@ -335,7 +335,7 @@ func (rp *rowProduction) narratorSet() map[string]bool {
 // have to resolve names.
 func (rp *rowProduction) sameProductionAs(ri *recInfo) bool {
 	return rp.runtime.min > 0 && ri.known.min > 0 && runtimesCompatible(ri.known.min, rp.runtime.min) &&
-		!abridgedConflict(ri.abridged, rp.abridged) && sameNarrators(ri.narrators, rp.narratorSet())
+		!abridgedConflict(ri.abridged, rp.abridged) && SameNarrators(ri.narrators, rp.narratorSet())
 }
 
 // titleCorroborated is the ONE test a title-arm match must pass (seriesClaim's
