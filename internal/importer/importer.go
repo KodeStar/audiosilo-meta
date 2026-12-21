@@ -1022,9 +1022,7 @@ func (p *planner) run(books []sourceBook, opts Options) error {
 	// A --copies-of row is attached by its anchor ASIN alone (copies.go): it is
 	// kept out of every batch decision below, so its series claims and author
 	// credits are never read and cannot sway another row's. Its NARRATORS join
-	// the credit decisions when its fill may read them (copyCastRows), so the
-	// fill resolves them against the same snapshot a created row's narrators
-	// are resolved against.
+	// the credit decisions when its fill may read them (copyCastRows).
 	books, copies := p.splitCopies(books)
 	if p.mode.plansRows() {
 		// The genre regeneration reads no credit, so it takes no credit

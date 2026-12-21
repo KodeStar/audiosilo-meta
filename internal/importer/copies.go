@@ -215,11 +215,8 @@ func (p *planner) attachCopy(b sourceBook, asin, anchor string) {
 		p.noteSkip(b, reasonCopyAnchorUnknown)
 		return
 	}
-	ref, located := p.asinLoc[anchor]
-	var ri *recInfo
-	if ws := p.works[ref.Work]; located && ws != nil {
-		ri = ws.recs[ref.Rec]
-	}
+	ref := p.asinLoc[anchor]
+	ri := p.recAt(ref)
 	if ri == nil {
 		warn("copy of %s: the anchor ASIN is not in the catalogue; not attached", anchor)
 		p.noteSkip(b, reasonCopyAnchorUnknown)
@@ -299,7 +296,7 @@ func (p *planner) attachCopy(b sourceBook, asin, anchor string) {
 // narrator the catalogue holds under another spelling of the same initials is
 // that record, never a second person.
 func (p *planner) fillCopyNarrators(b sourceBook, ref RecRef, warn func(string, ...any)) {
-	if ws := p.works[ref.Work]; ws == nil || ws.recs[ref.Rec] == nil || len(ws.recs[ref.Rec].narrators) > 0 || !copyNamesCast(b) {
+	if ri := p.recAt(ref); ri == nil || len(ri.narrators) > 0 || !copyNamesCast(b) {
 		return
 	}
 	entry, raw := p.recordingRaw(ref.Work, ref.Rec)
@@ -319,26 +316,31 @@ func copyNamesCast(b sourceBook) bool {
 	return !refused
 }
 
-// copyCastRows is the narrator side of every listed copy whose cast the fill
-// may read, as rows carrying nothing else, for the run's credit decisions
-// (creditContextOf): the copy's names are then resolved against the snapshot a
-// created row's are. A copy anchored on a catalogued recording that already has
-// narrators never fills, so its names stay out as the rest of the row does; one
-// anchored elsewhere (a row or copy of this run, or nothing) may, and is in.
+// copyCastRows is the narrator side of every listed copy whose fill may read
+// it, as rows carrying nothing else, for the run's credit decisions
+// (creditContextOf). A copy anchored on a catalogued recording that already
+// has narrators never fills, so its names stay out as the rest of the row does.
 func (p *planner) copyCastRows(copies []sourceBook) []sourceBook {
 	var out []sourceBook
 	for _, b := range copies {
 		if !copyNamesCast(b) {
 			continue
 		}
-		if ref, ok := p.asinLoc[p.copiesOf[NormalizeASIN(b.str("asin"))]]; ok {
-			if ws := p.works[ref.Work]; ws != nil && ws.recs[ref.Rec] != nil && len(ws.recs[ref.Rec].narrators) > 0 {
-				continue
-			}
+		if ri := p.recAt(p.asinLoc[p.copiesOf[NormalizeASIN(b.str("asin"))]]); ri != nil && len(ri.narrators) > 0 {
+			continue
 		}
 		out = append(out, sourceBook{narrators: b.narrators})
 	}
 	return out
+}
+
+// recAt is the recording ref names, nil when the plan holds none (the zero
+// ref included).
+func (p *planner) recAt(ref RecRef) *recInfo {
+	if ws := p.works[ref.Work]; ws != nil {
+		return ws.recs[ref.Rec]
+	}
+	return nil
 }
 
 // asinInRegion is the ASIN a recording's raw asin[] carries in region, "" when
