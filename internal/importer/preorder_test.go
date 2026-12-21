@@ -411,3 +411,33 @@ func TestNarratorlessPreorderClaimPlaces(t *testing.T) {
 		}
 	}
 }
+
+// A narrator-less preorder must carry its listing's identifier: a library row
+// with no ASIN (audiosilo-books) and no narrator would dedupe on nothing, so
+// every run reading it would mint another unknown-narrator recording. It is
+// refused as a released row is; the same row with an ASIN is catalogued.
+func TestAnIdentifierlessRowIsNoNarratorlessPreorder(t *testing.T) {
+	row := func(asin string) string {
+		r := `"title":"Return of the Runebound Professor 10","authors":["Ada Mapmaker"],"language":"en","release_date":"` + preorderRelease + `"`
+		if asin != "" {
+			r += `,"asin":"` + asin + `"`
+		}
+		return `{"format":"audiosilo-books","version":1,"books":[{` + r + `}]}`
+	}
+	for _, tc := range []struct {
+		asin string
+		want int
+	}{{"", 0}, {"B0HLR5RWLZ", 1}} {
+		dataDir := t.TempDir()
+		for run := 0; run < 2; run++ {
+			sum := runGapRow(t, dataDir, row(tc.asin))
+			if run == 0 && (sum.NewRecordings != tc.want || sum.NarratorlessPreorders != tc.want) {
+				t.Errorf("asin %q: NewRecordings/NarratorlessPreorders = %d/%d, want %d/%d; warnings %v",
+					tc.asin, sum.NewRecordings, sum.NarratorlessPreorders, tc.want, tc.want, sum.Warnings)
+			}
+			if run == 1 && sum.NewRecordings != 0 {
+				t.Errorf("asin %q: a second run minted %d more recordings", tc.asin, sum.NewRecordings)
+			}
+		}
+	}
+}

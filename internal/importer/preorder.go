@@ -11,7 +11,8 @@ import (
 // left the book uncatalogued until release, and a contributor's bare work sitting
 // at its series position with no recording. So:
 //
-//   - a row whose release date is after the run's day (preorderRow) may be
+//   - a row whose release date is after the run's day, carrying its listing's
+//     ASIN or store page (preorderRow), may be
 //     catalogued with NO narrators: admitRecordingFacts admits it, and the
 //     recording is written with the narrators field absent (never an empty
 //     list, which the schema refuses) under the long-standing
@@ -46,8 +47,16 @@ import (
 // run's day (UTC; releasedAfter, at the release date's own precision). Only such
 // a row may be catalogued without a narrator. A planner given no run date (a
 // test, a selection that could load no catalogue) has no preorders.
+//
+// The row must also carry its listing's identifier - an ASIN or a store page -
+// since a narrator-less recording is matched by nothing else: an ASIN-less
+// library row (audiosilo-books) with no narrator would dedupe on nothing and be
+// minted again by every run that reads it.
 func (p *planner) preorderRow(b sourceBook) bool {
-	return p != nil && releasedAfter(b.str("release_date"), p.importDate)
+	if p == nil || NormalizeASIN(b.str("asin")) == "" && b.store == nil {
+		return false
+	}
+	return releasedAfter(b.str("release_date"), p.importDate)
 }
 
 // missingNarratorIn reports whether a row lacks the narrator a recording
