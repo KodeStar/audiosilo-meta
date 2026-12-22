@@ -86,15 +86,12 @@ func portraitsOf(t *testing.T, data, id string) map[string]string {
 	return p.Portraits
 }
 
-// pages is a Source over fixed pages, keyed by cursor ("" is the first), that
-// records the requests it was asked.
+// pages is a Source over fixed pages, keyed by cursor ("" is the first).
 type pages struct {
 	byCursor map[string]Page
-	asked    []string
 }
 
 func (p *pages) Page(_ context.Context, date int64, cursor string) (Page, error) {
-	p.asked = append(p.asked, cursor)
 	return p.byCursor[cursor], nil
 }
 
@@ -253,10 +250,10 @@ func TestRunRefusesACursorCycle(t *testing.T) {
 
 func TestRunIsIdempotent(t *testing.T) {
 	data := seed(t)
-	feed := one(approved("neil-gaiman", "flat", 1), approved("terry-pratchett", "flat", 2), removed("stephen-baxter", "painted", 3))
-	runOK(t, data, feed, State{}, Options{})
+	src := one(approved("neil-gaiman", "flat", 1), approved("terry-pratchett", "flat", 2), removed("stephen-baxter", "painted", 3))
+	runOK(t, data, src, State{}, Options{})
 	before := testpack.Snapshot(t, data)
-	sum, _ := runOK(t, data, feed, State{}, Options{})
+	sum, _ := runOK(t, data, src, State{}, Options{})
 	if len(sum.PeopleChanged) != 0 || sum.StylesSet != 0 || sum.StylesRemoved != 0 || len(sum.Files) != 0 {
 		t.Errorf("a re-run changed something: %+v", sum)
 	}
@@ -364,6 +361,25 @@ func TestRunLimitInTheStartSecondResumesAtThePage(t *testing.T) {
 	}
 	if next != (State{Date: 5, Cursor: "2"}) {
 		t.Errorf("next = %+v, want the page it stopped in", next)
+	}
+}
+
+// A stop in the second of the first row read cannot resume by date either, even
+// past the start date: the next run would re-read every row this one applied and
+// cut the same people into a second batch. (The page re-read still overlaps
+// stephen-baxter, whose row opens the page it stopped in.)
+func TestRunLimitInTheFirstRowsSecondResumesAtThePage(t *testing.T) {
+	src := &feed{size: 2, rows: []Row{
+		approved("neil-gaiman", "flat", 10), approved("neil-gaiman", "painted", 10),
+		approved("stephen-baxter", "flat", 10), approved("terry-pratchett", "painted", 10),
+	}}
+	first, next := runOK(t, seed(t), src, State{Date: 5}, Options{LimitPeople: 2})
+	if next != (State{Date: 5, Cursor: "2"}) {
+		t.Errorf("next = %+v, want the page it stopped in", next)
+	}
+	second, _ := runOK(t, seed(t), src, next, Options{LimitPeople: 5})
+	if slices.Contains(second.PeopleChanged, "neil-gaiman") {
+		t.Errorf("second batch %q re-changed neil-gaiman from the first %q", second.PeopleChanged, first.PeopleChanged)
 	}
 }
 

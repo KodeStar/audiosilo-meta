@@ -4,7 +4,9 @@
 //
 // THE FEED is `GET https://webservice.fanart.tv/v3/people/latest?date=<unix>[&cursor=]`
 // (Feed below), each page a list of (person id, style, status, url) rows and a
-// next_cursor. A row is applied in feed order:
+// next_cursor. The feed sends every row updated at or after `date`, ordered by
+// (updated, id, style), so a date names a point in it that drops no later row
+// (Run resumes on that). A row is applied in feed order:
 //
 //   - approved: portraits[style] = url;
 //   - removed or rejected: the style is deleted, and portraits with it once empty
@@ -154,8 +156,9 @@ type run struct {
 // of the page it stopped in: batches are cut back to back, each from a main the
 // previous one has not landed on yet, so every row of that page this run applied
 // would change its person again and the same people would be in two pull requests.
-// The one exception is a stop row in the very second the run started from, where a
-// date alone would not move forward: that run resumes at the page it stopped in.
+// The one exception is a stop row in the same second as the first row this run read
+// (or as the date it started from): resuming at that date would re-read every row
+// this run applied, so that run resumes at the page it stopped in instead.
 func Run(ctx context.Context, src Source, start State, opts Options) (Summary, State, error) {
 	store, err := pack.OpenForProfile(opts.DataDir, opts.Profile, pack.FamilyPeople)
 	if err != nil {
@@ -168,6 +171,9 @@ func Run(ctx context.Context, src Source, start State, opts Options) (Summary, S
 	r := &run{store: store, reds: reds, people: map[string]*person{}}
 
 	st, newest := start, start.Date
+	// oldest is the `updated` of the first row read: a limited run resumes by date
+	// only past it, since a date no later re-reads everything this run applied.
+	oldest := int64(-1)
 	// seen holds every cursor this run has asked, so a feed whose pages name each
 	// other in a cycle (c1 -> c2 -> c1, or a page naming itself) is refused instead
 	// of followed forever.
@@ -179,13 +185,16 @@ pages:
 			return Summary{}, start, err
 		}
 		for _, row := range page.People {
+			if oldest < 0 {
+				oldest = row.Updated
+			}
 			applied, err := r.apply(row, opts.LimitPeople)
 			if err != nil {
 				return Summary{}, start, err
 			}
 			if !applied {
 				r.sum.Limited = true
-				if row.Updated > start.Date {
+				if row.Updated > max(start.Date, oldest) {
 					st = State{Date: row.Updated}
 				}
 				break pages
