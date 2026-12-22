@@ -12383,6 +12383,10 @@
             {
               "asin": "B07F15YKLT",
               "region": "jp"
+            },
+            {
+              "asin": "B01HNIRQL2",
+              "region": "au"
             }
           ],
           "chapters": [
@@ -12647,6 +12651,11 @@
               "imported_at": "2026-11-13",
               "ref": "B07F15YKLT",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-22",
+              "ref": "B01HNIRQL2",
+              "type": "libex-import"
             }
           ],
           "work": "tom-clancy-duty-and-honor"
@@ -12660,6 +12669,53 @@
         }
       ],
       "title": "Tom Clancy Duty and Honor"
+    },
+    "tom-clancy-enemy-action": {
+      "added_at": "2026-12-22",
+      "authors": [
+        "jack-stewart"
+      ],
+      "genres": [
+        "military-history",
+        "thriller-suspense"
+      ],
+      "id": "tom-clancy-enemy-action",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "unknown-narrator-2027": {
+          "abridged": false,
+          "added_at": "2026-12-22",
+          "asin": [
+            {
+              "asin": "B0HTXQCT29",
+              "region": "au"
+            }
+          ],
+          "id": "unknown-narrator-2027",
+          "language": "en",
+          "license": "CC0-1.0",
+          "publisher": "Random House Audio",
+          "release_date": "2027-08-31",
+          "runtime_min": 840,
+          "sources": [
+            {
+              "imported_at": "2026-12-21",
+              "ref": "B0HTXQCT29",
+              "type": "libex-import"
+            }
+          ],
+          "work": "tom-clancy-enemy-action"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-21",
+          "ref": "B0HTXQCT29",
+          "type": "libex-import"
+        }
+      ],
+      "title": "Tom Clancy Enemy Action"
     },
     "tom-clancy-executive-power": {
       "added_at": "2026-07-30T14:42:56+01:00",
@@ -14347,6 +14403,10 @@
             {
               "asin": "B0GGNSGCVW",
               "region": "jp"
+            },
+            {
+              "asin": "B0GGNBJ6DM",
+              "region": "au"
             }
           ],
           "chapters": [
@@ -14670,6 +14730,11 @@
             {
               "imported_at": "2026-11-13",
               "ref": "B0GGNSGCVW",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-22",
+              "ref": "B0GGNBJ6DM",
               "type": "libex-import"
             }
           ],
