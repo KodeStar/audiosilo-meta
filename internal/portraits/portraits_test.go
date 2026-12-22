@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -85,15 +86,12 @@ func portraitsOf(t *testing.T, data, id string) map[string]string {
 	return p.Portraits
 }
 
-// pages is a Source over fixed pages, keyed by cursor ("" is the first), that
-// records the requests it was asked.
+// pages is a Source over fixed pages, keyed by cursor ("" is the first).
 type pages struct {
 	byCursor map[string]Page
-	asked    []string
 }
 
 func (p *pages) Page(_ context.Context, date int64, cursor string) (Page, error) {
-	p.asked = append(p.asked, cursor)
 	return p.byCursor[cursor], nil
 }
 
@@ -252,10 +250,10 @@ func TestRunRefusesACursorCycle(t *testing.T) {
 
 func TestRunIsIdempotent(t *testing.T) {
 	data := seed(t)
-	feed := one(approved("neil-gaiman", "flat", 1), approved("terry-pratchett", "flat", 2), removed("stephen-baxter", "painted", 3))
-	runOK(t, data, feed, State{}, Options{})
+	src := one(approved("neil-gaiman", "flat", 1), approved("terry-pratchett", "flat", 2), removed("stephen-baxter", "painted", 3))
+	runOK(t, data, src, State{}, Options{})
 	before := testpack.Snapshot(t, data)
-	sum, _ := runOK(t, data, feed, State{}, Options{})
+	sum, _ := runOK(t, data, src, State{}, Options{})
 	if len(sum.PeopleChanged) != 0 || sum.StylesSet != 0 || sum.StylesRemoved != 0 || len(sum.Files) != 0 {
 		t.Errorf("a re-run changed something: %+v", sum)
 	}
@@ -264,41 +262,125 @@ func TestRunIsIdempotent(t *testing.T) {
 	}
 }
 
+// feed simulates the fanart.tv feed: rows in feed order (updated, id, style), size
+// to a page, every row at or after the requested date, and the cursor an offset
+// into those rows. It records each request.
+type feed struct {
+	rows  []Row
+	size  int
+	asked []State
+}
+
+func (f *feed) Page(_ context.Context, date int64, cursor string) (Page, error) {
+	f.asked = append(f.asked, State{Date: date, Cursor: cursor})
+	var rows []Row
+	for _, r := range f.rows {
+		if r.Updated >= date {
+			rows = append(rows, r)
+		}
+	}
+	from := 0
+	if cursor != "" {
+		var err error
+		if from, err = strconv.Atoi(cursor); err != nil {
+			return Page{}, err
+		}
+	}
+	to := min(from+f.size, len(rows))
+	page := Page{People: rows[from:to]}
+	if to < len(rows) {
+		page.NextCursor = strconv.Itoa(to)
+	}
+	return page, nil
+}
+
 func TestRunPagesTheCursorAndResumesAtTheLimit(t *testing.T) {
 	data := seed(t)
-	src := &pages{byCursor: map[string]Page{
-		"":   {People: []Row{approved("neil-gaiman", "flat", 10), approved("neil-gaiman", "painted", 11)}, NextCursor: "c2"},
-		"c2": {People: []Row{approved("stephen-baxter", "flat", 12), approved("terry-pratchett", "painted", 13)}, NextCursor: "c3"},
-		"c3": {People: []Row{approved("terry-pratchett", "engraved", 14)}},
+	src := &feed{size: 2, rows: []Row{
+		approved("neil-gaiman", "flat", 10), approved("neil-gaiman", "painted", 11),
+		approved("stephen-baxter", "flat", 12), approved("terry-pratchett", "painted", 13),
+		approved("terry-pratchett", "engraved", 14),
 	}}
 
 	// A cap of one person: the second person's row is where the batch stops, and the
-	// state points at the page it stopped in.
+	// next run starts at that row's time.
 	sum, next := runOK(t, data, src, State{Date: 5}, Options{LimitPeople: 1})
 	if !sum.Limited || !slices.Equal(sum.PeopleChanged, []string{"neil-gaiman"}) || sum.StylesSet != 2 {
 		t.Errorf("first batch = %+v", sum)
 	}
-	if next != (State{Date: 5, Cursor: "c2"}) {
-		t.Errorf("first batch next = %+v, want the page it stopped in", next)
+	if next != (State{Date: 12}) {
+		t.Errorf("first batch next = %+v, want the stop row's date and no cursor", next)
 	}
 	if got := portraitsOf(t, data, "stephen-baxter"); got != nil {
 		t.Errorf("stephen-baxter changed past the cap: %v", got)
 	}
 
-	// The next batch re-reads c2 and drains the feed; the next date is the newest
-	// row read.
+	// The next batch starts at the stop row, pages on and drains the feed; the next
+	// date is the newest row read.
 	src.asked = nil
 	sum, next = runOK(t, data, src, next, Options{LimitPeople: 5})
 	if sum.Limited || !slices.Equal(sum.PeopleChanged, []string{"stephen-baxter", "terry-pratchett"}) || sum.StylesSet != 3 {
 		t.Errorf("second batch = %+v", sum)
 	}
-	if !slices.Equal(src.asked, []string{"c2", "c3"}) {
-		t.Errorf("second batch asked cursors %q, want c2 then c3", src.asked)
+	if want := []State{{Date: 12}, {Date: 12, Cursor: "2"}}; !slices.Equal(src.asked, want) {
+		t.Errorf("second batch asked %+v, want %+v", src.asked, want)
 	}
 	if next != (State{Date: 14}) {
 		t.Errorf("drained next = %+v, want date 14 and no cursor", next)
 	}
 	assertClean(t, data)
+}
+
+// Batches are cut back to back, each from a main the previous one has not landed
+// on: the second batch must not change a person the first one did.
+func TestRunBackToBackBatchesShareNoPerson(t *testing.T) {
+	src := &feed{size: 3, rows: []Row{
+		approved("neil-gaiman", "flat", 10), approved("neil-gaiman", "painted", 11),
+		approved("stephen-baxter", "flat", 12), approved("terry-pratchett", "painted", 13),
+	}}
+	first, next := runOK(t, seed(t), src, State{}, Options{LimitPeople: 1})
+	second, _ := runOK(t, seed(t), src, next, Options{LimitPeople: 5})
+	if !slices.Equal(first.PeopleChanged, []string{"neil-gaiman"}) {
+		t.Errorf("first batch changed %q", first.PeopleChanged)
+	}
+	if !slices.Equal(second.PeopleChanged, []string{"stephen-baxter", "terry-pratchett"}) {
+		t.Errorf("second batch changed %q, want only the people after the first batch's stop", second.PeopleChanged)
+	}
+}
+
+// A stop in the very second the run started from cannot resume by date (it would
+// not move forward), so it resumes at the page it stopped in.
+func TestRunLimitInTheStartSecondResumesAtThePage(t *testing.T) {
+	src := &feed{size: 2, rows: []Row{
+		approved("neil-gaiman", "flat", 5), approved("neil-gaiman", "painted", 5),
+		approved("stephen-baxter", "flat", 5), approved("terry-pratchett", "painted", 5),
+	}}
+	sum, next := runOK(t, seed(t), src, State{Date: 5}, Options{LimitPeople: 2})
+	if !sum.Limited || !slices.Equal(sum.PeopleChanged, []string{"neil-gaiman", "stephen-baxter"}) {
+		t.Errorf("batch = %+v", sum)
+	}
+	if next != (State{Date: 5, Cursor: "2"}) {
+		t.Errorf("next = %+v, want the page it stopped in", next)
+	}
+}
+
+// A stop in the second of the first row read cannot resume by date either, even
+// past the start date: the next run would re-read every row this one applied and
+// cut the same people into a second batch. (The page re-read still overlaps
+// stephen-baxter, whose row opens the page it stopped in.)
+func TestRunLimitInTheFirstRowsSecondResumesAtThePage(t *testing.T) {
+	src := &feed{size: 2, rows: []Row{
+		approved("neil-gaiman", "flat", 10), approved("neil-gaiman", "painted", 10),
+		approved("stephen-baxter", "flat", 10), approved("terry-pratchett", "painted", 10),
+	}}
+	first, next := runOK(t, seed(t), src, State{Date: 5}, Options{LimitPeople: 2})
+	if next != (State{Date: 5, Cursor: "2"}) {
+		t.Errorf("next = %+v, want the page it stopped in", next)
+	}
+	second, _ := runOK(t, seed(t), src, next, Options{LimitPeople: 5})
+	if slices.Contains(second.PeopleChanged, "neil-gaiman") {
+		t.Errorf("second batch %q re-changed neil-gaiman from the first %q", second.PeopleChanged, first.PeopleChanged)
+	}
 }
 
 func TestRunDryRunWritesNothing(t *testing.T) {

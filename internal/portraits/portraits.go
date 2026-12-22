@@ -4,7 +4,9 @@
 //
 // THE FEED is `GET https://webservice.fanart.tv/v3/people/latest?date=<unix>[&cursor=]`
 // (Feed below), each page a list of (person id, style, status, url) rows and a
-// next_cursor. A row is applied in feed order:
+// next_cursor. The feed sends every row updated at or after `date`, ordered by
+// (updated, id, style), so a date names a point in it that drops no later row
+// (Run resumes on that). A row is applied in feed order:
 //
 //   - approved: portraits[style] = url;
 //   - removed or rejected: the style is deleted, and portraits with it once empty
@@ -25,7 +27,7 @@
 // turn the tree red.
 //
 // It is IDEMPOTENT: a row restating what the record already says changes nothing,
-// so re-reading a page (which the resumable cursor relies on, see Run) is harmless,
+// so re-reading rows (which resuming relies on, see Run) is harmless to the tree,
 // and the summary counts the NET change per person (a style set and removed
 // within one batch is no change).
 //
@@ -94,7 +96,7 @@ type Options struct {
 	DryRun bool
 	// LimitPeople caps how many people one run changes (0 = no cap): the run
 	// stops BEFORE the row that would change one more, so a batch is a pull
-	// request of about that many people and the next run resumes there.
+	// request of about that many people and the next run resumes at that row.
 	LimitPeople int
 }
 
@@ -145,9 +147,18 @@ type run struct {
 //
 // The returned state is where to resume. A run that drains the feed returns the
 // newest `updated` it read as the next date with no cursor (the boundary rows are
-// read again next time, which idempotence makes harmless). A run stopped by
-// LimitPeople returns the date and cursor of the page it stopped in, so the next
-// run re-reads that page: its applied rows are no-ops and the rest are new.
+// read again next time, which idempotence makes harmless).
+//
+// A run stopped by LimitPeople returns the stop row's `updated` as the next date,
+// with no cursor: the feed sends every row at or after a date in feed order, so the
+// next run starts at the stop row and re-reads only the rows of that same second
+// this run applied (the feed's documented overlap). It must not resume at the start
+// of the page it stopped in: batches are cut back to back, each from a main the
+// previous one has not landed on yet, so every row of that page this run applied
+// would change its person again and the same people would be in two pull requests.
+// The one exception is a stop row in the same second as the first row this run read
+// (or as the date it started from): resuming at that date would re-read every row
+// this run applied, so that run resumes at the page it stopped in instead.
 func Run(ctx context.Context, src Source, start State, opts Options) (Summary, State, error) {
 	store, err := pack.OpenForProfile(opts.DataDir, opts.Profile, pack.FamilyPeople)
 	if err != nil {
@@ -160,6 +171,9 @@ func Run(ctx context.Context, src Source, start State, opts Options) (Summary, S
 	r := &run{store: store, reds: reds, people: map[string]*person{}}
 
 	st, newest := start, start.Date
+	// oldest is the `updated` of the first row read: a limited run resumes by date
+	// only past it, since a date no later re-reads everything this run applied.
+	oldest := int64(-1)
 	// seen holds every cursor this run has asked, so a feed whose pages name each
 	// other in a cycle (c1 -> c2 -> c1, or a page naming itself) is refused instead
 	// of followed forever.
@@ -171,12 +185,18 @@ pages:
 			return Summary{}, start, err
 		}
 		for _, row := range page.People {
+			if oldest < 0 {
+				oldest = row.Updated
+			}
 			applied, err := r.apply(row, opts.LimitPeople)
 			if err != nil {
 				return Summary{}, start, err
 			}
 			if !applied {
 				r.sum.Limited = true
+				if row.Updated > max(start.Date, oldest) {
+					st = State{Date: row.Updated}
+				}
 				break pages
 			}
 			r.sum.Rows++
