@@ -605,7 +605,14 @@ requests from forks" below), into `main`, no larger than its review bound
 larger change is carried to `main` in parts within the bound; the bound is
 lifted for one pull request only where nothing smaller exists (a group of
 entries that must land together merges whole, and a part may carry the
-steward's fix on top of its own entries). It merges only on exactly the gate
+steward's fix on top of its own entries). By the maintainer's decision of
+2026-12-22 one kind of change has a bound of its own, up to a thousand entries
+(`SYNC_STEWARD_PORTRAITS_MAX_ENTRIES`): a pull request that only sets people's
+fanart.tv portraits, where every entry it changes is an existing person whose
+`portraits` field is the only difference. Such a change holds nothing a verifier
+reads for judgement - each URL is checked mechanically by `metacheck` against the
+person it is on - and splitting it costs hours of rebases for no review gained.
+It merges only on exactly the gate
 the series-completion bot uses: every required check concluded well on the
 exact head, `ai-verify` has applied `ai-verified` for that head, the branch is
 not behind `main`, and the merge is pinned to the head it judged. Apart from
