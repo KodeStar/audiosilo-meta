@@ -25,7 +25,7 @@
 // turn the tree red.
 //
 // It is IDEMPOTENT: a row restating what the record already says changes nothing,
-// so re-reading a page (which the resumable cursor relies on, see Run) is harmless,
+// so re-reading rows (which resuming relies on, see Run) is harmless to the tree,
 // and the summary counts the NET change per person (a style set and removed
 // within one batch is no change).
 //
@@ -94,7 +94,7 @@ type Options struct {
 	DryRun bool
 	// LimitPeople caps how many people one run changes (0 = no cap): the run
 	// stops BEFORE the row that would change one more, so a batch is a pull
-	// request of about that many people and the next run resumes there.
+	// request of about that many people and the next run resumes at that row.
 	LimitPeople int
 }
 
@@ -145,9 +145,17 @@ type run struct {
 //
 // The returned state is where to resume. A run that drains the feed returns the
 // newest `updated` it read as the next date with no cursor (the boundary rows are
-// read again next time, which idempotence makes harmless). A run stopped by
-// LimitPeople returns the date and cursor of the page it stopped in, so the next
-// run re-reads that page: its applied rows are no-ops and the rest are new.
+// read again next time, which idempotence makes harmless).
+//
+// A run stopped by LimitPeople returns the stop row's `updated` as the next date,
+// with no cursor: the feed sends every row at or after a date in feed order, so the
+// next run starts at the stop row and re-reads only the rows of that same second
+// this run applied (the feed's documented overlap). It must not resume at the start
+// of the page it stopped in: batches are cut back to back, each from a main the
+// previous one has not landed on yet, so every row of that page this run applied
+// would change its person again and the same people would be in two pull requests.
+// The one exception is a stop row in the very second the run started from, where a
+// date alone would not move forward: that run resumes at the page it stopped in.
 func Run(ctx context.Context, src Source, start State, opts Options) (Summary, State, error) {
 	store, err := pack.OpenForProfile(opts.DataDir, opts.Profile, pack.FamilyPeople)
 	if err != nil {
@@ -177,6 +185,9 @@ pages:
 			}
 			if !applied {
 				r.sum.Limited = true
+				if row.Updated > start.Date {
+					st = State{Date: row.Updated}
+				}
 				break pages
 			}
 			r.sum.Rows++
