@@ -6147,6 +6147,10 @@
             {
               "asin": "B0D5MPVXG4",
               "region": "de"
+            },
+            {
+              "asin": "B0D5MR9BSY",
+              "region": "au"
             }
           ],
           "id": "mike-grady-2024",
@@ -6177,6 +6181,11 @@
             {
               "imported_at": "2026-11-12",
               "ref": "B0D5MPVXG4",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-22",
+              "ref": "B0D5MR9BSY",
               "type": "libex-import"
             }
           ],
@@ -7955,6 +7964,56 @@
             {
               "imported_at": "2026-11-19",
               "ref": "B0GMZSW2X6",
+              "type": "libex-import"
+            }
+          ],
+          "work": "chronicles-of-whetherwhy-3-the-violet-rebellion"
+        },
+        "unknown-narrator-2027": {
+          "abridged": false,
+          "added_at": "2026-12-22",
+          "asin": [
+            {
+              "asin": "B0HLJXXDR4",
+              "region": "au"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91KSCuISZ4L.jpg",
+          "id": "unknown-narrator-2027",
+          "language": "en",
+          "license": "CC0-1.0",
+          "publisher": "Listening Library",
+          "release_date": "2027-06-29",
+          "runtime_min": 360,
+          "sources": [
+            {
+              "imported_at": "2026-12-21",
+              "ref": "B0HLJXXDR4",
+              "type": "libex-import"
+            }
+          ],
+          "work": "chronicles-of-whetherwhy-3-the-violet-rebellion"
+        },
+        "unknown-narrator-2027-2": {
+          "abridged": false,
+          "added_at": "2026-12-22",
+          "asin": [
+            {
+              "asin": "B0HLK8HY57",
+              "region": "br"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91KSCuISZ4L.jpg",
+          "id": "unknown-narrator-2027-2",
+          "language": "en",
+          "license": "CC0-1.0",
+          "publisher": "Listening Library",
+          "release_date": "2027-06-29",
+          "runtime_min": 360,
+          "sources": [
+            {
+              "imported_at": "2026-12-22",
+              "ref": "B0HLK8HY57",
               "type": "libex-import"
             }
           ],
