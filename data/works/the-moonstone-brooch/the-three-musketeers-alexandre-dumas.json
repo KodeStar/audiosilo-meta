@@ -417,6 +417,26 @@
             {
               "asin": "B0CKTV2Z68",
               "region": "fr"
+            },
+            {
+              "asin": "B0CKTVKYBN",
+              "region": "jp"
+            },
+            {
+              "asin": "B0CKTVDV34",
+              "region": "br"
+            },
+            {
+              "asin": "B0CKTXQYKQ",
+              "region": "es"
+            },
+            {
+              "asin": "B0CKTV8356",
+              "region": "in"
+            },
+            {
+              "asin": "B0CKTV8S25",
+              "region": "it"
             }
           ],
           "chapters": [
@@ -620,6 +640,31 @@
             {
               "imported_at": "2026-11-15",
               "ref": "B0CKTV2Z68",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-23",
+              "ref": "B0CKTVKYBN",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-23",
+              "ref": "B0CKTVDV34",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-23",
+              "ref": "B0CKTXQYKQ",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-23",
+              "ref": "B0CKTV8356",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-23",
+              "ref": "B0CKTV8S25",
               "type": "libex-import"
             }
           ],
@@ -10873,6 +10918,61 @@
         }
       ],
       "title": "The Throne of Adulis"
+    },
+    "the-throne-of-bone-and-ash-liebe-kennt-keine-grenzen": {
+      "added_at": "2026-12-23",
+      "authors": [
+        "jennifer-l-armentrout",
+        "sonja-rebernik-heidegger"
+      ],
+      "credits": [
+        {
+          "person": "sonja-rebernik-heidegger",
+          "role": "translator"
+        }
+      ],
+      "genres": [
+        "paranormal",
+        "romance"
+      ],
+      "id": "the-throne-of-bone-and-ash-liebe-kennt-keine-grenzen",
+      "language": "de",
+      "license": "CC0-1.0",
+      "recordings": {
+        "unknown-narrator-2027": {
+          "abridged": false,
+          "added_at": "2026-12-23",
+          "asin": [
+            {
+              "asin": "B0GYXZX7P4",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81q61+tZ3IL.jpg",
+          "id": "unknown-narrator-2027",
+          "language": "de",
+          "license": "CC0-1.0",
+          "publisher": "Random House Audio",
+          "release_date": "2027-12-13",
+          "runtime_min": 1500,
+          "sources": [
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0GYXZX7P4",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-throne-of-bone-and-ash-liebe-kennt-keine-grenzen"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-15",
+          "ref": "B0GYXZX7P4",
+          "type": "libex-import"
+        }
+      ],
+      "title": "The Throne of Bone and Ash – Liebe kennt keine Grenzen"
     },
     "the-throne-of-broken-bones": {
       "added_at": "2026-08-02",
