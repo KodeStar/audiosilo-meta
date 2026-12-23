@@ -1430,12 +1430,23 @@
             {
               "asin": "B0HHQTBWQP",
               "region": "ca"
+            },
+            {
+              "asin": "B0HHQNYMPM",
+              "region": "au"
+            },
+            {
+              "asin": "B0HHQCS1DF",
+              "region": "uk"
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/81K6fiX9DCL.jpg",
           "id": "unknown-narrator-2027-10",
           "language": "en",
           "license": "CC0-1.0",
+          "narrators": [
+            "kaleo-griffith"
+          ],
           "publisher": "Penguin Audio",
           "release_date": "2027-05-04",
           "runtime_min": 540,
@@ -1468,6 +1479,16 @@
             {
               "imported_at": "2026-12-15",
               "ref": "B0HHQTBWQP",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-22",
+              "ref": "B0HHQNYMPM",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-15",
+              "ref": "B0HHQCS1DF",
               "type": "libex-import"
             }
           ],
@@ -8441,6 +8462,10 @@
             {
               "asin": "B004EI8J9S",
               "region": "de"
+            },
+            {
+              "asin": "B07BRZ5CJX",
+              "region": "au"
             }
           ],
           "chapters": [
@@ -8516,6 +8541,11 @@
             {
               "imported_at": "2026-12-19",
               "ref": "B004EI8J9S",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-23",
+              "ref": "B07BRZ5CJX",
               "type": "libex-import"
             }
           ],
