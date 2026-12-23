@@ -3103,7 +3103,6 @@
       "genres": [
         "epic-fantasy",
         "fantasy",
-        "self-help",
         "young-adult"
       ],
       "id": "war-widow",
@@ -3117,6 +3116,10 @@
             {
               "asin": "B0BGMMFPVC",
               "region": "us"
+            },
+            {
+              "asin": "B0BGMNW4YR",
+              "region": "uk"
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/61-4vPCBZZL.jpg",
@@ -3131,27 +3134,7 @@
               "imported_at": "2026-12-14",
               "ref": "B0BGMMFPVC",
               "type": "libex-import"
-            }
-          ],
-          "work": "war-widow"
-        },
-        "unknown-narrator-2027-2": {
-          "abridged": false,
-          "added_at": "2026-12-23",
-          "asin": [
-            {
-              "asin": "B0BGMNW4YR",
-              "region": "uk"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/61-4vPCBZZL.jpg",
-          "id": "unknown-narrator-2027-2",
-          "language": "en",
-          "license": "CC0-1.0",
-          "publisher": "HarperAudio",
-          "release_date": "2027-01-05",
-          "runtime_min": 600,
-          "sources": [
+            },
             {
               "imported_at": "2026-12-14",
               "ref": "B0BGMNW4YR",
