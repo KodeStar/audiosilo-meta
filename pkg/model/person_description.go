@@ -16,7 +16,7 @@ import (
 
 // The length bounds of a person's description, in characters (runes).
 //
-// The floor is under the 40 the guide's writer asks for: one sentence naming the
+// The floor is under the 40 scripts/people-descriptions/write.py asks for: one sentence naming the
 // person and what they do can be short, and a hand-written one of 37 characters was
 // in the tree before the rule. It exists to refuse a stub ("Author."), not to judge
 // a short sentence.

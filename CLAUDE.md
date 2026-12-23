@@ -718,13 +718,11 @@ it, `pkg/check` and every writer now refuse it loudly.
   (schema_version 15) and `GET /people/{id}` returns `portraits`.
   Optional `description`: who the person is, in our own words (CC0), plain text.
   [PEOPLE-DESCRIPTIONS.md](PEOPLE-DESCRIPTIONS.md) is the rule for what it says and
-  the process for new people (after each portraits batch). One text rule,
-  `model.PersonDescriptionProblems` (30 to 350 runes, one line, no URL, no markup),
-  is read by pkg/check's `checkPersonDescriptions` and by the batch writer
-  `cmd/metapersondesc`, which takes scripts/people-descriptions' output and creates
-  no person; the correct-data form sets one by hand. It is in `GET /people/{id}`,
-  the person page, its meta description and its JSON-LD, with no schema_version of
-  its own (`people.description` has been in the artifact from the start).
+  the process for new people (after each portraits batch).
+  `model.PersonDescriptionProblems` is the one text rule, read by pkg/check and by
+  the batch writer `cmd/metapersondesc`, which creates no person. It needs no
+  schema_version of its own: `people.description` has been in the artifact from the
+  start.
 - **series** - an entry in the series family: name + ordered works with **string**
   positions ("1", "2.5") including omnibus ranges ("1-3.5"); no two works may
   share a position. Optional `translation_of` (the work's slug set and rules one

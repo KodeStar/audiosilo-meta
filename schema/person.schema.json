@@ -28,7 +28,7 @@
       "enum": ["person", "group", "publisher", "synthetic"]
     },
     "description": {
-      "description": "Who this person is, in a contributor's own words: one short paragraph of plain English text, written to PEOPLE-DESCRIPTIONS.md, with the page its facts came from in sources. pkg/check holds it to 30 to 350 characters on one line, with no URL and no markup.",
+      "description": "Who this person is, in a contributor's own words: one short paragraph of plain English text, written to PEOPLE-DESCRIPTIONS.md, with the page its facts came from in sources. pkg/check bounds its length and refuses a line break, a URL or markup (model.PersonDescriptionProblems).",
       "type": "string",
       "minLength": 1
     },

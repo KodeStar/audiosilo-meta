@@ -67,7 +67,7 @@ go out of date.
 ## Adding descriptions for new people
 
 Do this after a batch of portraits lands (`cmd/metaportraits`), or whenever people have been
-added. It needs Go, Python 3, `curl`, `jq` and a signed-in `claude` command. Run everything from the
+added (then with `--all` in step 1). It needs Go, Python 3, `curl`, `jq` and a signed-in `claude` command. Run everything from the
 repository root, and keep the working files outside it:
 
 ```sh
@@ -84,7 +84,7 @@ go run ./cmd/metapersondesc list --out "$DIR/pages.json"
 Each person in `pages.json` has a `name`, `q` (Wikidata ids, filled in when the record states one),
 `pages` (URLs) and `identity`. Add what you already know: the page that tied the portrait to this
 person goes in `pages`, and how it does so goes in `identity` ("her own site; lists the audiobooks she
-narrated"). A person left with neither an id nor a page is looked up on Wikipedia by name alone, which finds
+narrated"). Anyone whose id and pages give no text is looked up on Wikipedia by name alone, which finds
 fewer people and more namesakes.
 
 **2. Gather** the text of those pages, then each person's roles and titles from the catalogue. Both can be
@@ -113,8 +113,8 @@ Each draft is checked by a program and then by a second call that sees only the 
 **4. Read a sample** of at least 30, with each source page open, and check every fact against it.
 
 ```sh
-ls "$DIR/out" | sort -R | head -30 | while read -r f; do
-  jq -r 'select(.status == "ok") | "\(.id)\n  \(.description)\n  \(.source_url)\n"' "$DIR/out/$f"
+grep -rl '"status": "ok"' "$DIR/out" | sort -R | head -30 | while read -r f; do
+  jq -r '"\(.id)\n  \(.description)\n  \(.source_url)\n"' "$f"
 done
 ```
 

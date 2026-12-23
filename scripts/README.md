@@ -7,9 +7,8 @@ recorded so they are reproducible and reviewable.
 ## people-descriptions - gather and write people's descriptions
 
 `evidence.py`, `context.py` and `write.py` are the steps between
-`metapersondesc list` and `metapersondesc apply`. The commands, in order, are in
-[PEOPLE-DESCRIPTIONS.md](../PEOPLE-DESCRIPTIONS.md). `write.py` calls `claude` and
-spends the allowance of whoever runs it.
+`metapersondesc list` and `metapersondesc apply`. [PEOPLE-DESCRIPTIONS.md](../PEOPLE-DESCRIPTIONS.md)
+has the commands in order. Read it first: `write.py` spends a Claude allowance.
 
 ## libex-export-rows.sql - dump to importable rows
 

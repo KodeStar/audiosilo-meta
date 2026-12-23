@@ -119,9 +119,8 @@ public domain under
 - People: author and narrator names, their identifiers, and the entity kind
   (individual / group / publisher / synthetic) when someone has classified the
   record - or, for `synthetic`, when the credit itself said so.
-  A person's `description` is ours too: a short text written in a contributor's
-  own words from facts on a page about them, never a publisher's or agency's
-  biography ([PEOPLE-DESCRIPTIONS.md](PEOPLE-DESCRIPTIONS.md)).
+  A person's `description` is CC0 too, because it is written for this project
+  (see "Referenced, never copied" below for what it may not copy).
   A person's portrait URLs are references, not images (see "Referenced, never
   copied" below).
 - Series: names and the ordered list of member works (with string positions such
@@ -150,13 +149,13 @@ repository:
   licensed by this project - its licence is set by fanart.tv, and anyone
   displaying it follows fanart.tv's terms. The URLs are written only by
   `cmd/metaportraits` from fanart.tv's own feed, and a portrait fanart.tv
-  removes is removed here by the next run. The text beside a portrait is not a
-  reference but CC0 data, written to
-  [PEOPLE-DESCRIPTIONS.md](PEOPLE-DESCRIPTIONS.md).
+  removes is removed here by the next run.
 - **Publisher blurbs and marketing descriptions** are copyrighted and are not
   accepted. A book's or a person's description, if present, must be
   **community-written in the contributor's own words**. Pasting a publisher or
   retailer synopsis, or somebody's biography, will be rejected.
+  [PEOPLE-DESCRIPTIONS.md](PEOPLE-DESCRIPTIONS.md) is the guide to writing a
+  person's.
 
 ## Genres
 
