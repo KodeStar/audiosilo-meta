@@ -16,6 +16,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/kodestar/audiosilo-meta/pkg/model"
 )
 
 // Tests of PR_ORIGIN in .github/scripts/ai-verify.sh and of the gather step in
@@ -165,11 +167,12 @@ func originCaution(t *testing.T, system, lead string) (before, caution, after st
 // guide said a narrator-less PREORDER is expected (internal/importer's
 // preorder.go: a preorder may be catalogued before its narrator is announced), and
 // again when the copyrighted-prose guide said a person's description is prose by
-// design (PEOPLE-DESCRIPTIONS.md).
+// design (PEOPLE-DESCRIPTIONS.md). The summary pins alone moved once more when the
+// summary guide said metadiff shows that description whole.
 var originPromptSHA256 = []struct{ origin, format, sha256 string }{
-	{"contributor", "summary", "838ab2a9e931c36ab7459a0a7ac3946e044a9c454d19c999cdd8b788081a4f33"},
+	{"contributor", "summary", "cfb9c7b6bf17145131775cbc8b17425955462f18b478fb2a039e006de89e0ade"},
 	{"contributor", "raw-diff", "09ff1c3f626cdce4a4489f873f10d43be43d1f23587f47439ff0ef1a3e4d1e1c"},
-	{"sync-bot", "summary", "691dd2b5b820f83e88881dca047f7d60b5a1c90866644d68b6d49cd31ad3e155"},
+	{"sync-bot", "summary", "a2e824fd236aaf583fe80a201a08390f695aa539d238378dc8b857c4dbecb72e"},
 	{"sync-bot", "raw-diff", "2c6b2ec5ad18afcae6b83f5a7a9ed8f3fbd7db91d6535515d5f44108900fbe61"},
 }
 
@@ -204,6 +207,12 @@ func TestAIVerifyPromptByOrigin(t *testing.T) {
 		if got := hex.EncodeToString(sum[:]); got != pin.sha256 {
 			t.Errorf("the %s prompt (%s) changed: sha256 %s, want %s", pin.origin, pin.format, got, pin.sha256)
 		}
+	}
+
+	// The summary guide states the length metadiff shows a person's description to.
+	if want := fmt.Sprintf("shown whole up to the %d characters it may hold", model.PersonDescriptionMax); !strings.Contains(
+		run("PR_ORIGIN=contributor", "CONTEXT_FORMAT=summary").system, want) {
+		t.Errorf("the summary prompt lacks %q", want)
 	}
 
 	const verifyASIN = "flag it as 'verify ASIN <asin> against the retailer listing'"

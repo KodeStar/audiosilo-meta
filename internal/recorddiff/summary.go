@@ -200,12 +200,16 @@ func recordingFacts(r recView) string {
 
 // personView is the subset of a person record a summary states.
 type personView struct {
-	Name string `json:"name"`
-	Kind string `json:"kind"`
+	Name        string `json:"name"`
+	Kind        string `json:"kind"`
+	Description string `json:"description"`
 }
 
 // personSummary renders a person. An absent kind is rendered as "person", which
-// is what absence MEANS in the schema - not a guess this package is making.
+// is what absence MEANS in the schema - not a guess this package is making. A
+// description is stated whole when there is one; most new people have none yet
+// (PEOPLE-DESCRIPTIONS.md: it is written after the record), so its absence says
+// nothing and is not rendered.
 func personSummary(slug string, raw json.RawMessage) string {
 	var p personView
 	if err := json.Unmarshal(raw, &p); err != nil {
@@ -215,7 +219,11 @@ func personSummary(slug string, raw json.RawMessage) string {
 	if kind == "" {
 		kind = "person"
 	}
-	return fmt.Sprintf("person %s: %s kind %s", slug, quoted(p.Name), kind)
+	line := fmt.Sprintf("person %s: %s kind %s", slug, quoted(p.Name), kind)
+	if p.Description != "" {
+		line += ", description " + quotedDescription(p.Description)
+	}
+	return line
 }
 
 // seriesView is the subset of a series record a summary states.
@@ -277,6 +285,13 @@ func quoted(s string) string {
 		return "(none)"
 	}
 	return strconv.Quote(clip(s, maxSummaryChars))
+}
+
+// quotedDescription renders a person's description: quoted like any free text, and
+// whole up to the longest the tree accepts, since its wording is what a reviewer
+// judges.
+func quotedDescription(s string) string {
+	return strconv.Quote(clip(s, model.PersonDescriptionMax))
 }
 
 // value renders a bare scalar field, empty as "(none)".

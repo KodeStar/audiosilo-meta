@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/kodestar/audiosilo-meta/internal/testpack"
+	"github.com/kodestar/audiosilo-meta/pkg/model"
 	"github.com/kodestar/audiosilo-meta/pkg/pack"
 )
 
@@ -254,11 +255,65 @@ func TestFirstRecordingOfAWorkCarriesItsProvenance(t *testing.T) {
 		`"asin":[{"region":"us","asin":"B000000001"}],"release_date":"2021-01-01","sources":[{"type":"libex-import"}]}}}`)
 	want := "recordings.new-2021: recording ADDED (narrators nate-narrator, 1 asin(s) (us), release 2021-01-01, " +
 		"0 chapters, sources libex-import)"
-	if got := diffFields(base, head); !slices.Contains(got, want) {
+	if got := diffFields(pack.FamilyWorks, base, head); !slices.Contains(got, want) {
 		t.Errorf("first recording = %q, want %q", got, want)
 	}
-	if got := diffFields(head, base); len(got) != 1 || !strings.HasPrefix(got[0], "recordings.new-2021: recording REMOVED (narrators") {
+	if got := diffFields(pack.FamilyWorks, head, base); len(got) != 1 || !strings.HasPrefix(got[0], "recordings.new-2021: recording REMOVED (narrators") {
 		t.Errorf("last recording removed = %q", got)
+	}
+}
+
+// A person's description is judged by its wording, so both an added person and an
+// edited one show it whole, where every other value is clipped.
+func TestAPersonsDescriptionIsShownWhole(t *testing.T) {
+	// The longest the tree accepts, in a script whose characters are three bytes.
+	long := strings.Repeat("作", model.PersonDescriptionMax-4) + " end"
+	oldText := strings.Repeat("a", model.PersonDescriptionMax-4) + " old"
+	person := func(id, name, description string) string {
+		record := testpack.PersonJSON(t, id, name)
+		if description == "" {
+			return record
+		}
+		return testpack.WithField(t, record, "description", description)
+	}
+	baseDir, headDir := trees(t)
+	testpack.Seed(t, baseDir, map[string]string{
+		"people/ga/gains-one.json":    person("gains-one", "Gains One", ""),
+		"people/ch/changes-one.json":  person("changes-one", "Changes One", oldText),
+		"people/lo/loses-one.json":    person("loses-one", "Loses One", oldText),
+		"people/ke/keeps-one.json":    person("keeps-one", "Keeps One", oldText),
+		"people/un/untouched-un.json": person("untouched-un", "Untouched Un", oldText),
+	})
+	testpack.Seed(t, headDir, map[string]string{
+		"people/ga/gains-one.json":    person("gains-one", "Gains One", long),
+		"people/ch/changes-one.json":  person("changes-one", "Changes One", long),
+		"people/lo/loses-one.json":    person("loses-one", "Loses One", ""),
+		"people/ke/keeps-one.json":    testpack.WithField(t, person("keeps-one", "Keeps One", oldText), "kind", "group"),
+		"people/un/untouched-un.json": person("untouched-un", "Untouched Un", oldText),
+		"people/ne/new-one.json":      person("new-one", "New One", long),
+	})
+	d := diffTrees(t, baseDir, headDir)
+	if got, want := findAdded(t, d, "new-one").Summary, `person new-one: "New One" kind person, description "`+long+`"`; got != want {
+		t.Errorf("added person = %q, want %q", got, want)
+	}
+	for slug, want := range map[string]string{
+		"gains-one":   `description: (absent) -> "` + long + `"`,
+		"changes-one": `description: "` + oldText + `" -> "` + long + `"`,
+		"loses-one":   `description: "` + oldText + `" -> (absent)`,
+		"keeps-one":   `kind: (absent) -> "group"`,
+	} {
+		if got := findModified(t, d, slug); !slices.Equal(got, []string{want}) {
+			t.Errorf("%s = %q, want %q alone", slug, got, want)
+		}
+	}
+	// A text past the bound is refused by metacheck; here it is still bounded.
+	if got := quotedDescription(long + "x"); got != `"`+long+`..."` {
+		t.Errorf("an overlong description = %q", got)
+	}
+	// Another family's field of the same name is an ordinary value.
+	fields := diffFields(pack.FamilySeries, json.RawMessage(`{}`), json.RawMessage(`{"description":"`+oldText+`"}`))
+	if want := `description: (absent) -> "` + oldText[:maxFieldChars] + `..."`; !slices.Equal(fields, []string{want}) {
+		t.Errorf("a series' description = %q, want %q", fields, want)
 	}
 }
 

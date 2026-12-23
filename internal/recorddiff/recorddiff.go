@@ -182,7 +182,7 @@ func Compute(paths []string, base, head Source) (*Diff, error) {
 			d.Removed = append(d.Removed, Entry{Family: k.family, Slug: k.slug, Summary: removedSummary(k.family, k.slug, bs.raw)})
 			c.Removed++
 		case d.differs(k, bs, hs):
-			d.Modified = append(d.Modified, Change{Family: k.family, Slug: k.slug, Fields: diffFields(bs.raw, hs.raw)})
+			d.Modified = append(d.Modified, Change{Family: k.family, Slug: k.slug, Fields: diffFields(k.family, bs.raw, hs.raw)})
 			c.Modified++
 		case bs.path != hs.path:
 			// Identical bytes in a differently-named pack: a split or a rebind

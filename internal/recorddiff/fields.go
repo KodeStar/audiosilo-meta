@@ -29,12 +29,18 @@ import (
 //     before/after blob, and an added narration is announced as a narration.
 //   - arrays are rendered as the items added and removed rather than as
 //     before/after, because an ASIN list gaining one entry is one fact.
+//
+// And one member is shown whole: a person's description, the one text the core
+// layer holds. Its reviewer judges the wording, so the clip every other value gets
+// would hide the part a problem is in (personDescriptionLine).
 
 const (
 	// chaptersKey and recordingsKey are the two members with a rendering of
 	// their own (see above).
 	chaptersKey   = "chapters"
 	recordingsKey = "recordings"
+	// descriptionKey is a person's description, shown whole.
+	descriptionKey = "description"
 
 	// maxFieldLines bounds one record's field diff. A record with more changed
 	// fields than this is a rewrite, and what a reviewer needs to see about a
@@ -50,8 +56,8 @@ const (
 )
 
 // diffFields renders the field-level differences between two canonical versions
-// of one entry.
-func diffFields(base, head json.RawMessage) []string {
+// of one entry of family f.
+func diffFields(f pack.Family, base, head json.RawMessage) []string {
 	// pack.DecodeEntry, not encoding/json, for the same reason every writer uses
 	// it: json.Number keeps a runtime or a chapter offset exactly as written, so a
 	// number the change never touched cannot be reported as changed by a float
@@ -62,6 +68,14 @@ func diffFields(base, head json.RawMessage) []string {
 		return []string{"(the entry could not be decoded for a field-level diff)"}
 	}
 	var out []string
+	if f == pack.FamilyPeople {
+		// First, so maxFieldLines can never be what drops it.
+		if line := personDescriptionLine(a, b); line != "" {
+			out = append(out, line)
+		}
+		delete(a, descriptionKey)
+		delete(b, descriptionKey)
+	}
 	diffMap("", a, b, &out, 0)
 	if len(out) == 0 {
 		// Two entries that differ in bytes but in no field the walk can see. It
@@ -74,6 +88,26 @@ func diffFields(base, head json.RawMessage) []string {
 		out = append(out[:maxFieldLines:maxFieldLines], fmt.Sprintf("... %d more field change(s)", n))
 	}
 	return out
+}
+
+// personDescriptionLine renders the change to a person's description with each side
+// whole (quotedDescription), or "" when it did not change.
+func personDescriptionLine(a, b map[string]any) string {
+	av, inA := a[descriptionKey]
+	bv, inB := b[descriptionKey]
+	if inA == inB && reflect.DeepEqual(av, bv) {
+		return ""
+	}
+	side := func(v any, present bool) string {
+		if !present {
+			return "(absent)"
+		}
+		if s, ok := v.(string); ok {
+			return quotedDescription(s)
+		}
+		return renderValue(v)
+	}
+	return descriptionKey + ": " + side(av, inA) + " -> " + side(bv, inB)
 }
 
 // diffMap walks two objects key by key, in sorted order, appending one line per
