@@ -77,8 +77,10 @@ type Person struct {
 	Name string `json:"name"`
 	// Kind is the entity kind (see the KindEntity* constants). Empty means
 	// the record was never classified, which reads as an individual person.
-	Kind        string      `json:"kind,omitempty"`
-	SortName    string      `json:"sort_name,omitempty"`
+	Kind     string `json:"kind,omitempty"`
+	SortName string `json:"sort_name,omitempty"`
+	// Description says who the person is, in our own words (PEOPLE-DESCRIPTIONS.md);
+	// PersonDescriptionProblems is the rule for its text.
 	Description string      `json:"description,omitempty"`
 	Xref        *PersonXref `json:"xref,omitempty"`
 	// LibrivoxReaderID / LibrivoxAuthorID are the person's LibriVox catalogue

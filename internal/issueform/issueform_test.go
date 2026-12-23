@@ -673,6 +673,36 @@ func TestCorrectDataPersonKindInvalid(t *testing.T) {
 	}
 }
 
+// TestCorrectDataPersonDescription is the route PEOPLE-DESCRIPTIONS.md gives a
+// contributor writing one by hand: Field "description" sets it on a record that has
+// none, the evidence becomes its source, and a text pkg/check refuses is invalid,
+// with the reason, rather than written.
+func TestCorrectDataPersonDescription(t *testing.T) {
+	const text = "John Smith is a British narrator of crime and history."
+	apply := func(dir, value string) Result {
+		body := correctBody("https://meta.audiosilo.app/people/john-smith", "Description", value, "https://example.com/about", true)
+		return Process(Options{DataDir: dir, Template: "correct-data", Body: body})
+	}
+	dir := seedTree(t)
+	if res := apply(dir, text); res.Status != StatusOK {
+		t.Fatalf("status = %q, messages = %v", res.Status, res.Messages)
+	}
+	person := readFile(t, dir, "people/jo/john-smith.json")
+	for _, want := range []string{`"description": "` + text + `"`, `"ref": "https://example.com/about"`} {
+		if !strings.Contains(person, want) {
+			t.Errorf("record lacks %s:\n%s", want, person)
+		}
+	}
+	if res := check.Load(dir); !res.OK() {
+		t.Fatalf("tree failed validation after the correction:\n%v", res.Problems)
+	}
+
+	res := apply(seedTree(t), text+" See https://example.com.")
+	if res.Status != StatusInvalid || !strings.Contains(strings.Join(res.Messages, "\n"), "description has a URL") {
+		t.Errorf("a text with a URL: status = %q, messages = %v, want invalid naming it", res.Status, res.Messages)
+	}
+}
+
 // TestCorrectDataPersonNameKeepingTheSlug is the passing fixture for a person
 // name correction: restoring the diacritics a source dropped still slugs to the
 // record's own id, so it is a single-field edit like any other and applies in
