@@ -16,6 +16,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/kodestar/audiosilo-meta/pkg/model"
 )
 
 // Tests of PR_ORIGIN in .github/scripts/ai-verify.sh and of the gather step in
@@ -163,12 +165,15 @@ func originCaution(t *testing.T, system, lead string) (before, caution, after st
 // never founds one); the raw-diff prompts, which have no such sentence, are the
 // pins taken before the lane. All four were replaced when the consistency
 // guide said a narrator-less PREORDER is expected (internal/importer's
-// preorder.go: a preorder may be catalogued before its narrator is announced).
+// preorder.go: a preorder may be catalogued before its narrator is announced), and
+// again when the copyrighted-prose guide said a person's description is prose by
+// design (PEOPLE-DESCRIPTIONS.md). The summary pins alone moved once more when the
+// summary guide said metadiff shows that description whole.
 var originPromptSHA256 = []struct{ origin, format, sha256 string }{
-	{"contributor", "summary", "eb25340209f41e12534c0ab092141252d28b86084efd0cd9977a6954f2c704e4"},
-	{"contributor", "raw-diff", "c8f99654d727345cd66ff95aad7cec659cfc66b8a4e41ce6435481e42031ebd3"},
-	{"sync-bot", "summary", "4af8faecb8a97f671e2494ab8b052d08b62034fb33f0cb0a9ecba6f595f35318"},
-	{"sync-bot", "raw-diff", "fcefcc19908c580727a9350a23eca3ef92ab2722afe6dc9aff5c078aabc7772e"},
+	{"contributor", "summary", "cfb9c7b6bf17145131775cbc8b17425955462f18b478fb2a039e006de89e0ade"},
+	{"contributor", "raw-diff", "09ff1c3f626cdce4a4489f873f10d43be43d1f23587f47439ff0ef1a3e4d1e1c"},
+	{"sync-bot", "summary", "a2e824fd236aaf583fe80a201a08390f695aa539d238378dc8b857c4dbecb72e"},
+	{"sync-bot", "raw-diff", "2c6b2ec5ad18afcae6b83f5a7a9ed8f3fbd7db91d6535515d5f44108900fbe61"},
 }
 
 // seriesNote splits a system prompt around the summary guide's note on a new
@@ -202,6 +207,12 @@ func TestAIVerifyPromptByOrigin(t *testing.T) {
 		if got := hex.EncodeToString(sum[:]); got != pin.sha256 {
 			t.Errorf("the %s prompt (%s) changed: sha256 %s, want %s", pin.origin, pin.format, got, pin.sha256)
 		}
+	}
+
+	// The summary guide states the length metadiff shows a person's description to.
+	if want := fmt.Sprintf("shown whole up to the %d characters it may hold", model.PersonDescriptionMax); !strings.Contains(
+		run("PR_ORIGIN=contributor", "CONTEXT_FORMAT=summary").system, want) {
+		t.Errorf("the summary prompt lacks %q", want)
 	}
 
 	const verifyASIN = "flag it as 'verify ASIN <asin> against the retailer listing'"

@@ -76,7 +76,7 @@ var decisions = map[reflect.Type]decision{
 	reflect.TypeFor[query.ChapterOut]():       {hashed: []string{"Title", "StartMS", "LengthMS"}, excluded: []string{"AudioURL"}},
 
 	// The person page.
-	reflect.TypeFor[query.PersonDetail](): {hashed: []string{"ID", "Name", "SortName", "Portraits", "Authored", "Narrated",
+	reflect.TypeFor[query.PersonDetail](): {hashed: []string{"ID", "Name", "SortName", "Description", "Portraits", "Authored", "Narrated",
 		"AuthoredTotal", "NarratedTotal", "Translated", "TranslatedTotal"}, excluded: []string{"Limit", "Offset"}},
 	reflect.TypeFor[model.PersonPortraits]():      {hashed: []string{"Flat", "Painted", "Engraved"}},
 	reflect.TypeFor[query.NarratedEntry]():        {hashed: []string{"Work", "RecordingID"}},

@@ -86,6 +86,37 @@ function Portrait({ src, name }: { src: string; name: string }) {
   )
 }
 
+/** Who the page is about: portrait, name and roles, then the person's description
+    when the record has one. The description is a row of its own rather than a third
+    line beside the portrait, so it keeps a readable width on a phone. It is plain
+    text and is rendered as text. */
+export function PersonHeader({ person, roles }: { person: Person; roles: string[] }) {
+  const portrait = choosePortrait(person.portraits)
+  return (
+    <header className="mb-10">
+      <div className="flex items-center gap-6">
+        {portrait ? <Portrait key={portrait} src={portrait} name={person.name} /> : null}
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{person.name}</h1>
+          {roles.length > 0 ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {roles.map((r) => (
+                <span
+                  key={r}
+                  className="rounded-full border border-edge bg-surface px-3 py-1 text-xs font-medium text-dim"
+                >
+                  {r}
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </div>
+      {person.description ? <p className="mt-6 max-w-2xl leading-relaxed">{person.description}</p> : null}
+    </header>
+  )
+}
+
 function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean; page: number }) {
   usePageTitle(person.name, hydrated)
 
@@ -105,7 +136,6 @@ function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean;
   if (authoredTotal > 0) roles.push('Author')
   if (narratedTotal > 0) roles.push('Narrator')
   if (translatedTotal > 0) roles.push('Translator')
-  const portrait = choosePortrait(person.portraits)
 
   return (
     <div className="container py-10">
@@ -113,24 +143,7 @@ function Loaded({ person, hydrated, page }: { person: Person; hydrated: boolean;
         <BackLink />
       </div>
 
-      <header className="mb-10 flex items-center gap-6">
-        {portrait ? <Portrait key={portrait} src={portrait} name={person.name} /> : null}
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-hi sm:text-4xl">{person.name}</h1>
-          {roles.length > 0 ? (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {roles.map((r) => (
-                <span
-                  key={r}
-                  className="rounded-full border border-edge bg-surface px-3 py-1 text-xs font-medium text-dim"
-                >
-                  {r}
-                </span>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      </header>
+      <PersonHeader person={person} roles={roles} />
 
       {/* One rule for both sections: the heading counts the cards rendered below
           it and NAMES that unit, and the note - shown only when the API returned

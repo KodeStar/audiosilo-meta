@@ -443,7 +443,8 @@ only from a library you may share this way.
   chapter titles and timestamps, identifiers. Facts are not copyrightable; this
   is what we collect.
 - **No publisher blurbs.** Do not paste a publisher or retailer synopsis. A
-  description, if you add one, must be **your own words**.
+  description, if you add one, must be **your own words**. For a
+  person's, follow [PEOPLE-DESCRIPTIONS.md](PEOPLE-DESCRIPTIONS.md).
 - **Covers are URLs only** (`cover_url`). Never commit an image file.
 - **Genres come from the controlled vocabulary.** A work's optional `genres`
   array takes values from the enum in `schema/common.schema.json`, sorted

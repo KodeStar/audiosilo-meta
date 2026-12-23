@@ -215,6 +215,15 @@ func TestDescriptionChangeMovesTheWorkPage(t *testing.T) {
 	}
 }
 
+func TestPersonDescriptionMovesOnlyThatPerson(t *testing.T) {
+	got := moved(t, artifacttest.Fixture, func(c *model.Catalog) {
+		person(c, "andy-weir").Description = "Andy Weir is an American author of science fiction."
+	})
+	if want := []string{"people/andy-weir"}; !slices.Equal(got, want) {
+		t.Errorf("moved %v, want %v", got, want)
+	}
+}
+
 func TestChapterEditMovesOnlyItsWork(t *testing.T) {
 	got := moved(t, artifacttest.Fixture, func(c *model.Catalog) {
 		work(c, artifacttest.HailMary).Recordings[0].Chapters[1].Title = "Chapter One"

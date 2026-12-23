@@ -584,7 +584,12 @@ func composePersonPageAt(ctx context.Context, siteURL string, snap *query.DB, id
 	}, nil
 }
 
+// personDescription is the page's meta description: the record's own description
+// when it has one, else a line counting the person's credits.
 func personDescription(d *query.PersonDetail) string {
+	if d.Description != "" {
+		return truncateDescription(d.Description)
+	}
 	var parts []string
 	if d.AuthoredTotal > 0 {
 		parts = append(parts, "author of "+plural(d.AuthoredTotal, "audiobook", "audiobooks"))
@@ -815,6 +820,9 @@ const factSheetTemplates = `
 
 {{define "person"}}<section class="container">
 <h1 class="text-hi">{{.Name}}</h1>
+{{- if .Description}}
+<p>{{.Description}}</p>
+{{- end}}
 {{template "recording-credits" .}}
 {{- if .FirstPageRoles}}
 <p class="text-dim">Titles {{.FirstPageRoles}} by {{.Name}} are listed on <a href="{{.FirstPageURL}}">the first page</a>.</p>
@@ -1015,6 +1023,7 @@ type personView struct {
 	RecordingsCaption string
 	Pagination        paginationView
 	Name              string
+	Description       string
 	Authored          []workLink
 	Narrated          []workLink
 	Translated        []workLink
@@ -1062,6 +1071,7 @@ func joinRoles(roles []string) string {
 func newPersonView(d *query.PersonDetail) personView {
 	v := personView{
 		Name:            d.Name,
+		Description:     d.Description,
 		AuthoredCaption: windowCaption(len(d.Authored), d.AuthoredTotal),
 		NarratedCaption: windowCaption(len(d.Narrated), d.NarratedTotal),
 	}

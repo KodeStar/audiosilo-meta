@@ -2459,6 +2459,7 @@
           "id": { "type": "string" },
           "name": { "type": "string" },
           "sort_name": { "type": "string", "description": "Surname-first form, when recorded. Omitted otherwise." },
+          "description": { "type": "string", "description": "Who this person is, in the project's own words: one paragraph of plain English text (CC0). Omitted when the record has none.", "examples": ["Ursula K. Le Guin (1929\u20132018) was an American author of science fiction and fantasy. She wrote the Earthsea books and The Left Hand of Darkness."] },
           "portraits": {
             "type": "object",
             "description": "fanart.tv portrait URLs, one per stated style (`flat`, `painted`, `engraved`), each `https://assets.fanart.tv/people/<style>/<slug>.webp?v=<8 hex>`. The URL is a reference: the image is hosted by fanart.tv and licensed by it, not part of the CC0 data. The slug is the one the image was uploaded under, so after a merge it may be a slug that redirects here. Omitted when the person states none, and on an artifact older than version 15.",

@@ -292,6 +292,9 @@ export interface Person {
   id: string
   name: string
   sort_name?: string
+  /** Who the person is, in the project's own words: plain text, one paragraph.
+      Absent when the record has none. */
+  description?: string
   /** Absent when the person has none, and on an artifact older than
       schema_version 15. */
   portraits?: PersonPortraits

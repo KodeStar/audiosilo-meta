@@ -1132,6 +1132,9 @@ type PersonDetail struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
 	SortName string `json:"sort_name,omitempty"`
+	// Description says who the person is, in the project's own words (plain text,
+	// CC0). Omitted when the record has none.
+	Description string `json:"description,omitempty"`
 	// Portraits are fanart.tv portrait URLs, one per stated style (artifact
 	// portraitsSchemaVersion). Omitted when the person states none, and on an
 	// older artifact. The image is fanart.tv's, referenced by URL.
@@ -1183,15 +1186,15 @@ const (
 // stable across requests on one artifact).
 func (s *DB) Person(id string, limit, offset int) (*PersonDetail, error) {
 	var d PersonDetail
-	var sortName sql.NullString
-	err := s.db.QueryRow(`SELECT id, name, sort_name FROM people WHERE id=?`, id).Scan(&d.ID, &d.Name, &sortName)
+	var sortName, description sql.NullString
+	err := s.db.QueryRow(`SELECT id, name, sort_name, description FROM people WHERE id=?`, id).Scan(&d.ID, &d.Name, &sortName, &description)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
 	if err != nil {
 		return nil, err
 	}
-	d.SortName = sortName.String
+	d.SortName, d.Description = sortName.String, description.String
 	d.Limit, d.Offset = limit, offset
 	if d.Portraits, err = s.personPortraits(id); err != nil {
 		return nil, err

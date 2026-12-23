@@ -44,7 +44,7 @@ func TestSitemapGolden(t *testing.T) {
 var rendererPins = []struct {
 	constant, version, glob, pinnedVersion, pinnedDigest string
 }{
-	{"htmlRendererVersion", htmlRendererVersion, "*.html", "3", "8a132446676d600e"},
+	{"htmlRendererVersion", htmlRendererVersion, "*.html", "4", "cc0c131717b52680"},
 	{"sitemapRendererVersion", sitemapRendererVersion, "sitemap-*.xml", "2", "58e9497474f1fd4d"},
 }
 
