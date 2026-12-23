@@ -127,22 +127,23 @@ To have a text written again, move its file out of `out/`, put
 `write.py` again.
 
 **5. Check for deaths and namesakes.** A text can match its source and still be wrong, because the page is old or
-is about somebody else of that name. `dates.py` compares life years with Wikidata; `known.py` asks for a second
-opinion.
+is about somebody else of that name. `dates.py` compares life years with Wikidata. `known.py` asks `claude` what it
+knows of each person, so it spends the allowance too.
 
 ```sh
 python3 scripts/people-descriptions/dates.py "$DIR"
 python3 scripts/people-descriptions/known.py "$DIR"
 ```
 
-Confirm each lead against a page before acting on it, add that page to the person's `ev` file, and have the text written
+Confirm each lead against a page before acting on it. Then open the person's `$DIR/ev/<id>.json`, add that page to
+`sources` as `{"url": "...", "text": "<its text>"}`, take out any page about somebody else, and have the text written
 again as in step 4. When sources disagree on a birth year, leave it out. A catalogue record that mixes two people gets
 no description until it is split.
 
 **6. Read a sample** of at least 30, with each source page open, and check every fact against it.
 
 ```sh
-grep -rl '"status": "ok"' "$DIR/out" | sort -R | head -30 | while read -r f; do
+grep -rl '"status": *"ok"' "$DIR/out" | sort -R | head -30 | while read -r f; do
   jq -r '"\(.id)\n  \(.description)\n  \(.source_url)\n"' "$f"
 done
 ```
@@ -182,7 +183,22 @@ does not have those descriptions yet and would apply the same people again.
 Whoever makes a portrait has already found this person's page and confirmed who they are, which is most of the work.
 [scripts/people-descriptions/portrait-agent-prompt.md](scripts/people-descriptions/portrait-agent-prompt.md) is a prompt
 to give an agent that makes portraits, so that it writes the description at the same time, in the format step 7
-applies. Steps 5 to 8 still follow.
+applies. Give the agent the person's name and id (slug) as our record has them, some of their titles, and the folder
+to write to.
+
+Steps 5 to 8 still follow. They read a `$DIR` like the one above, so make one from the agent's files first:
+
+```sh
+DIR=~/people-descriptions/2027-01-portraits   # any new, empty directory
+TEXTS=~/portraits/descriptions                # where the agent wrote its <id>.json files
+mkdir -p "$DIR"
+cp -R "$TEXTS" "$DIR/out"
+go run ./cmd/metapersondesc list --all --out "$DIR/pages.json"
+python3 scripts/people-descriptions/context.py . "$DIR/pages.json" "$DIR/context.json"
+```
+
+There are no `ev` files here, so `write.py` cannot write a text again: where step 5 asks for that, correct the text and
+its `source_url` in `$DIR/out/<id>.json` yourself, or delete the file.
 
 ## Writing one by hand
 
