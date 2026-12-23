@@ -2,6 +2,7 @@ package model
 
 import (
 	"fmt"
+	"html"
 	"regexp"
 	"strings"
 	"unicode"
@@ -28,11 +29,15 @@ const (
 var (
 	// descriptionURL is a link in any form a browser or a reader would follow.
 	descriptionURL = regexp.MustCompile(`(?i)[a-z][a-z0-9+.-]*://|\bwww\.|\bmailto:`)
-	// descriptionMarkup is HTML (a tag, a character reference) or Markdown (a link,
-	// emphasis, a code span, a heading or list marker opening the text). Every reader
-	// shows the text as it stands, so any of it would show as its own characters. A
-	// lone asterisk or ampersand is ordinary text ("Lucas & Webb").
-	descriptionMarkup = regexp.MustCompile("[<>`]|&(?:[a-zA-Z][a-zA-Z0-9]*|#[0-9]+|#[xX][0-9a-fA-F]+);|\\]\\(|\\*\\*|__|^(?:#+|[*+-]) ")
+	// descriptionMarkup is an HTML tag or Markdown (a link, bold, a code span, a
+	// heading, quote or list marker opening the text). Every reader shows the text as
+	// it stands, so any of it would show as its own characters. Each pattern asks for
+	// the markup's shape and not for its character alone, because real titles and names
+	// hold those: "Jesus > Religion", "F**k No!", "Life Is _____.", "Michelle Rene`".
+	descriptionMarkup = regexp.MustCompile("<[a-zA-Z/!?]|`[^`]+`|\\]\\(|(?:^|[^\\pL\\pN*])\\*\\*[^\\s*]|(?:^|[^\\pL\\pN_])__[^\\s_]|^(?:#+|[*+>-]) ")
+	// characterReference has the shape of an HTML character reference. Only one HTML
+	// defines is markup: "a weekly Q&A; she" has the shape too.
+	characterReference = regexp.MustCompile(`&(?:[a-zA-Z][a-zA-Z0-9]*|#[0-9]+|#[xX][0-9a-fA-F]+);`)
 )
 
 // PersonDescriptionProblems reports what keeps text from being a person's
@@ -53,8 +58,21 @@ func PersonDescriptionProblems(text string) []string {
 	if m := descriptionURL.FindString(text); m != "" {
 		problems = append(problems, fmt.Sprintf("has a URL (%q); its source goes in sources", m))
 	}
-	if m := descriptionMarkup.FindString(text); m != "" {
+	if m := markupIn(text); m != "" {
 		problems = append(problems, fmt.Sprintf("has markup (%q); it is plain text", m))
 	}
 	return problems
+}
+
+// markupIn returns the first markup in text, "" when it has none.
+func markupIn(text string) string {
+	if m := descriptionMarkup.FindString(text); m != "" {
+		return strings.TrimSpace(m)
+	}
+	for _, m := range characterReference.FindAllString(text, -1) {
+		if html.UnescapeString(m) != m {
+			return m
+		}
+	}
+	return ""
 }
