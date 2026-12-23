@@ -9,7 +9,7 @@ import collections, json, os, re, subprocess, sys, threading, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from urllib.parse import quote, unquote, urljoin, urlparse
-UA='PeopleDescriptionsBot/1.0'; MAX=3000
+UA='PeopleDescriptionsBot/1.0'; MAX=3000; WIKI_PACE=2.5
 SKIP=('instagram.','facebook.','twitter.','//x.com','tiktok.','youtube.','amazon.','goodreads.','linkedin.','imdb.','wikimedia.org','wikipedia.org','wikidata.org')
 LOCK=collections.defaultdict(threading.Lock)
 def get(u, delay=.4, tries=2):
@@ -23,9 +23,15 @@ def get(u, delay=.4, tries=2):
         time.sleep(4*(n+1))
     return None
 def api(host,**q):
-    b=get(f'https://{host}/w/api.php?format=json&formatversion=2&maxlag=5&'+'&'.join(f'{k}={quote(str(v))}' for k,v in q.items()),.3,6)
-    if b is None: raise RuntimeError('wikimedia did not answer: '+host)
-    return json.loads(b)
+    """One Wikimedia call: a steady pace, and as long a wait as a 429 asks for."""
+    u=f'https://{host}/w/api.php?format=json&formatversion=2&maxlag=5&'+'&'.join(f'{k}={quote(str(v))}' for k,v in q.items())
+    for n in range(8):
+        time.sleep(WIKI_PACE)
+        r=subprocess.run(['curl','-sS','--compressed','--max-time','30','-A',UA,'-w','\n%{http_code} %header{retry-after}','--',u],capture_output=True,text=True)
+        body,_,st=r.stdout.rpartition('\n'); code,_,after=st.partition(' ')
+        if code=='200' and '"code":"maxlag"' not in body: return json.loads(body)
+        time.sleep(min(300,int(after) if after.strip().isdigit() else 15*(n+1)))
+    raise RuntimeError('wikimedia did not answer: '+host)
 def chunks(l,n): return [l[i:i+n] for i in range(0,len(l),n)]
 def intros(lang,titles):
     """{asked title: {url,text}} for each title with a real article."""
@@ -92,29 +98,46 @@ def main():
         try: return bool(json.load(open(f'{out}/{i}.json'))['sources'])
         except Exception: return False
     ids=[i for i in ids if i in pages and not have(i)]
-    src=collections.defaultdict(list); bad={}
-    want=collections.defaultdict(dict); LANG=('en','de','fr','es')
-    qid={pages[i]['q'][0]:i for i in ids if pages[i]['q']}
-    for i in ids:
-        for p in pages[i]['pages']:
-            m=re.match(r'https?://(en|de|fr|es)\.(?:m\.)?wikipedia\.org/wiki/([^#?]+)',p)
-            if m: want[m[1]][i]=unquote(m[2]).replace('_',' ')
-    for c in chunks([q for q,i in qid.items() if not any(i in w for w in want.values())],50):
-        for q,e in api('www.wikidata.org',action='wbgetentities',ids='|'.join(c),props='sitelinks',sitefilter='|'.join(l+'wiki' for l in LANG)).get('entities',{}).items():
-            s=e.get('sitelinks') or {}
-            for l in LANG:
-                if l+'wiki' in s and q in qid: want[l][qid[q]]=s[l+'wiki']['title']; break
-    for l,w in want.items():
-        got=intros(l,w.values())
-        for i,t in w.items():
-            if t in got: src[i].append(got[t])
-    with ThreadPoolExecutor(32) as ex:
-        for i,s,b in ex.map(lambda i: site(i,pages[i]),[i for i in ids if not src[i]]): src[i]+=s; bad[i]=b
-    rest=[i for i in ids if not src[i]]                      # last resort; the writer and checker judge identity
-    got=intros('en',[pages[i]['name'] for i in rest])
-    for i in rest:
-        if pages[i]['name'] in got: src[i].append(got[pages[i]['name']])
-    for i in ids:
-        json.dump({'id':i,'name':pages[i]['name'],'sources':src[i],'failed':bad.get(i,[])},open(f'{out}/{i}.json','w'),ensure_ascii=False)
-    print('people',len(ids),'with a source',sum(bool(src[i]) for i in ids))
+    LANG=('en','de','fr','es'); DONE=set()
+    def save(i,src,bad=()):
+        json.dump({'id':i,'name':pages[i]['name'],'sources':src,'failed':list(bad)},open(f'{out}/{i}.json','w'),ensure_ascii=False)
+        if src: DONE.add(i)
+    def wikimedia(ids):
+        """People with a Wikipedia page or a Wikidata id; returns those it found nothing for."""
+        want=collections.defaultdict(dict); q2i={}
+        for i in ids:
+            m=[m for p in pages[i]['pages'] if (m:=re.match(r'https?://(en|de|fr|es)\.(?:m\.)?wikipedia\.org/wiki/([^#?]+)',p))]
+            if m: want[m[0][1]][i]=unquote(m[0][2]).replace('_',' ')
+            elif pages[i]['q']: q2i[pages[i]['q'][0]]=i
+        for c in chunks(list(q2i),50):
+            for q,e in api('www.wikidata.org',action='wbgetentities',ids='|'.join(c),props='sitelinks',sitefilter='|'.join(l+'wiki' for l in LANG)).get('entities',{}).items():
+                s=e.get('sitelinks') or {}
+                for l in LANG:
+                    if l+'wiki' in s and q in q2i: want[l][q2i[q]]=s[l+'wiki']['title']; break
+        for l,w in want.items():
+            for c in chunks(list(w),20):
+                got=intros(l,[w[i] for i in c])
+                for i in c:
+                    if w[i] in got: save(i,[got[w[i]]])
+        return [i for i in ids if i not in DONE]
+    def sites(ids):
+        # one task per host's worth of people, so a big publisher never blocks the pool
+        g=collections.defaultdict(list)
+        for i in ids:
+            h=[urlparse(p).netloc for p in pages[i]['pages'] if p.startswith('http') and not any(s in p for s in SKIP)]
+            g[h[0] if h else ''].append(i)
+        def run(l):
+            for i in l: save(*site(i,pages[i]))
+        with ThreadPoolExecutor(40) as ex: list(ex.map(run,sorted(g.values(),key=len,reverse=True)))
+    hasw=lambda i: pages[i]['q'] or any('wikipedia.org' in p for p in pages[i]['pages'])
+    a=[i for i in ids if hasw(i)]; b=[i for i in ids if not hasw(i)]
+    with ThreadPoolExecutor(2) as ex:
+        w=ex.submit(wikimedia,a); s=ex.submit(sites,b); left=w.result(); s.result()
+    sites(left)
+    # Last resort: an English article with exactly this name. The writer and the checker judge identity.
+    for c in chunks([i for i in ids if i not in DONE],20):
+        got=intros('en',[pages[i]['name'] for i in c])
+        for i in c:
+            if pages[i]['name'] in got: save(i,[got[pages[i]['name']]])
+    print('people',len(ids),'with a source',len(DONE))
 if __name__=='__main__': main()

@@ -9,11 +9,12 @@ D,GUIDE,IDS=sys.argv[1:4]; WORKERS=int(sys.argv[4]) if len(sys.argv)>4 else 6
 MODEL=os.environ.get('DESC_MODEL','claude-sonnet-5-6'); N=15
 guide=open(GUIDE).read(); ctx=json.load(open(D+'/context.json')); ident={k:v.get('identity','') for k,v in json.load(open(D+'/pages.json')).items()}; os.makedirs(D+'/out',exist_ok=True)
 EMPTY=tempfile.mkdtemp()
+os.environ['DISABLE_PROMPT_CACHING']='1'  # no prompt repeats, and a cache write doubles the input's price
 def ask(prompt):
     r=subprocess.run(['claude','-p','--model',MODEL,'--tools','','--setting-sources','','--strict-mcp-config','--no-session-persistence','--output-format','json','--effort',os.environ.get('DESC_EFFORT','low'),'--system-prompt','You write and check short reference texts. Reply only in the format asked for.'],input=prompt,capture_output=True,text=True,cwd=EMPTY,timeout=600)
     j=json.loads(r.stdout)
     if j.get('is_error'): raise RuntimeError(str(j.get('result'))[:300])
-    t=j['result']; return json.loads(t[t.index('['):t.rindex(']')+1]), j.get('total_cost_usd',0)
+    t=j['result']; return json.JSONDecoder().raw_decode(t,re.search(r'\[\s*\{',t).start())[0], j.get('total_cost_usd',0)
 BAN=r"\b(best known|known for|currently|recently|upcoming|latest|now|nowadays|today|award-winning|best-?selling|acclaimed|beloved|renowned|celebrated|prolific|popular|captivating|talented|accomplished|versatile|notable|notably|leading|over \d+|more than \d+|lives in|resides)\b|—|https?:"
 def fold(x): return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',x).encode('ascii','ignore').decode().lower())
 def words(s): return re.findall(r"[\w']+",s.lower())
@@ -77,7 +78,9 @@ def batch(ids):
                 if not g: nxt[i]={'problems':['no answer']}; continue
                 d=(g.get('description') or '').strip()
                 if not d: best[i]={'id':i,'status':'none','reason':g.get('reason','')}; continue
-                g['description']=d; pr=mech(d,json.load(open(f'{D}/ev/{i}.json')),ctx[i])
+                ev=json.load(open(f'{D}/ev/{i}.json')); g['description']=d; pr=mech(d,ev,ctx[i])
+                urls=[x['url'] for x in ev['sources']]
+                if g.get('source_url') not in urls: g['source_url']=urls[0]   # only a page that was really read is ever cited
                 if pr: nxt[i]={'draft':d,'problems':pr}
                 else: chk.append(i)
             if chk:
