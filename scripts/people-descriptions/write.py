@@ -59,6 +59,7 @@ For each person list every problem of these kinds, or none:
 - the sources are about a different person from the one with these catalogue titles (`identity` is a researcher's note tying them together: accept it unless the sources contradict it)
 - a sentence with the wording and order of a source sentence (plain facts, titles and job names will naturally match: that is fine)
 - a pen name tied to another name when the sources do not show the person doing that openly, or a source page that is under a different name without saying both are the same person
+- a living person's city, county, state or region as where they live, work from or are based (only the country is allowed; where they studied or performed is fine)
 - private or sensitive facts the guide forbids, promotion, or a claim that will go out of date
 - the description does not say what the person does
 
