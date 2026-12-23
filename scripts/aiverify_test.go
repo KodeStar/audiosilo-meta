@@ -163,12 +163,14 @@ func originCaution(t *testing.T, system, lead string) (before, caution, after st
 // never founds one); the raw-diff prompts, which have no such sentence, are the
 // pins taken before the lane. All four were replaced when the consistency
 // guide said a narrator-less PREORDER is expected (internal/importer's
-// preorder.go: a preorder may be catalogued before its narrator is announced).
+// preorder.go: a preorder may be catalogued before its narrator is announced), and
+// again when the copyrighted-prose guide said a person's description is prose by
+// design (PEOPLE-DESCRIPTIONS.md).
 var originPromptSHA256 = []struct{ origin, format, sha256 string }{
-	{"contributor", "summary", "eb25340209f41e12534c0ab092141252d28b86084efd0cd9977a6954f2c704e4"},
-	{"contributor", "raw-diff", "c8f99654d727345cd66ff95aad7cec659cfc66b8a4e41ce6435481e42031ebd3"},
-	{"sync-bot", "summary", "4af8faecb8a97f671e2494ab8b052d08b62034fb33f0cb0a9ecba6f595f35318"},
-	{"sync-bot", "raw-diff", "fcefcc19908c580727a9350a23eca3ef92ab2722afe6dc9aff5c078aabc7772e"},
+	{"contributor", "summary", "838ab2a9e931c36ab7459a0a7ac3946e044a9c454d19c999cdd8b788081a4f33"},
+	{"contributor", "raw-diff", "09ff1c3f626cdce4a4489f873f10d43be43d1f23587f47439ff0ef1a3e4d1e1c"},
+	{"sync-bot", "summary", "691dd2b5b820f83e88881dca047f7d60b5a1c90866644d68b6d49cd31ad3e155"},
+	{"sync-bot", "raw-diff", "2c6b2ec5ad18afcae6b83f5a7a9ed8f3fbd7db91d6535515d5f44108900fbe61"},
 }
 
 // seriesNote splits a system prompt around the summary guide's note on a new
