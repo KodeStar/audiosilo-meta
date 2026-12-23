@@ -176,7 +176,8 @@ func pageIdentity(shellName, shellHTML, siteURL, revision string) string {
 // TestRendererVersionsTrackTheGoldens pins it to a digest of the HTML goldens,
 // so a golden change without a bump fails there.
 // 3: dateModified in the JSON-LD and Last-Modified on the page.
-const htmlRendererVersion = "3"
+// 4: a person's description in the fact sheet, the meta description and the JSON-LD.
+const htmlRendererVersion = "4"
 
 // stampedRevision is the commit a released binary was built from, set at link
 // time: the Dockerfile passes its REVISION build argument (image.yml: the tagged

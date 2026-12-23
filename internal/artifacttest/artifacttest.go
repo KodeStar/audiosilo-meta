@@ -147,7 +147,11 @@ func Altered(tb testing.TB, cat *model.Catalog, version int, stmts ...string) st
 func Fixture() *model.Catalog {
 	andy := &model.Person{ID: "andy-weir", Name: "Andy Weir", License: "CC0-1.0"}
 	porter := &model.Person{ID: "ray-porter", Name: "Ray Porter", License: "CC0-1.0"}
-	sando := &model.Person{ID: "brandon-sanderson", Name: "Brandon Sanderson", License: "CC0-1.0"}
+	// The one fixture person with a description, so the person page's golden shows it
+	// (Ray Porter's shows a page without one).
+	sando := &model.Person{ID: "brandon-sanderson", Name: "Brandon Sanderson", License: "CC0-1.0",
+		Description: "Brandon Sanderson (born 1975) is an American author of epic fantasy. He wrote The Way of Kings " +
+			"and Words of Radiance, the first books of The Stormlight Archive, and studied English at Brigham Young University."}
 	kramer := &model.Person{ID: "michael-kramer", Name: "Michael Kramer", License: "CC0-1.0"}
 	reading := &model.Person{ID: "kate-reading", Name: "Kate Reading", License: "CC0-1.0"}
 

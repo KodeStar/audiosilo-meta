@@ -118,9 +118,12 @@ type ldGraph struct {
 // node: everything else on the page (their credits) is already modeled as the
 // works' own pages.
 type ldPersonPage struct {
-	Context          string `json:"@context"`
-	Type             string `json:"@type"`
-	Name             string `json:"name"`
+	Context string `json:"@context"`
+	Type    string `json:"@type"`
+	Name    string `json:"name"`
+	// Description is the record's own description, whole (the meta tag's is cut to
+	// its budget), and omitted without one, as ldBook's is.
+	Description      string `json:"description,omitempty"`
 	URL              string `json:"url"`
 	MainEntityOfPage string `json:"mainEntityOfPage"`
 }
@@ -266,7 +269,7 @@ func workJSONLD(d *query.WorkDetail, siteURL, canonical, modified string) []byte
 
 func personJSONLD(d *query.PersonDetail, canonical string) []byte {
 	return mustMarshalLD(ldPersonPage{
-		Context: ldContext, Type: "Person", Name: d.Name,
+		Context: ldContext, Type: "Person", Name: d.Name, Description: d.Description,
 		URL: canonical, MainEntityOfPage: canonical,
 	})
 }
