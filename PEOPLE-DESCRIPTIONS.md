@@ -85,7 +85,7 @@ Each person in `pages.json` has a `name`, `q` (Wikidata ids, filled in when the 
 `pages` (URLs) and `identity`. Add what you already know: the page that tied the portrait to this
 person goes in `pages`, and how it does so goes in `identity` ("her own site; lists the audiobooks she
 narrated"). Anyone whose id and pages give no text is looked up on Wikipedia by name alone, which finds
-fewer people and more namesakes.
+fewer people and more namesakes. Running `list` again replaces the file, and what you added with it.
 
 **2. Gather** the text of those pages, then each person's roles and titles from the catalogue. Both can be
 run again; the first one skips people it already has a source for.
@@ -124,7 +124,8 @@ file, or delete the file to leave that person out.
 **5. Apply**, about 100 people at a time so each pull request can be read. Look at the dry run first.
 
 ```sh
-git switch -c people-descriptions-2027-01 origin/main
+git fetch origin
+git switch -c people-descriptions-2027-01-1 origin/main   # a new name for each batch: -2, -3 and so on
 go run ./cmd/metapersondesc apply --from "$DIR/out" --limit-people 100 --dry-run
 go run ./cmd/metapersondesc apply --from "$DIR/out" --limit-people 100
 ```
@@ -140,7 +141,7 @@ go run ./cmd/metafmt --check --profile core
 go run ./cmd/metacheck --profile core
 git add data/people
 git commit -m "Describe 100 people"
-git push -u origin people-descriptions-2027-01
+git push -u origin HEAD
 gh pr create --fill
 ```
 
