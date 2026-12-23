@@ -22,6 +22,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -132,7 +133,8 @@ type Summary struct {
 	Files []string
 }
 
-// Apply applies every file of opts.From, in file-name order.
+// Apply applies every file of opts.From, in file-name order, those of retired slugs
+// last: a survivor's own text names it as its record does.
 func Apply(opts Options) (Summary, error) {
 	drafts, err := readDrafts(opts.From)
 	if err != nil {
@@ -146,15 +148,25 @@ func Apply(opts Options) (Summary, error) {
 	if err != nil {
 		return Summary{}, err
 	}
+	slices.SortStableFunc(drafts, func(a, b draft) int {
+		retired := func(d draft) int {
+			if reds.Live(model.RedirectPeople, d.ID) != d.ID {
+				return 1
+			}
+			return 0
+		}
+		return retired(a) - retired(b)
+	})
 	date := opts.Date
 	if date == "" {
 		date = time.Now().UTC().Format(time.DateOnly)
 	}
 
 	var sum Summary
-	// applied holds the live ids this run has set: a retired slug and its survivor
-	// can both have a file, and the second must not replace the first.
-	applied := map[string]bool{}
+	// settled holds the live ids this run has decided the text of: a retired slug and
+	// its survivor can both have a file, and the second must not replace the first,
+	// neither in the run that applies it nor in a later one that finds it in place.
+	settled := map[string]bool{}
 	for _, d := range drafts {
 		skip := func(reason string, args ...any) {
 			sum.Skipped = append(sum.Skipped, Skip{ID: d.ID, Reason: fmt.Sprintf(reason, args...)})
@@ -189,12 +201,13 @@ func Apply(opts Options) (Summary, error) {
 			}
 			continue
 		}
-		if applied[id] {
+		if settled[id] {
 			skip("another file of this run described %q", id)
 			continue
 		}
 		held := entry.Str("description")
 		if held != "" && (!opts.Replace || held == d.Description) {
+			settled[id] = opts.Replace
 			sum.Held++
 			continue
 		}
@@ -208,7 +221,7 @@ func Apply(opts Options) (Summary, error) {
 		if err := rawentry.Save(store, pack.FamilyPeople, id, entry); err != nil {
 			return Summary{}, err
 		}
-		applied[id] = true
+		settled[id] = true
 		sum.Changed = append(sum.Changed, id)
 		if held != "" {
 			sum.Replaced++

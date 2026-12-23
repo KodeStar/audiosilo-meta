@@ -196,15 +196,27 @@ func TestApplyKeepsAnExistingDescriptionUnlessReplacing(t *testing.T) {
 
 func TestApplyResolvesARedirect(t *testing.T) {
 	data := seed(t)
-	// Both the retired slug and its survivor have a text. The first in file order is
-	// applied; the other must not overwrite it, even under Replace.
-	from := outDir(t, ok("terry-pratchet", pratchett), ok("terry-pratchett", "Terry Pratchett was an English author of fantasy."))
+	retired := ok("terry-pratchet", "Terry Pratchet was an English author of fantasy.")
+	// Alone, the retired slug's text goes to the survivor.
+	if sum := apply(t, data, outDir(t, retired), Options{DryRun: true}); !slices.Equal(sum.Changed, []string{"terry-pratchett"}) {
+		t.Errorf("the retired slug alone = %+v", sum)
+	}
+	// With a text of its own, the survivor takes that one, though its file sorts
+	// second; the other must not overwrite it, even under Replace.
+	from := outDir(t, retired, ok("terry-pratchett", pratchett))
 	sum := apply(t, data, from, Options{Replace: true})
-	if !slices.Equal(sum.Changed, []string{"terry-pratchett"}) || len(sum.Skipped) != 1 || sum.Skipped[0].ID != "terry-pratchett" {
+	if !slices.Equal(sum.Changed, []string{"terry-pratchett"}) || len(sum.Skipped) != 1 || sum.Skipped[0].ID != "terry-pratchet" {
 		t.Errorf("summary = %+v", sum)
 	}
 	if got := readPerson(t, data, "terry-pratchett").Description; got != pratchett {
 		t.Errorf("description = %q", got)
+	}
+	// Nor in a second run, which finds the first text already in place.
+	if sum := apply(t, data, from, Options{Replace: true}); len(sum.Changed) != 0 || sum.Held != 1 || len(sum.Skipped) != 1 {
+		t.Errorf("a second run = %+v", sum)
+	}
+	if sum := apply(t, data, from, Options{}); len(sum.Changed) != 0 || sum.Held != 2 {
+		t.Errorf("a second run without --replace = %+v", sum)
 	}
 	if testpack.Exists(t, data, "people/te/terry-pratchet.json") {
 		t.Error("the retired slug came back as a record")
