@@ -2,7 +2,8 @@
 
 usage: known.py DIR
 Reads DIR/out and DIR/context.json, writes DIR/known.json [{id, kind, note}] and prints it. It calls `claude`. Its notes
-are leads from a model's memory: confirm each against a source before a text is changed.
+are leads from a model's memory: confirm each against a source before a text is changed. When some people could not be
+checked it lists them as LOST and exits 1: run it again.
 """
 import json,glob,sys,subprocess,os,tempfile,re,collections
 from concurrent.futures import ThreadPoolExecutor
@@ -16,14 +17,17 @@ Reply with only a JSON array of the problems, [] when there are none: {"id","kin
 
 """
 def run(c):
-    it=[{'id':b['id'],'text':b['description'],'titles':(ctx[b['id']]['authored'] or ctx[b['id']]['narrated'])[:3]} for b in c]
+    it=[{'id':b['id'],'text':b['description'],'titles':((x:=ctx.get(b['id'],{})).get('authored') or x.get('narrated') or [])[:3]} for b in c]
     for _ in range(3):
         try:
             r=subprocess.run(['claude','-p','--model','claude-opus-5-6','--tools','','--setting-sources','','--strict-mcp-config','--no-session-persistence','--output-format','json','--system-prompt','You are a careful fact checker. Reply only in the format asked for.'],input=P+json.dumps(it,ensure_ascii=False),capture_output=True,text=True,cwd=T,timeout=600)
-            j=json.loads(r.stdout);t=j['result'];return json.JSONDecoder().raw_decode(t,t.index('['))[0],j['total_cost_usd']
+            j=json.loads(r.stdout or 'null') or {'is_error':1,'result':r.stderr};t=j['result']
+            if j.get('is_error'): raise RuntimeError(t)
+            return [{'id':x['id'],'kind':x['kind'],'note':x.get('note','')} for x in json.JSONDecoder().raw_decode(t,re.search(r'\[\s*[\]{]',t).start())[0]],j.get('total_cost_usd',0),0
         except Exception as e: err=str(e)[:200]
-    print('LOST',c[0]['id'],err,flush=True);return [],0
+    print('LOST',*(b['id'] for b in c),'|',err,flush=True);return [],0,len(c)
 with ThreadPoolExecutor(8) as ex: Z=list(ex.map(run,[ok[k:k+60] for k in range(0,len(ok),60)]))
-A=[x for r,_ in Z for x in r];json.dump(A,open(D+'/known.json','w'),ensure_ascii=False,indent=1)
-print(len(ok),collections.Counter(x['kind'] for x in A),'cost',round(sum(c for _,c in Z),2))
+A=[x for r,_,_ in Z for x in r];lost=sum(n for _,_,n in Z);json.dump(A,open(D+'/known.json','w'),ensure_ascii=False,indent=1)
+print('checked',len(ok)-lost,'of',len(ok),collections.Counter(x['kind'] for x in A),'cost',round(sum(c for _,c,_ in Z),2))
 for x in A: print(x['kind'],x['id'],'|',x['note'])
+if lost: sys.exit(f'{lost} people were not checked: run known.py again')
