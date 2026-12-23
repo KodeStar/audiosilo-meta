@@ -33,7 +33,8 @@ Good:
   tense and give both life years, or neither when you cannot find both.
 - **Your own words.** Never copy or lightly reword a sentence: no seven words in a row from the page.
 - **Nothing that goes out of date:** no "best known for", "currently", "now", "recently", "upcoming", "latest", where
-  they live now, ages, or counts such as "over 200 titles". "British" or "based in the UK" is fine.
+  they live now, ages, or counts such as "over 200 titles". Name the
+  country and nothing closer: "British" or "based in the UK", never "based in Leeds" or "Texas-based".
 - **No promotion:** no "bestselling", "award-winning", "acclaimed", "beloved", "renowned", "talented", "versatile".
 - **Living people's privacy:** a birth year only (never the full date), and only from Wikipedia, Wikidata or their own
   site. Nothing about health, religion, politics, sexuality, ethnicity, family, relationships, money, legal

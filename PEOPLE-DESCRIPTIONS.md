@@ -15,7 +15,7 @@ Two sentences, three at most. **25 to 50 words, and never more than 350 characte
 
 | Part | What it says | Needed? |
 |---|---|---|
-| **1. Who** | Name, birth year or life years, nationality or where they are based, and what they do | Always the name and what they do; the rest when the source states it |
+| **1. Who** | Name, birth year or life years, nationality or the country they are based in, and what they do | Always the name and what they do; the rest when the source states it |
 | **2. Work** | What they write or narrate: the genre, and one or two named books or series | Always for an author; for a narrator, the kind of books or a named title when the source gives one |
 | **3. One more fact** | The single most useful lasting fact: another career, training, a named award with its year, or a pen name they use openly | Only when there is a good one |
 
@@ -41,7 +41,7 @@ go out of date.
 | "currently", "now", "recently", "upcoming", "latest" | Out of date within months | Leave it out, or give the year |
 | "has narrated over 200 audiobooks" | The number grows, and the page shows the books | "narrates crime and history" |
 | Age, "for 20 years" | Changes every year | The year: "since 2005" |
-| "lives in Leeds with two cats" | Changes, and is private | Leave it out; "British" or "based in the UK" is enough |
+| "lives in Leeds with two cats", "a Texas-based narrator" | Changes, and is private | The country and nothing closer: "British", "based in the UK", "a US-based narrator" |
 | "bestselling", "award-winning", "acclaimed", "beloved" | Promotion, not fact | Name the award and year, or leave it out |
 
 ## Rules
@@ -54,7 +54,7 @@ go out of date.
    reword a sentence from a publisher, retailer, agency, Wikipedia or the person's own site.
 4. **Living people's privacy.** Give a birth *year* only, and only when Wikipedia, Wikidata or the person's
    own site states it. Never write about health, religion, politics, sexuality, ethnicity, family,
-   relationships, money, legal trouble or home town, unless it is the subject of their books.
+   relationships, money, legal trouble, home town, or the city, state or region they live in, unless it is the subject of their books.
 5. **Pen names.** Link a pen name to another name only when the person does so publicly themselves. That
    includes the source: do not cite a page under the other name unless the page itself says both.
    Their own site or profile, their publisher or Wikipedia counts; a third-party page or your own deduction
