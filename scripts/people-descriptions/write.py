@@ -1,7 +1,7 @@
 """Write and check descriptions from gathered source text.
 
 usage: write.py DIR GUIDE ids-file [workers]
-DIR holds ev/<id>.json and context.json; results go to DIR/out/<id>.json. Rerunnable: a done id is skipped.
+DIR holds pages.json, context.json and ev/<id>.json; results go to DIR/out/<id>.json. Rerunnable: a done id is skipped.
 """
 import json,os,re,subprocess,sys,tempfile,unicodedata
 from concurrent.futures import ThreadPoolExecutor

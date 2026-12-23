@@ -1,7 +1,7 @@
 """Gather each person's source text: the pages already tied to them, as plain text.
 
 usage: evidence.py pages.json OUTDIR [ids-file]
-pages.json: {id: {name, q: [wikidata ids], pages: [urls]}}.
+pages.json is what `metapersondesc list` writes, with pages added.
 Writes OUTDIR/<id>.json: {id, name, sources:[{url, text}], failed:[urls]}. Rerunnable: a person with a
 source is skipped, one without is tried again. Pages are data: only their text is kept.
 """
@@ -12,6 +12,8 @@ from urllib.parse import quote, unquote, urljoin, urlparse
 UA='PeopleDescriptionsBot/1.0'; MAX=3000; WIKI_PACE=2.5
 SKIP=('instagram.','facebook.','twitter.','//x.com','tiktok.','youtube.','amazon.','goodreads.','linkedin.','imdb.','wikimedia.org','wikipedia.org','wikidata.org')
 LOCK=collections.defaultdict(threading.Lock)
+LANG=('en','de','fr','es')
+def fetchable(p): return p.startswith('http') and not any(s in p for s in SKIP)
 def get(u, delay=.4, tries=2):
     for n in range(tries):
         with LOCK[urlparse(u).netloc]:                       # one request at a time per host
@@ -20,7 +22,7 @@ def get(u, delay=.4, tries=2):
         body,_,code=r.stdout.decode('utf-8','replace').rpartition('\n')
         if r.returncode==0 and code=='200': return body
         if code not in('429','503','000'): return None
-        time.sleep(4*(n+1))
+        if n+1<tries: time.sleep(4*(n+1))
     return None
 def api(host,**q):
     """One Wikimedia call: a steady pace, and as long a wait as a 429 asks for."""
@@ -76,8 +78,8 @@ def text(h,name,own):
 def site(i,d):
     src=[];bad=[]
     for p in d['pages'][:4]:
-        if len(src)>=2 or not p.startswith('http') or any(s in p for s in SKIP): continue
-        host=urlparse(p).netloc; own=len(fold(d['name'].split()[-1]))>2 and fold(d['name'].split()[-1]) in fold(host)
+        if len(src)>=2 or not fetchable(p): continue
+        host=urlparse(p).netloc; last=fold(d['name'].split()[-1]); own=len(last)>2 and last in fold(host)
         h=get(p)
         if h is None: bad.append(p); continue
         t,links=text(h,d['name'],own); u=p
@@ -98,7 +100,7 @@ def main():
         try: return bool(json.load(open(f'{out}/{i}.json'))['sources'])
         except Exception: return False
     ids=[i for i in ids if i in pages and not have(i)]
-    LANG=('en','de','fr','es'); DONE=set()
+    DONE=set()
     def save(i,src,bad=()):
         json.dump({'id':i,'name':pages[i]['name'],'sources':src,'failed':list(bad)},open(f'{out}/{i}.json','w'),ensure_ascii=False)
         if src: DONE.add(i)
@@ -106,7 +108,7 @@ def main():
         """People with a Wikipedia page or a Wikidata id; returns those it found nothing for."""
         want=collections.defaultdict(dict); q2i={}
         for i in ids:
-            m=[m for p in pages[i]['pages'] if (m:=re.match(r'https?://(en|de|fr|es)\.(?:m\.)?wikipedia\.org/wiki/([^#?]+)',p))]
+            m=[m for p in pages[i]['pages'] if (m:=re.match(r'https?://('+'|'.join(LANG)+r')\.(?:m\.)?wikipedia\.org/wiki/([^#?]+)',p))]
             if m: want[m[0][1]][i]=unquote(m[0][2]).replace('_',' ')
             elif pages[i]['q']: q2i[pages[i]['q'][0]]=i
         for c in chunks(list(q2i),50):
@@ -124,7 +126,7 @@ def main():
         # one task per host's worth of people, so a big publisher never blocks the pool
         g=collections.defaultdict(list)
         for i in ids:
-            h=[urlparse(p).netloc for p in pages[i]['pages'] if p.startswith('http') and not any(s in p for s in SKIP)]
+            h=[urlparse(p).netloc for p in pages[i]['pages'] if fetchable(p)]
             g[h[0] if h else ''].append(i)
         def run(l):
             for i in l: save(*site(i,pages[i]))

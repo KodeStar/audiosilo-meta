@@ -1,21 +1,35 @@
-"""usage: context.py DATA_ROOT pages.json OUT.json  - each person's roles and up to 8 catalogue titles."""
-import json,glob,sys,collections
-S,PG,O=sys.argv[1:4]; P=json.load(open(PG))
-A=collections.defaultdict(dict);N=collections.defaultdict(dict);G=collections.defaultdict(collections.Counter)
-def walk(x):
-    if isinstance(x,dict):
-        if 'title' in x and 'authors' in x: yield x
-        else:
-            for v in x.values(): yield from walk(v)
-    elif isinstance(x,list):
-        for v in x: yield from walk(v)
-for f in glob.glob(S+'/data/works/**/*.json',recursive=True):
-    for w in walk(json.load(open(f))):
-        rs=w.get('recordings') or {}; rs=list(rs.values()) if isinstance(rs,dict) else rs
+"""Each person's roles and up to 8 catalogue titles, for the writer to check it has the right person.
+
+usage: context.py REPO_ROOT pages.json OUT.json
+"""
+import collections, glob, json, sys
+root,pages_path,out_path=sys.argv[1:4]
+people=json.load(open(pages_path))
+authored=collections.defaultdict(dict)                       # id -> {title: number of recordings}
+narrated=collections.defaultdict(dict)
+genres=collections.defaultdict(collections.Counter)
+def works(x):
+    """Every work record inside a pack, however deep."""
+    if not isinstance(x,dict): return
+    if 'title' in x and 'authors' in x: yield x
+    else:
+        for v in x.values(): yield from works(v)
+for f in glob.glob(root+'/data/works/**/*.json',recursive=True):
+    for w in works(json.load(open(f))):
+        recordings=(w.get('recordings') or {}).values()
         for a in w['authors']:
-            if a in P: A[a][w['title']]=len(rs); G[a].update(w.get('genres') or [])
-        for r in rs:
+            if a in people:
+                authored[a][w['title']]=len(recordings)
+                genres[a].update(w.get('genres') or [])
+        for r in recordings:
             for n in r.get('narrators') or []:
-                if n in P: N[n][w['title']]=1; G[n].update(w.get('genres') or [])
-def top(d): return [t for t,_ in sorted(d.items(),key=lambda k:(-k[1],k[0]))[:8]]
-json.dump({i:{'name':P[i]['name'],'authored':top(A[i]),'narrated':top(N[i]),'authored_total':len(A[i]),'narrated_total':len(N[i]),'genres':[g for g,_ in G[i].most_common(5)]} for i in P},open(O,'w'),ensure_ascii=False)
+                if n in people:
+                    narrated[n][w['title']]=1
+                    genres[n].update(w.get('genres') or [])
+def top(titles): return [t for t,_ in sorted(titles.items(),key=lambda k:(-k[1],k[0]))[:8]]
+json.dump({i:{
+    'name':p['name'],
+    'authored':top(authored[i]),'narrated':top(narrated[i]),
+    'authored_total':len(authored[i]),'narrated_total':len(narrated[i]),
+    'genres':[g for g,_ in genres[i].most_common(5)],
+} for i,p in people.items()},open(out_path,'w'),ensure_ascii=False)
