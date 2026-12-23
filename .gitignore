@@ -9,6 +9,9 @@ meta.sqlite.gz.sha256
 *.out
 /coverage.*
 
+# Python
+__pycache__/
+
 # OS junk
 .DS_Store
 Thumbs.db
