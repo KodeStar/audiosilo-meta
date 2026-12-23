@@ -27,8 +27,10 @@ const (
 )
 
 var (
-	// descriptionURL is a link in any form a browser or a reader would follow.
-	descriptionURL = regexp.MustCompile(`(?i)[a-z][a-z0-9+.-]*://|\bwww\.|\bmailto:`)
+	// descriptionURL is a link: a scheme, or a host spelled as an address ("www.", or
+	// with a path after it). A bare host name is ordinary text (a company is called
+	// "Example.com").
+	descriptionURL = regexp.MustCompile(`(?i)[a-z][a-z0-9+.-]*://|\bwww\.|\bmailto:|\b(?:[a-z0-9-]+\.)+[a-z]{2,}/\S+`)
 	// descriptionMarkup is an HTML tag or Markdown (a link, bold, a code span, a
 	// heading, quote or list marker opening the text). Every reader shows the text as
 	// it stands, so any of it would show as its own characters. Each pattern asks for
@@ -55,6 +57,11 @@ func PersonDescriptionProblems(text string) []string {
 	if strings.ContainsFunc(text, func(r rune) bool { return unicode.IsControl(r) || r == '\u2028' || r == '\u2029' }) {
 		problems = append(problems, "has a line break or another control character; it is one line")
 	}
+	// Bidirectional overrides make the text read differently from what is stored, and
+	// U+FFFD is what a page decoded in the wrong encoding leaves behind.
+	if strings.ContainsFunc(text, func(r rune) bool { return IsBidiControl(r) || r == unicode.ReplacementChar }) {
+		problems = append(problems, "has a bidirectional override or an undecodable character")
+	}
 	if m := descriptionURL.FindString(text); m != "" {
 		problems = append(problems, fmt.Sprintf("has a URL (%q); its source goes in sources", m))
 	}
@@ -75,4 +82,12 @@ func markupIn(text string) string {
 		}
 	}
 	return ""
+}
+
+// IsBidiControl reports the bidirectional embedding, override and isolate
+// controls (U+202A-U+202E, U+2066-U+2069): they reorder how a value displays, so
+// the text a reviewer reads is not the text written. Other format characters (ZWJ,
+// ZWNJ, the direction marks) are legitimate in scripts and emoji and stay allowed.
+func IsBidiControl(r rune) bool {
+	return (r >= 0x202A && r <= 0x202E) || (r >= 0x2066 && r <= 0x2069)
 }

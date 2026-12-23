@@ -450,9 +450,6 @@ func TestBatchDecodesCharacterReferences(t *testing.T) {
 // TestBatchBidiControls: a bidirectional override in the evidence refuses the
 // batch, while ZWJ and ZWNJ (legitimate in scripts and emoji) pass.
 func TestBatchBidiControls(t *testing.T) {
-	if !isBidiControl('\u202e') || !isBidiControl('\u2066') || isBidiControl('\u200d') || isBidiControl('\u200c') {
-		t.Fatal("isBidiControl draws the wrong line")
-	}
 	dir := seedTree(t)
 	body := batchBody(batchWork, changesJSON(change(batchWork, "title", "", "Fine")), "Audible \u202elisting", true)
 	if res := Process(Options{DataDir: dir, Template: "correction-batch", Body: body, Date: "2026-10-19"}); res.Status != StatusInvalid || !anyContains(res.Messages, "bidirectional override") {

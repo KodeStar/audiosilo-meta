@@ -17,7 +17,9 @@ func TestPersonDescriptionProblems(t *testing.T) {
 		"a sign in a title":            {"Jefferson Bethke wrote Jesus > Religion, and others wrote 3 < 4 and Chapter <3.", nil},
 		"a backtick in a name":         {"Michelle Rene` is an American narrator of romance.", nil},
 		"an ampersand, a semicolon":    {ok + " She ran a Q&A; it was about D&D; both ended.", nil},
+		"a host as a company":          {ok + " She founded Example.com and wrote Yes/No.", nil},
 		"names in other scripts":       {"村上春樹 (Haruki Murakami), Лев Толстой, نجيب محفوظ and ฮารูกิ wrote novels.", nil},
+		"joiners in a name":            {"Mi\u200cr\u200dror Example\u200e is a British author of crime fiction.", nil},
 		"at the floor":                 {strings.Repeat("é", PersonDescriptionMin), nil},
 		"under the floor":              {strings.Repeat("é", PersonDescriptionMin-1), []string{"is 29 characters long"}},
 		"at the cap, counted in runes": {strings.Repeat("é", PersonDescriptionMax), nil},
@@ -28,6 +30,9 @@ func TestPersonDescriptionProblems(t *testing.T) {
 		"line break":                   {ok + "\nMore.", []string{"line break"}},
 		"tab":                          {"Ann\t" + ok, []string{"line break"}},
 		"line separator":               {ok + "\u2028More.", []string{"line break"}},
+		"bidirectional override":       {"Ann Example \u202ewrote\u202c crime fiction and history.", []string{"bidirectional override"}},
+		"undecodable character":        {ok + " She wrote S\ufffdo Paulo.", []string{"undecodable"}},
+		"host and path":                {ok + " See example.co.uk/about.", []string{`has a URL ("example.co.uk/about.")`}},
 		"url":                          {ok + " See https://example.com.", []string{"has a URL"}},
 		"www":                          {ok + " See WWW.example.com.", []string{"has a URL"}},
 		"mailto":                       {ok + " mailto:a@example.com", []string{"has a URL"}},
@@ -57,5 +62,13 @@ func TestPersonDescriptionProblems(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestIsBidiControl(t *testing.T) {
+	for r, want := range map[rune]bool{'\u202a': true, '\u202e': true, '\u2066': true, '\u2069': true, '\u200c': false, '\u200d': false, '\u200e': false, 'a': false} {
+		if got := IsBidiControl(r); got != want {
+			t.Errorf("IsBidiControl(%U) = %v, want %v", r, got, want)
+		}
 	}
 }
