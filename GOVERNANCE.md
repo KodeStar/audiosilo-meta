@@ -621,6 +621,13 @@ the Dependabot updates below, it never merges anything touching `schema/`,
 written review from it as a comment, and a maintainer decides. It never touches
 the series-completion bot's own pull request.
 
+By the maintainer's decision of 2026-12-23 the first backfill of people's
+descriptions (about 5,500, see [PEOPLE-DESCRIPTIONS.md](PEOPLE-DESCRIPTIONS.md))
+goes in outside the steward: draft pull requests of about a thousand people,
+merged once the required checks pass. Each text was checked against its source
+as it was written, and random samples were fact-checked separately. The
+exception is for that backfill alone; later batches keep to the bound above.
+
 **Dependabot updates.** By the maintainer's decision of 2026-10-04 the steward
 also merges Dependabot's pull requests in each repository its configuration
 names (`SYNC_STEWARD_DEPENDABOT_REPOS`, none by default), on a gate of their
