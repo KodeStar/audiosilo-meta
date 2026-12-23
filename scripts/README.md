@@ -4,6 +4,13 @@ Operator scripts for maintainer-run data operations. Nothing here runs in CI or
 in the served application - these are the steps a maintainer performs by hand,
 recorded so they are reproducible and reviewable.
 
+## people-descriptions - gather and write people's descriptions
+
+`evidence.py`, `context.py` and `write.py` are the steps between
+`metapersondesc list` and `metapersondesc apply`. The commands, in order, are in
+[PEOPLE-DESCRIPTIONS.md](../PEOPLE-DESCRIPTIONS.md). `write.py` calls `claude` and
+spends the allowance of whoever runs it.
+
 ## libex-export-rows.sql - dump to importable rows
 
 `libex-export-rows.sql` is the validated query that turns a libex
