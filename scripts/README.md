@@ -6,9 +6,10 @@ recorded so they are reproducible and reviewable.
 
 ## people-descriptions - gather and write people's descriptions
 
-`evidence.py`, `context.py` and `write.py` are the steps between
+`evidence.py`, `context.py`, `write.py`, `names.py`, `dates.py` and `known.py` are the steps between
 `metapersondesc list` and `metapersondesc apply`. [PEOPLE-DESCRIPTIONS.md](../PEOPLE-DESCRIPTIONS.md)
-has the commands in order. Read it first: `write.py` spends a Claude allowance.
+has the commands in order. Read it first: `write.py`, `names.py` and `known.py` spend a Claude allowance.
+`portrait-agent-prompt.md` is for an agent that writes the descriptions while it makes portraits.
 
 ## libex-export-rows.sql - dump to importable rows
 
