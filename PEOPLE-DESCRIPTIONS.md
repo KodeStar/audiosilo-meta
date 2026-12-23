@@ -62,7 +62,8 @@ go out of date.
 6. **Pronouns** as the source uses them. When it uses none, write the sentence without one or use "they".
 7. **Plain text**, in English, third person. No links, quotes, markup, line breaks or em dashes. The
    dash between two life years is an en dash.
-8. **Life years come in pairs.** For someone who has died, give both years, or neither when the source lacks one.
+8. **Check whether they have died.** Many author pages are never updated. If they have, write in the past tense and
+   give both life years, or neither when the source lacks one.
 9. **No spoilers** for any book named.
 10. **Name books by their usual English title**, or the original when there is no English edition.
 
@@ -125,7 +126,20 @@ To have a text written again, move its file out of `out/`, put
 `{"<id>": {"draft": "<the text>", "problems": ["do not mention the other name"]}}` in `$DIR/redo.json`, and run
 `write.py` again.
 
-**5. Read a sample** of at least 30, with each source page open, and check every fact against it.
+**5. Check for deaths and namesakes.** A text can match its source and still be wrong, because the page is old or
+is about somebody else of that name. `dates.py` compares life years with Wikidata; `known.py` asks for a second
+opinion.
+
+```sh
+python3 scripts/people-descriptions/dates.py "$DIR"
+python3 scripts/people-descriptions/known.py "$DIR"
+```
+
+Confirm each lead against a page before acting on it, add that page to the person's `ev` file, and have the text written
+again as in step 4. When sources disagree on a birth year, leave it out. A catalogue record that mixes two people gets
+no description until it is split.
+
+**6. Read a sample** of at least 30, with each source page open, and check every fact against it.
 
 ```sh
 grep -rl '"status": "ok"' "$DIR/out" | sort -R | head -30 | while read -r f; do
@@ -136,7 +150,7 @@ done
 One wrong fact or wrong person means reading the whole batch, not only fixing that one. Correct a text in its
 file, or delete the file to leave that person out.
 
-**6. Apply**, about 100 people at a time so each pull request can be read. Look at the dry run first.
+**7. Apply**, about 100 people at a time so each pull request can be read. Look at the dry run first.
 
 ```sh
 git fetch origin
@@ -149,7 +163,7 @@ It takes only `ok` results, for people who exist (a retired id goes to the recor
 adds the source page to the record's `sources`. A person who already has a description keeps it, unless you
 pass `--replace`. What it skips, it lists with the reason.
 
-**7. Open the pull request.**
+**8. Open the pull request.**
 
 ```sh
 go run ./cmd/metafmt --check --profile core
@@ -160,8 +174,15 @@ git push -u origin HEAD
 gh pr create --fill
 ```
 
-Repeat steps 6 and 7 for the next 100 once that pull request has merged. Started any earlier, the new branch
+Repeat steps 7 and 8 for the next 100 once that pull request has merged. Started any earlier, the new branch
 does not have those descriptions yet and would apply the same people again.
+
+## Writing them along with the portraits
+
+Whoever makes a portrait has already found this person's page and confirmed who they are, which is most of the work.
+[scripts/people-descriptions/portrait-agent-prompt.md](scripts/people-descriptions/portrait-agent-prompt.md) is a prompt
+to give an agent that makes portraits, so that it writes the description at the same time, in the format step 7
+applies. Steps 5 to 8 still follow.
 
 ## Writing one by hand
 
