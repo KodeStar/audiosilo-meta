@@ -8,17 +8,11 @@
 //	metapersondesc apply --from out --dry-run                 # what applying a directory would change
 //	metapersondesc apply --from out --limit-people 100        # the next batch, about one pull request
 //
-// list writes the pages.json skeleton scripts/people-descriptions reads: a person's
-// id, name and (when the record states one) Wikidata id. apply reads the
-// <id>.json files those scripts write, sets the description of each person that has
-// none (--replace: also of one that has) and adds the page its facts came from to
-// the record's sources. It creates no record and is idempotent. The logic is in
-// internal/persondesc; this is flag wiring.
+// The logic is in internal/persondesc, whose package comment says what apply sets,
+// skips and keeps; this is flag wiring.
 package main
 
 import (
-	"bytes"
-	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -28,6 +22,7 @@ import (
 
 	"github.com/kodestar/audiosilo-meta/internal/atomicfile"
 	"github.com/kodestar/audiosilo-meta/internal/persondesc"
+	"github.com/kodestar/audiosilo-meta/pkg/canonical"
 	"github.com/kodestar/audiosilo-meta/pkg/pack"
 )
 
@@ -116,15 +111,13 @@ func runList(args []string, stdout io.Writer) int {
 		return failed(err)
 	}
 	// Indented, because a maintainer adds each person's pages to it by hand.
-	var list bytes.Buffer
-	enc := json.NewEncoder(&list)
-	enc.SetIndent("", "  ")
-	enc.SetEscapeHTML(false)
-	if err := enc.Encode(pages); err != nil {
+	list, err := canonical.Encode(pages, "")
+	if err != nil {
 		return failed(err)
 	}
+	list = append(list, '\n')
 	if *out == "" {
-		if _, err := list.WriteTo(stdout); err != nil {
+		if _, err := stdout.Write(list); err != nil {
 			return failed(err)
 		}
 		return 0
@@ -133,7 +126,7 @@ func runList(args []string, stdout io.Writer) int {
 	if err != nil {
 		return failed(err)
 	}
-	f.Write(list.Bytes())
+	f.Write(list)
 	if err := atomicfile.CommitInOrder(f); err != nil {
 		return failed(err)
 	}

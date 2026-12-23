@@ -224,11 +224,7 @@ pages:
 		} else {
 			p.entry.Set("portraits", p.now)
 		}
-		raw, err := p.entry.Raw()
-		if err != nil {
-			return Summary{}, start, fmt.Errorf("person %q: %w", id, err)
-		}
-		if err := store.Upsert(pack.FamilyPeople, id, raw); err != nil {
+		if err := rawentry.Save(store, pack.FamilyPeople, id, p.entry); err != nil {
 			return Summary{}, start, err
 		}
 	}
@@ -322,21 +318,13 @@ func (r *run) person(id string) (*person, error) {
 	if p, ok := r.people[id]; ok {
 		return p, nil
 	}
-	if !model.ValidSlug(id) {
+	entry, err := rawentry.Load(r.store, pack.FamilyPeople, id)
+	if err != nil {
+		return nil, err
+	}
+	if entry == nil {
 		r.people[id] = nil
 		return nil, nil
-	}
-	raw, ok, err := r.store.Get(pack.FamilyPeople, id)
-	if err != nil {
-		return nil, fmt.Errorf("read person %q: %w", id, err)
-	}
-	if !ok {
-		r.people[id] = nil
-		return nil, nil
-	}
-	entry, err := rawentry.Decode(raw)
-	if err != nil {
-		return nil, fmt.Errorf("person %q: %w", id, err)
 	}
 	p := &person{entry: entry}
 	if cur, ok := entry["portraits"]; ok {

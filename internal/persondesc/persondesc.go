@@ -22,7 +22,6 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"time"
 
@@ -82,7 +81,7 @@ func List(dataDir string, profile pack.Profile, all bool) (map[string]Page, erro
 const (
 	StatusOK     = "ok"
 	StatusNone   = "none"   // the sources do not say who this is
-	StatusFailed = "failed" // every draft broke a rule
+	StatusFailed = "failed" // no draft passed
 )
 
 // draft is one out/<id>.json. The other members write.py records (the reason, the
@@ -178,7 +177,7 @@ func Apply(opts Options) (Summary, error) {
 			continue
 		}
 		id := reds.Live(model.RedirectPeople, d.ID)
-		entry, err := person(store, id)
+		entry, err := rawentry.Load(store, pack.FamilyPeople, id)
 		if err != nil {
 			return Summary{}, err
 		}
@@ -206,11 +205,7 @@ func Apply(opts Options) (Summary, error) {
 
 		entry.Set("description", d.Description)
 		addSource(entry, model.Source{Type: model.SourceUser, Ref: d.SourceURL, ImportedAt: date})
-		raw, err := entry.Raw()
-		if err != nil {
-			return Summary{}, fmt.Errorf("person %q: %w", id, err)
-		}
-		if err := store.Upsert(pack.FamilyPeople, id, raw); err != nil {
+		if err := rawentry.Save(store, pack.FamilyPeople, id, entry); err != nil {
 			return Summary{}, err
 		}
 		applied[id] = true
@@ -264,35 +259,14 @@ func readDrafts(dir string) ([]draft, error) {
 	return drafts, nil
 }
 
-// person returns the record id's raw entry, or nil when no record holds the id.
-func person(store *pack.Store, id string) (rawentry.Obj, error) {
-	if !model.ValidSlug(id) {
-		return nil, nil
-	}
-	raw, ok, err := store.Get(pack.FamilyPeople, id)
-	if err != nil {
-		return nil, fmt.Errorf("read person %q: %w", id, err)
-	}
-	if !ok {
-		return nil, nil
-	}
-	entry, err := rawentry.Decode(raw)
-	if err != nil {
-		return nil, fmt.Errorf("person %q: %w", id, err)
-	}
-	return entry, nil
-}
-
 // addSource adds src to the record's sources unless one of its type already names
 // the same page: the page is what the source states, so a second day's visit to it
 // is not a second source (rawentry.UnionSources, which keeps both, is for importer
 // runs).
 func addSource(entry rawentry.Obj, src model.Source) {
-	sources := entry.Sources()
-	if slices.ContainsFunc(sources, func(s model.Source) bool { return s.Type == src.Type && s.Ref == src.Ref }) {
-		return
-	}
-	entry.Set("sources", append(sources, src))
+	entry.Set("sources", rawentry.Union(entry.Sources(), []model.Source{src}, func(s model.Source) string {
+		return s.Type + "\x00" + s.Ref
+	}))
 }
 
 // webPage reports whether ref is an absolute http(s) URL.

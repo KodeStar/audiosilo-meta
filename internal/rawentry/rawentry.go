@@ -35,6 +35,7 @@ import (
 	"sort"
 
 	"github.com/kodestar/audiosilo-meta/pkg/model"
+	"github.com/kodestar/audiosilo-meta/pkg/pack"
 )
 
 // Obj is a JSON object with its members left as raw bytes.
@@ -346,4 +347,34 @@ func FillAbsentRaw(dst, src Obj, key string) bool {
 	}
 	dst.SetRaw(key, src[key])
 	return true
+}
+
+// Load returns slug's entry in family, or nil when no record holds the slug (a string
+// that is no slug at all included).
+func Load(store *pack.Store, family pack.Family, slug string) (Obj, error) {
+	if !model.ValidSlug(slug) {
+		return nil, nil
+	}
+	raw, ok, err := store.Get(family, slug)
+	if err != nil {
+		return nil, fmt.Errorf("read %s entry %q: %w", family.Root(), slug, err)
+	}
+	if !ok {
+		return nil, nil
+	}
+	o, err := Decode(raw)
+	if err != nil {
+		return nil, fmt.Errorf("parse %s entry %q: %w", family.Root(), slug, err)
+	}
+	return o, nil
+}
+
+// Save queues o as slug's entry in family. Nothing reaches disk until the store is
+// flushed.
+func Save(store *pack.Store, family pack.Family, slug string, o Obj) error {
+	raw, err := o.Raw()
+	if err != nil {
+		return fmt.Errorf("render %s entry %q: %w", family.Root(), slug, err)
+	}
+	return store.Upsert(family, slug, raw)
 }
