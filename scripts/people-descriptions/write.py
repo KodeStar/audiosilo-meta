@@ -2,6 +2,7 @@
 
 usage: write.py DIR GUIDE ids-file [workers]
 DIR holds pages.json, context.json and ev/<id>.json; results go to DIR/out/<id>.json. Rerunnable: a done id is skipped.
+To have a text written again, delete its result and put {id: {draft, problems: [...]}} in DIR/redo.json.
 """
 import json,os,re,subprocess,sys,tempfile,unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -9,6 +10,7 @@ D,GUIDE,IDS=sys.argv[1:4]; WORKERS=int(sys.argv[4]) if len(sys.argv)>4 else 6
 MODEL=os.environ.get('DESC_MODEL','claude-sonnet-5-6'); N=15
 guide=open(GUIDE).read(); ctx=json.load(open(D+'/context.json')); ident={k:v.get('identity','') for k,v in json.load(open(D+'/pages.json')).items()}; os.makedirs(D+'/out',exist_ok=True)
 EMPTY=tempfile.mkdtemp()
+redo=json.load(open(D+'/redo.json')) if os.path.exists(D+'/redo.json') else {}  # {id: {draft, problems}}: a reviewer's notes on a text to write again
 os.environ['DISABLE_PROMPT_CACHING']='1'  # no prompt repeats, and a cache write doubles the input's price
 def ask(prompt):
     r=subprocess.run(['claude','-p','--model',MODEL,'--tools','','--setting-sources','','--strict-mcp-config','--no-session-persistence','--output-format','json','--effort',os.environ.get('DESC_EFFORT','low'),'--system-prompt','You write and check short reference texts. Reply only in the format asked for.'],input=prompt,capture_output=True,text=True,cwd=EMPTY,timeout=600)
@@ -24,6 +26,8 @@ def mech(d,ev,c):
     if '\n' in d: p.append('line break')
     if fold(ev['name']) and not fold(d).startswith(fold(ev['name'])): p.append('the first words must be the name exactly as given: '+ev['name'])
     if m:=re.search(BAN,d,re.I): p.append(f'do not use "{m[0]}"')
+    if re.search(r'\(born \d+\) was\b',d): p.append('one year for somebody who has died: give both life years, or neither when the sources lack one')
+    if m:=re.search(r'\b(openly|open pen name|th(?:is|e) (?:author|narrator|person|voice|source|catalogue)|this name)\b',d,re.I): p.append(f'do not write "{m[0]}": use the name, a pronoun, or rephrase')
     src=' '.join(s['text'] for s in ev['sources']); titles=' '.join(c['authored']+c['narrated'])
     for y in re.findall(r'\d{3,}',d):
         if y not in src+titles: p.append(f'{y} is not in the source')
@@ -67,7 +71,7 @@ Reply with only a JSON array, one object per person, in order: {"id","ok":true|f
 
 %s"""
 def batch(ids):
-    todo={i:None for i in ids}; cost=0; best={}
+    todo={i:redo.get(i) for i in ids}; cost=0; best={}
     for rnd in range(3):
         if not todo: break
         try:

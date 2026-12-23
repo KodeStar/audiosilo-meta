@@ -57,11 +57,14 @@ go out of date.
    relationships, money, legal trouble or home town, unless it is the subject of their books.
 5. **Pen names.** Link a pen name to another name only when the person does so publicly themselves. That
    includes the source: do not cite a page under the other name unless the page itself says both.
+   Their own site or profile, their publisher or Wikipedia counts; a third-party page or your own deduction
+   does not.
 6. **Pronouns** as the source uses them. When it uses none, write the sentence without one or use "they".
 7. **Plain text**, in English, third person. No links, quotes, markup, line breaks or em dashes. The
    dash between two life years is an en dash.
-8. **No spoilers** for any book named.
-9. **Name books by their usual English title**, or the original when there is no English edition.
+8. **Life years come in pairs.** For someone who has died, give both years, or neither when the source lacks one.
+9. **No spoilers** for any book named.
+10. **Name books by their usual English title**, or the original when there is no English edition.
 
 
 ## Adding descriptions for new people
@@ -110,7 +113,19 @@ Each draft is checked by a program and then by a second call that sees only the 
 `$DIR/out/<id>.json` with a `status`: `ok`, `none` (the sources do not say who this is) or `failed`
 (no draft passed). A person with a result is skipped on the next run, so delete the file to try again.
 
-**4. Read a sample** of at least 30, with each source page open, and check every fact against it.
+**4. Check the pen names.** This looks at every text that gives a second name for somebody and lists those whose
+sources do not show the link is openly public (rule 5). Have each one written again without the other name, or
+delete it.
+
+```sh
+python3 scripts/people-descriptions/names.py "$DIR"
+```
+
+To have a text written again, move its file out of `out/`, put
+`{"<id>": {"draft": "<the text>", "problems": ["do not mention the other name"]}}` in `$DIR/redo.json`, and run
+`write.py` again.
+
+**5. Read a sample** of at least 30, with each source page open, and check every fact against it.
 
 ```sh
 grep -rl '"status": "ok"' "$DIR/out" | sort -R | head -30 | while read -r f; do
@@ -121,7 +136,7 @@ done
 One wrong fact or wrong person means reading the whole batch, not only fixing that one. Correct a text in its
 file, or delete the file to leave that person out.
 
-**5. Apply**, about 100 people at a time so each pull request can be read. Look at the dry run first.
+**6. Apply**, about 100 people at a time so each pull request can be read. Look at the dry run first.
 
 ```sh
 git fetch origin
@@ -134,7 +149,7 @@ It takes only `ok` results, for people who exist (a retired id goes to the recor
 adds the source page to the record's `sources`. A person who already has a description keeps it, unless you
 pass `--replace`. What it skips, it lists with the reason.
 
-**6. Open the pull request.**
+**7. Open the pull request.**
 
 ```sh
 go run ./cmd/metafmt --check --profile core
@@ -145,7 +160,7 @@ git push -u origin HEAD
 gh pr create --fill
 ```
 
-Repeat steps 5 and 6 for the next 100 once that pull request has merged. Started any earlier, the new branch
+Repeat steps 6 and 7 for the next 100 once that pull request has merged. Started any earlier, the new branch
 does not have those descriptions yet and would apply the same people again.
 
 ## Writing one by hand
