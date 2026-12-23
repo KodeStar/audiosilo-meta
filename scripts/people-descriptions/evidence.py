@@ -85,8 +85,9 @@ def site(i,d):
         t,links=text(h,d['name'],own); u=p
         if own:                                              # their own site: its about page says more
             for l in links:
-                a=urljoin(p,l)
-                if urlparse(a).netloc==host and a!=p and re.search(r'/(about|bio|biography|meet|vita|ueber|uber|profil)[^/]*/?$',urlparse(a).path,re.I):
+                try: a=urljoin(p,l); to=urlparse(a)
+                except ValueError: continue                  # an href that is no URL ("http://[site]/")
+                if to.netloc==host and a!=p and re.search(r'/(about|bio|biography|meet|vita|ueber|uber|profil)[^/]*/?$',to.path,re.I):
                     if h2:=get(a):
                         t2,_=text(h2,d['name'],True)
                         if len(t2)>200: t,u=t2,a
