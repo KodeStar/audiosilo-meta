@@ -1998,6 +1998,168 @@
               "region": "us"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 13514,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 256952,
+              "start_ms": 13514,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 1534235,
+              "start_ms": 270466,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 2094858,
+              "start_ms": 1804701,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 467882,
+              "start_ms": 3899559,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 685267,
+              "start_ms": 4367441,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 1147159,
+              "start_ms": 5052708,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 998551,
+              "start_ms": 6199867,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 994836,
+              "start_ms": 7198418,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 1337469,
+              "start_ms": 8193254,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 472944,
+              "start_ms": 9530723,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 991631,
+              "start_ms": 10003667,
+              "title": "Chapter 11"
+            },
+            {
+              "length_ms": 1685815,
+              "start_ms": 10995298,
+              "title": "Chapter 12"
+            },
+            {
+              "length_ms": 1773447,
+              "start_ms": 12681113,
+              "title": "Chapter 13"
+            },
+            {
+              "length_ms": 1528616,
+              "start_ms": 14454560,
+              "title": "Chapter 14"
+            },
+            {
+              "length_ms": 908736,
+              "start_ms": 15983176,
+              "title": "Chapter 15"
+            },
+            {
+              "length_ms": 1501542,
+              "start_ms": 16891912,
+              "title": "Chapter 16"
+            },
+            {
+              "length_ms": 1189465,
+              "start_ms": 18393454,
+              "title": "Chapter 17"
+            },
+            {
+              "length_ms": 696831,
+              "start_ms": 19582919,
+              "title": "Chapter 18"
+            },
+            {
+              "length_ms": 604137,
+              "start_ms": 20279750,
+              "title": "Chapter 19"
+            },
+            {
+              "length_ms": 800949,
+              "start_ms": 20883887,
+              "title": "Chapter 20"
+            },
+            {
+              "length_ms": 2134332,
+              "start_ms": 21684836,
+              "title": "Chapter 21"
+            },
+            {
+              "length_ms": 1090920,
+              "start_ms": 23819168,
+              "title": "Chapter 22"
+            },
+            {
+              "length_ms": 984387,
+              "start_ms": 24910088,
+              "title": "Chapter 23"
+            },
+            {
+              "length_ms": 488362,
+              "start_ms": 25894475,
+              "title": "Chapter 24"
+            },
+            {
+              "length_ms": 381550,
+              "start_ms": 26382837,
+              "title": "Chapter 25"
+            },
+            {
+              "length_ms": 597542,
+              "start_ms": 26764387,
+              "title": "Chapter 26"
+            },
+            {
+              "length_ms": 1369141,
+              "start_ms": 27361929,
+              "title": "Chapter 27"
+            },
+            {
+              "length_ms": 892668,
+              "start_ms": 28731070,
+              "title": "Chapter 28"
+            },
+            {
+              "length_ms": 437139,
+              "start_ms": 29623738,
+              "title": "Chapter 29"
+            },
+            {
+              "length_ms": 301395,
+              "start_ms": 30060877,
+              "title": "Chapter 30"
+            },
+            {
+              "length_ms": 28746,
+              "start_ms": 30362272,
+              "title": "End Credits"
+            }
+          ],
           "cover_url": "https://m.media-amazon.com/images/I/91+R28KHI4L._SL2400_.jpg",
           "id": "andrea-parsneau-2018",
           "language": "en",
@@ -2012,6 +2174,11 @@
             {
               "imported_at": "2026-12-15",
               "ref": "https://api.audible.com/1.0/catalog/products/B07CQ5SSRM?response_groups=contributors,product_attrs,series,sku,media,product_extended_attrs&image_sizes=2400,1000,500",
+              "type": "audible-lookup"
+            },
+            {
+              "imported_at": "2026-12-23",
+              "ref": "B07CQ5SSRM",
               "type": "audible-lookup"
             }
           ],
