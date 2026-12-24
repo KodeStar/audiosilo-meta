@@ -53,7 +53,7 @@ RUN yarn build
 # Astro emits the static site to dist/.
 
 # ---- 2. build ----------------------------------------------------------------
-FROM golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS build
+FROM golang:1.26-alpine@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS build
 WORKDIR /src
 ENV CGO_ENABLED=0
 # Pure-Go deps (modernc sqlite) so no C toolchain is needed.
