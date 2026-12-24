@@ -105,8 +105,8 @@ func (r *Release) need(name string) (Asset, error) {
 // two are split, and the artifact download is policed by PROGRESS rather than
 // by total duration.
 const (
-	// metadataTimeout bounds the release-metadata request end to end. It is a
-	// small JSON document: a slow one is a broken one.
+	// metadataTimeout bounds the release-metadata request end to end. It is one
+	// page of JSON (under 1 MB, about 55 KB gzipped): a slow one is a broken one.
 	metadataTimeout = 30 * time.Second
 
 	// responseHeaderTimeout bounds the wait for response HEADERS on every
@@ -322,8 +322,8 @@ func (c *Client) setCommonHeaders(req *http.Request) {
 
 // releaseListPageSize is how many releases LatestData scans: GitHub's largest
 // page. It must hold a whole day of releases, code/image ones included, because
-// the newest can be listed last of its day (see LatestData). The repo cuts up to
-// about 40 a day; more than 100 in a day would need pagination.
+// the newest can be listed last of its day (see LatestData). The repo's busiest
+// day so far had 75 (2026-09-30); more than 100 in a day would need pagination.
 const releaseListPageSize = 100
 
 // apiAsset and apiRelease are the GitHub releases API's JSON, as much of it as
