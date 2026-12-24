@@ -22,6 +22,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -111,13 +112,13 @@ type Rel struct {
 	Assets     map[string][]byte
 }
 
-// GitHub is the fake. It serves the releases LIST endpoint (in the order given,
-// like GitHub's non-chronological list) with ETag/304 support, each release's
-// assets under /dl/<tag>/<name> with their sizes declared, and a /redirect route
-// a test aims at a hop target. It counts full (200) list responses, 304s and
-// per-asset downloads, and has the knobs the failure tests need: the list can go
-// down, an asset can 500, deliver in timed chunks (slow but healthy) or deliver
-// half and go quiet (a stalled transfer).
+// GitHub is the fake. It serves the releases LIST endpoint (one page, in the
+// order given, like GitHub's non-chronological list) with ETag/304 support, each
+// release's assets under /dl/<tag>/<name> with their sizes declared, and a
+// /redirect route a test aims at a hop target. It counts full (200) list
+// responses, 304s and per-asset downloads, and has the knobs the failure tests
+// need: the list can go down, an asset can 500, deliver in timed chunks (slow but
+// healthy) or deliver half and go quiet (a stalled transfer).
 type GitHub struct {
 	// URL is the fake's base URL - the API base a client is pointed at.
 	URL string
@@ -196,6 +197,12 @@ func (f *GitHub) serveList(w http.ResponseWriter, r *http.Request) {
 	}
 	f.lists++
 	f.mu.Unlock()
+	// GitHub's page rule: per_page, 30 when it is not given and 100 at most.
+	page := 30
+	if n, err := strconv.Atoi(r.URL.Query().Get("per_page")); err == nil && n > 0 {
+		page = min(n, 100)
+	}
+	list = list[:min(page, len(list))]
 	w.Header().Set("ETag", etag)
 	_ = json.NewEncoder(w).Encode(list)
 }

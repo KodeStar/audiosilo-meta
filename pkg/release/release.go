@@ -105,8 +105,8 @@ func (r *Release) need(name string) (Asset, error) {
 // two are split, and the artifact download is policed by PROGRESS rather than
 // by total duration.
 const (
-	// metadataTimeout bounds the release-metadata request end to end. It is a
-	// small JSON document: a slow one is a broken one.
+	// metadataTimeout bounds the release-metadata request end to end. It is one
+	// page of JSON (under 1 MB, about 55 KB gzipped): a slow one is a broken one.
 	metadataTimeout = 30 * time.Second
 
 	// responseHeaderTimeout bounds the wait for response HEADERS on every
@@ -320,18 +320,11 @@ func (c *Client) setCommonHeaders(req *http.Request) {
 
 // ---- finding the data release ------------------------------------------------
 
-// releaseListPageSize is how many recent releases LatestData scans for a data
-// release. The repo also cuts code/image releases (v*, no data assets) between
-// data releases, so a window of the list is searched and the newest by
-// published_at selected (the list order is not publish-chronological - see
-// LatestData).
-//
-// The window is a BOOT-SURVIVAL concern, not just a freshness one: a server
-// that holds no artifact yet finds nothing to load if enough code/image releases
-// ever pushed every data release out of these 15, and every retry scans the
-// same exhausted window. A wider window (or pagination) is the fix if the
-// cadence of code releases ever approaches this.
-const releaseListPageSize = 15
+// releaseListPageSize is how many releases LatestData scans: GitHub's largest
+// page. It must hold a whole day of releases, code/image ones included, because
+// the newest can be listed last of its day (see LatestData). The repo's busiest
+// day so far had 75 (2026-09-30); more than 100 in a day would need pagination.
+const releaseListPageSize = 100
 
 // apiAsset and apiRelease are the GitHub releases API's JSON, as much of it as
 // selection and download read.

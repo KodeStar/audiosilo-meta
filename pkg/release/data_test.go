@@ -3,6 +3,7 @@ package release
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -53,6 +54,28 @@ func TestLatestDataPicksTheNewestDataRelease(t *testing.T) {
 	}
 	if etag == "" {
 		t.Error("no ETag returned to store")
+	}
+}
+
+// TestLatestDataSeesAWholeBusyDay: the newest of a day's 75 releases (the
+// busiest day so far) is picked even when it is listed last (see
+// releaseListPageSize).
+func TestLatestDataSeesAWholeBusyDay(t *testing.T) {
+	newest := time.Date(2026, 12, 24, 23, 0, 0, 0, time.UTC)
+	data := map[string][]byte{DataAsset: []byte("gz")}
+	var rels []releasetest.Rel
+	for i := 74; i >= 0; i-- { // 00 is the newest and is listed last
+		rels = append(rels, releasetest.Rel{
+			Tag:       fmt.Sprintf("data-v2026.12.24-%02d-ccc", i),
+			Published: newest.Add(-time.Duration(i) * 15 * time.Minute), Assets: data,
+		})
+	}
+	rel, _, _, err := clientFor(releasetest.NewGitHub(t, rels...)).LatestData(context.Background(), "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rel.Tag != "data-v2026.12.24-00-ccc" {
+		t.Fatalf("picked %s, want the newest release, listed last", rel.Tag)
 	}
 }
 
