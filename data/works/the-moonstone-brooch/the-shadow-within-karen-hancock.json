@@ -2852,6 +2852,10 @@
             {
               "asin": "B0085ESQRW",
               "region": "us"
+            },
+            {
+              "asin": "B07D5HBWWP",
+              "region": "us"
             }
           ],
           "chapters": [
@@ -3118,14 +3122,19 @@
           "narrators": [
             "sarah-zimmerman"
           ],
-          "publisher": "Orbit",
+          "publisher": "Hachette Audio UK",
           "release_date": "2012-06-12",
-          "runtime_min": 1076,
+          "runtime_min": 1132,
           "sources": [
             {
               "imported_at": "2026-08-02",
               "ref": "B0085ESQRW",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-24",
+              "ref": "B07D5HBWWP",
+              "type": "audiosilo-books-import"
             }
           ],
           "work": "the-shadowed-sun"

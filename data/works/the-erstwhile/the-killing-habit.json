@@ -4669,6 +4669,10 @@
             {
               "asin": "B007ZEAEDC",
               "region": "us"
+            },
+            {
+              "asin": "B07D3CKJKT",
+              "region": "us"
             }
           ],
           "chapters": [
@@ -4925,14 +4929,19 @@
           "narrators": [
             "sarah-zimmerman"
           ],
-          "publisher": "Orbit",
+          "publisher": "Hachette Audio UK",
           "release_date": "2012-05-01",
-          "runtime_min": 758,
+          "runtime_min": 817,
           "sources": [
             {
               "imported_at": "2026-08-02",
               "ref": "B007ZEAEDC",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-24",
+              "ref": "B07D3CKJKT",
+              "type": "audiosilo-books-import"
             }
           ],
           "work": "the-killing-moon"

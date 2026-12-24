@@ -6053,6 +6053,10 @@
             {
               "asin": "B07DJZN2MK",
               "region": "uk"
+            },
+            {
+              "asin": "B07FTJ5XP2",
+              "region": "us"
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/617tvn8vqKL.jpg",
@@ -6062,9 +6066,9 @@
           "narrators": [
             "brene-brown"
           ],
-          "publisher": "Random House Audio",
+          "publisher": "Random House Audiobooks",
           "release_date": "2018-10-09",
-          "runtime_min": 490,
+          "runtime_min": 491,
           "sources": [
             {
               "imported_at": "2026-07-29",
@@ -6075,6 +6079,11 @@
               "imported_at": "2026-10-09",
               "ref": "B07DJZN2MK",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-24",
+              "ref": "B07FTJ5XP2",
+              "type": "audiosilo-books-import"
             }
           ],
           "work": "dare-to-lead"

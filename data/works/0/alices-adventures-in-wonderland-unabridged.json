@@ -11601,6 +11601,10 @@
             {
               "asin": "B0CLQFYQK8",
               "region": "us"
+            },
+            {
+              "asin": "B0CFYPDR86",
+              "region": "us"
             }
           ],
           "chapters": [
@@ -11802,19 +11806,27 @@
           ],
           "cover_url": "https://m.media-amazon.com/images/I/91QPDN+05OL.jpg",
           "id": "ben-allen-2024",
+          "isbn": [
+            "9781035013784"
+          ],
           "language": "en",
           "license": "CC0-1.0",
           "narrators": [
             "ben-allen"
           ],
-          "publisher": "Orbit",
+          "publisher": "Tor",
           "release_date": "2024-09-17",
-          "runtime_min": 836,
+          "runtime_min": 835,
           "sources": [
             {
               "imported_at": "2026-07-29",
               "ref": "B0CLQFYQK8",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-24",
+              "ref": "B0CFYPDR86",
+              "type": "audiosilo-books-import"
             }
           ],
           "work": "alien-clay"

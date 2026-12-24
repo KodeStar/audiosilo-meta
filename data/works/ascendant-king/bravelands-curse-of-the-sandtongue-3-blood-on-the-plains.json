@@ -3126,6 +3126,10 @@
             {
               "asin": "B079BB7379",
               "region": "uk"
+            },
+            {
+              "asin": "B075GZV4SN",
+              "region": "us"
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/81xn6fBtgiL.jpg",
@@ -3135,9 +3139,9 @@
           "narrators": [
             "brene-brown"
           ],
-          "publisher": "Random House Audio",
+          "publisher": "Random House Audiobooks",
           "release_date": "2017-09-12",
-          "runtime_min": 252,
+          "runtime_min": 253,
           "sources": [
             {
               "imported_at": "2026-07-29",
@@ -3148,6 +3152,11 @@
               "imported_at": "2026-10-09",
               "ref": "B079BB7379",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-24",
+              "ref": "B075GZV4SN",
+              "type": "audiosilo-books-import"
             }
           ],
           "work": "braving-the-wilderness"
