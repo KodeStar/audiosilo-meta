@@ -7050,6 +7050,10 @@
             {
               "asin": "1549187465",
               "region": "uk"
+            },
+            {
+              "asin": "1405543671",
+              "region": "us"
             }
           ],
           "chapters": [
@@ -7448,9 +7452,9 @@
             "saffron-coomber",
             "theo-solomon"
           ],
-          "publisher": "Orbit",
+          "publisher": "Hachette Audio UK",
           "release_date": "2021-03-23",
-          "runtime_min": 1017,
+          "runtime_min": 1016,
           "sources": [
             {
               "imported_at": "2026-08-02",
@@ -7461,6 +7465,11 @@
               "imported_at": "2026-10-09",
               "ref": "1549187465",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-24",
+              "ref": "1405543671",
+              "type": "audiosilo-books-import"
             }
           ],
           "work": "the-fall-of-koli"

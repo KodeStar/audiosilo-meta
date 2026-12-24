@@ -7841,6 +7841,10 @@
             {
               "asin": "0593213823",
               "region": "us"
+            },
+            {
+              "asin": "147359698X",
+              "region": "us"
             }
           ],
           "chapters": [
@@ -8353,7 +8357,7 @@
             "george-newbern",
             "xe-sands"
           ],
-          "publisher": "Random House Audio",
+          "publisher": "Penguin Audio",
           "release_date": "2021-07-20",
           "runtime_min": 1009,
           "sources": [
@@ -8361,6 +8365,11 @@
               "imported_at": "2026-07-29",
               "ref": "0593213823",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-24",
+              "ref": "147359698X",
+              "type": "audiosilo-books-import"
             }
           ],
           "work": "the-book-of-accidents"
