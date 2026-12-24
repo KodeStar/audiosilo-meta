@@ -22,6 +22,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -112,7 +113,7 @@ type Rel struct {
 }
 
 // GitHub is the fake. It serves the releases LIST endpoint (in the order given,
-// like GitHub's non-chronological list) with ETag/304 support, each release's
+// like GitHub's non-chronological list, cut to per_page) with ETag/304 support, each release's
 // assets under /dl/<tag>/<name> with their sizes declared, and a /redirect route
 // a test aims at a hop target. It counts full (200) list responses, 304s and
 // per-asset downloads, and has the knobs the failure tests need: the list can go
@@ -196,6 +197,10 @@ func (f *GitHub) serveList(w http.ResponseWriter, r *http.Request) {
 	}
 	f.lists++
 	f.mu.Unlock()
+	// One page, like GitHub: what a caller does not ask for it never sees.
+	if n, err := strconv.Atoi(r.URL.Query().Get("per_page")); err == nil && n > 0 && n < len(list) {
+		list = list[:n]
+	}
 	w.Header().Set("ETag", etag)
 	_ = json.NewEncoder(w).Encode(list)
 }
