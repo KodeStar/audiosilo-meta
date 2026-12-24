@@ -1232,6 +1232,10 @@
             {
               "asin": "B079BB3HTV",
               "region": "de"
+            },
+            {
+              "asin": "B01B9X2ICY",
+              "region": "au"
             }
           ],
           "chapters": [
@@ -1354,6 +1358,11 @@
               "imported_at": "2026-11-25",
               "ref": "https://www.hachettebookgroup.com/titles/andrzej-sapkowski/the-last-wish/9781478904717/",
               "type": "store-listing"
+            },
+            {
+              "imported_at": "2026-12-24",
+              "ref": "B01B9X2ICY",
+              "type": "libex-import"
             }
           ],
           "work": "the-last-wish"
@@ -1814,6 +1823,55 @@
         }
       ],
       "title": "The Last Wish"
+    },
+    "the-last-wish-introducing-the-witcher-andrzej-sapkowski": {
+      "added_at": "2026-12-24",
+      "authors": [
+        "andrzej-sapkowski"
+      ],
+      "genres": [
+        "action-adventure",
+        "epic-fantasy",
+        "fantasy",
+        "short-stories"
+      ],
+      "id": "the-last-wish-introducing-the-witcher-andrzej-sapkowski",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "unknown-narrator-2027": {
+          "abridged": false,
+          "added_at": "2026-12-24",
+          "asin": [
+            {
+              "asin": "B0HRX66YZ4",
+              "region": "au"
+            }
+          ],
+          "id": "unknown-narrator-2027",
+          "language": "en",
+          "license": "CC0-1.0",
+          "publisher": "Orbit",
+          "release_date": "2027-07-27",
+          "runtime_min": 600,
+          "sources": [
+            {
+              "imported_at": "2026-12-23",
+              "ref": "B0HRX66YZ4",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-last-wish-introducing-the-witcher-andrzej-sapkowski"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-12-23",
+          "ref": "B0HRX66YZ4",
+          "type": "libex-import"
+        }
+      ],
+      "title": "The Last Wish: Introducing the Witcher"
     },
     "the-last-wish-of-bristol-keats": {
       "added_at": "2026-08-02",
