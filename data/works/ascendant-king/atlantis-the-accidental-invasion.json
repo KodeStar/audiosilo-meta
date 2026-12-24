@@ -6699,6 +6699,10 @@
             {
               "asin": "1984844261",
               "region": "us"
+            },
+            {
+              "asin": "B09FFL666R",
+              "region": "us"
             }
           ],
           "chapters": [
@@ -6800,14 +6804,19 @@
           "narrators": [
             "brene-brown"
           ],
-          "publisher": "Random House Audio",
+          "publisher": "Penguin Audio",
           "release_date": "2022-02-14",
-          "runtime_min": 509,
+          "runtime_min": 510,
           "sources": [
             {
               "imported_at": "2026-07-29",
               "ref": "1984844261",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-24",
+              "ref": "B09FFL666R",
+              "type": "audiosilo-books-import"
             }
           ],
           "work": "atlas-of-the-heart"
