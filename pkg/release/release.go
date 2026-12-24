@@ -320,15 +320,10 @@ func (c *Client) setCommonHeaders(req *http.Request) {
 
 // ---- finding the data release ------------------------------------------------
 
-// releaseListPageSize is how many releases LatestData scans for a data release,
-// GitHub's largest page. The newest by published_at is picked from them.
-//
-// It must hold more than a whole day of releases. The list is newest day first,
-// but reverse-alphabetical by tag within a day, and a data tag ends in commit
-// hashes, so the newest release can be listed last of its day. The repo cuts up
-// to about 40 a day; when this was 15, meta.audiosilo.app missed each release
-// whose hash sorted low (2026-12-24, over two hours behind). Code/image releases
-// (v*, no data assets) share the window too. Past 100 a day this needs pages.
+// releaseListPageSize is how many releases LatestData scans: GitHub's largest
+// page. It must hold a whole day of releases, code/image ones included, because
+// the newest can be listed last of its day (see LatestData). The repo cuts up to
+// about 40 a day; more than 100 in a day would need pagination.
 const releaseListPageSize = 100
 
 // apiAsset and apiRelease are the GitHub releases API's JSON, as much of it as
