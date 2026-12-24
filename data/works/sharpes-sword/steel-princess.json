@@ -676,12 +676,19 @@
             {
               "asin": "B0HDB5HWJX",
               "region": "us"
+            },
+            {
+              "asin": "B0HDB8KT6G",
+              "region": "au"
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/41Q8452AgBL.jpg",
           "id": "unknown-narrator-2027",
           "language": "en",
           "license": "CC0-1.0",
+          "narrators": [
+            "holter-graham"
+          ],
           "publisher": "Penguin Audio",
           "release_date": "2027-04-20",
           "runtime_min": 720,
@@ -689,6 +696,11 @@
             {
               "imported_at": "2026-12-15",
               "ref": "B0HDB5HWJX",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-23",
+              "ref": "B0HDB8KT6G",
               "type": "libex-import"
             }
           ],
