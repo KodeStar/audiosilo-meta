@@ -6,11 +6,11 @@
 # Two workflows publish things the world then consumes from a ref a human chose:
 # release.yml on `workflow_dispatch` (a data release becomes THE catalogue for
 # every consumer the moment it lands, since they all select the newest release by
-# asset presence) and image.yml on a `v*` tag push (a tag matches any commit on
-# any branch, and the image is published under names people deploy from). Their
-# other triggers are already main-only; these two doors take any ref, so the ref
-# is checked rather than trusted. The guard was the same eight lines in both
-# files, which is why it lives here.
+# asset presence) and image.yml on a `v*` tag push or `workflow_dispatch` (either
+# matches any commit on any branch, and the image is published under names people
+# deploy from). release.yml's other triggers are already main-only; these doors
+# take any ref, so the ref is checked rather than trusted. The guard was the same
+# eight lines in both files, which is why it lives here.
 #
 # THE MECHANISM. Both checkouts are shallow, so main's commits have to be fetched.
 # They go into a bare repository of their own, TREELESS (--filter=tree:0), since
