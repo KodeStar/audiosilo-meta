@@ -14,17 +14,17 @@
 #
 # THE MECHANISM. Both checkouts are shallow (git history is not load-bearing in
 # this repository - every record carries its own added_at), so main's commits
-# have to be fetched before merge-base can answer at all. They are fetched
-# TREELESS (--filter=tree:0): the question is reachability, which needs commit
-# objects and nothing else, and a full unshallow of a 133k-work data tree is not
-# what this check is worth.
+# have to be fetched before the question can be answered at all. They go into a bare
+# repository of their own, TREELESS (--filter=tree:0): the question is
+# reachability, which needs commit objects and nothing else.
 #
-# The shallowness is ASKED rather than assumed: --unshallow is an error on a
-# complete repository, and actions/checkout's fetch-depth is a setting a caller
-# can change. (A single `--depth=2147483647` does cover both cases - verified
-# locally against a `clone --depth 1` and a complete clone - but the local
-# transport ignores --filter, so the combination that actually runs here is not
-# what was exercised. The branch is.)
+# Not into the checkout: the runner's git aborts when a filtered fetch lands in
+# an unfiltered shallow repository and main has moved past the tag ("BUG:
+# builtin/pack-objects.c ... should_include_obj", v0.29.1 on 2026-12-25).
+#
+# HEAD is looked up in main's own list of commits rather than with merge-base:
+# asked about a commit it does not hold, a treeless repository goes and downloads
+# it, which stalled for minutes on an unmerged branch.
 #
 # The message names HEAD, because the ref that was dispatched is the one thing
 # the operator has to change; $1 is the caller's own sentence about how.
@@ -32,13 +32,14 @@ set -euo pipefail
 
 remedy="${1:-Publish from a commit that has been merged to main.}"
 
-if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
-  git fetch --no-tags --unshallow --filter=tree:0 origin main
-else
-  git fetch --no-tags --filter=tree:0 origin main
-fi
+head="$(git rev-parse HEAD)"
+history="$(mktemp -d)"
+trap 'rm -rf "$history"' EXIT
+git clone --quiet --bare --filter=tree:0 --no-tags --single-branch --branch main \
+  "$(git remote get-url origin)" "$history"
 
-if ! git merge-base --is-ancestor HEAD FETCH_HEAD; then
-  echo "::error::$(git rev-parse HEAD) is not on origin/main. ${remedy}"
+git -C "$history" rev-list main > "$history/main-commits"
+if ! grep -qxF "$head" "$history/main-commits"; then
+  echo "::error::${head} is not on origin/main. ${remedy}"
   exit 1
 fi
