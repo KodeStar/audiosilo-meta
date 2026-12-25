@@ -1,8 +1,6 @@
 package scripts_test
 
 import (
-	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -14,64 +12,46 @@ import (
 // local origin honour --filter like GitHub.
 func TestRequireOnMain(t *testing.T) {
 	requireTools(t, "bash", "git")
-	script, err := filepath.Abs("../.github/scripts/require-on-main.sh")
-	if err != nil {
-		t.Fatal(err)
-	}
-	git := func(dir string, args ...string) string {
-		t.Helper()
-		cmd := exec.Command("git", append([]string{"-c", "user.name=t", "-c", "user.email=t@example.com",
-			"-c", "commit.gpgSign=false", "-c", "tag.gpgSign=false"}, args...)...)
-		cmd.Dir = dir
-		out, err := cmd.CombinedOutput()
-		if err != nil {
-			t.Fatalf("git %v: %v\n%s", args, err, out)
-		}
-		return strings.TrimSpace(string(out))
-	}
-	origin := t.TempDir()
+	origin, git, write := gitFixture(t)
 	commit := func(name string) {
 		t.Helper()
-		if err := os.WriteFile(filepath.Join(origin, name), []byte(name), 0o600); err != nil {
-			t.Fatal(err)
-		}
-		git(origin, "add", name)
-		git(origin, "commit", "-m", name)
+		write(name, name)
+		git("add", name)
+		git("commit", "-m", name)
 	}
-	git(origin, "init", "-b", "main")
-	git(origin, "config", "uploadpack.allowFilter", "true")
+	git("config", "uploadpack.allowFilter", "true")
 	commit("one")
 	commit("two")
-	git(origin, "tag", "v1")
-	git(origin, "checkout", "-b", "side")
+	git("tag", "v1")
+	git("tag", "-m", "annotated", "v1-annotated")
+	git("checkout", "-b", "side")
 	commit("side")
-	git(origin, "tag", "v2-side")
-	git(origin, "checkout", "main")
+	git("tag", "v2-side")
+	git("checkout", "main")
 	commit("three")
 
 	for _, tc := range []struct {
 		name, ref, origin string
-		ok                bool
+		code              int
 		want              string
 	}{
-		{name: "a tag main has moved past", ref: "v1", ok: true},
-		{name: "main itself", ref: "main", ok: true},
-		{name: "a tag on an unmerged branch", ref: "v2-side", want: "is not on origin/main. Merge it."},
-		{name: "main cannot be read", ref: "v1", origin: "file:///nonexistent"},
+		{name: "a tag main has moved past", ref: "v1"},
+		{name: "an annotated tag", ref: "v1-annotated"},
+		{name: "main itself", ref: "main"},
+		{name: "a tag on an unmerged branch", ref: "v2-side", code: 1, want: "is not on origin/main. Merge it."},
+		{name: "main cannot be read", ref: "v1", origin: "file:///nonexistent", code: 128},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := filepath.Join(t.TempDir(), "checkout")
-			git(origin, "clone", "--depth", "1", "--branch", tc.ref, "file://"+origin, dir)
+			git("clone", "--depth", "1", "--branch", tc.ref, "file://"+origin, dir)
 			if tc.origin != "" {
-				git(dir, "remote", "set-url", "origin", tc.origin)
+				git("-C", dir, "remote", "set-url", "origin", tc.origin)
 			}
-			cmd := exec.Command("bash", script, "Merge it.")
-			cmd.Dir = dir
-			out, err := cmd.CombinedOutput()
-			if (err == nil) != tc.ok {
-				t.Fatalf("err = %v, want allowed %v\n%s", err, tc.ok, out)
+			out, code := runScript(t, dir, "require-on-main.sh", nil, nil, "Merge it.")
+			if code != tc.code {
+				t.Fatalf("exit %d, want %d\n%s", code, tc.code, out)
 			}
-			if !strings.Contains(string(out), tc.want) {
+			if !strings.Contains(out, tc.want) {
 				t.Errorf("output %q, want it to say %q", out, tc.want)
 			}
 		})

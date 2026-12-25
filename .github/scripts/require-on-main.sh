@@ -12,19 +12,15 @@
 # is checked rather than trusted. The guard was the same eight lines in both
 # files, which is why it lives here.
 #
-# THE MECHANISM. Both checkouts are shallow (git history is not load-bearing in
-# this repository - every record carries its own added_at), so main's commits
-# have to be fetched before the question can be answered at all. They go into a bare
-# repository of their own, TREELESS (--filter=tree:0): the question is
-# reachability, which needs commit objects and nothing else.
+# THE MECHANISM. Both checkouts are shallow, so main's commits have to be fetched.
+# They go into a bare repository of their own, TREELESS (--filter=tree:0), since
+# reachability needs commit objects and nothing else. Not into the checkout: the
+# runner's git aborts when a filtered fetch lands in an unfiltered shallow
+# repository and main has moved past the tag ("BUG: builtin/pack-objects.c ...
+# should_include_obj", v0.29.1 on 2026-12-25).
 #
-# Not into the checkout: the runner's git aborts when a filtered fetch lands in
-# an unfiltered shallow repository and main has moved past the tag ("BUG:
-# builtin/pack-objects.c ... should_include_obj", v0.29.1 on 2026-12-25).
-#
-# HEAD is looked up in main's own list of commits rather than with merge-base:
-# asked about a commit it does not hold, a treeless repository goes and downloads
-# it, which stalled for minutes on an unmerged branch.
+# HEAD is looked up in the list of main's commits, not with merge-base: a treeless
+# repository downloads a commit it lacks, which stalled on an unmerged branch.
 #
 # The message names HEAD, because the ref that was dispatched is the one thing
 # the operator has to change; $1 is the caller's own sentence about how.
@@ -38,7 +34,7 @@ trap 'rm -rf "$history"' EXIT
 git clone --quiet --bare --filter=tree:0 --no-tags --single-branch --branch main \
   "$(git remote get-url origin)" "$history"
 
-git -C "$history" rev-list main > "$history/main-commits"
+git -C "$history" rev-list refs/heads/main > "$history/main-commits"
 if ! grep -qxF "$head" "$history/main-commits"; then
   echo "::error::${head} is not on origin/main. ${remedy}"
   exit 1
