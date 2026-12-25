@@ -3899,7 +3899,6 @@
     "bibi-blocksberg-folge-112-das-tv-hex-duell": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -3917,130 +3916,7 @@
             {
               "asin": "B00OHN1DEI",
               "region": "de"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93043,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 180373,
-              "start_ms": 93043,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 214877,
-              "start_ms": 273416,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 202037,
-              "start_ms": 488293,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 141386,
-              "start_ms": 690330,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 220613,
-              "start_ms": 831716,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 257184,
-              "start_ms": 1052329,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 244344,
-              "start_ms": 1309513,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 124064,
-              "start_ms": 1553857,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 208422,
-              "start_ms": 1677921,
-              "title": "Kapitel 10"
-            },
-            {
-              "length_ms": 79900,
-              "start_ms": 1886343,
-              "title": "Kapitel 11"
-            },
-            {
-              "length_ms": 179839,
-              "start_ms": 1966243,
-              "title": "Kapitel 12"
-            },
-            {
-              "length_ms": 230992,
-              "start_ms": 2146082,
-              "title": "Kapitel 13"
-            },
-            {
-              "length_ms": 291806,
-              "start_ms": 2377074,
-              "title": "Kapitel 14"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/814X4OhzrWL.jpg",
-          "id": "susanna-bonasewicz-2014",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "gunter-schoss",
-            "gabriele-streichhahn",
-            "bodo-wolf",
-            "various"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2014-11-07",
-          "runtime_min": 44,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B00OHN1DEI",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-112-das-tv-hex-duell"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B00OHN1DEI",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 112: Das TV-Hex-Duell"
-    },
-    "bibi-blocksberg-folge-112-das-tv-hex-duell-klaus-p-weigand": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "klaus-p-weigand"
-      ],
-      "genres": [
-        "childrens",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-112-das-tv-hex-duell-klaus-p-weigand",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2014": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B07C9JZH9F",
               "region": "us"
@@ -4158,12 +4034,18 @@
             "susanna-bonasewicz",
             "gunter-schoss",
             "gabriele-streichhahn",
-            "bodo-wolf"
+            "bodo-wolf",
+            "various"
           ],
           "publisher": "Kiddinx",
           "release_date": "2014-11-07",
           "runtime_min": 44,
           "sources": [
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B00OHN1DEI",
+              "type": "libex-import"
+            },
             {
               "imported_at": "2026-12-25",
               "ref": "B07C9JZH9F",
@@ -4210,13 +4092,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-112-das-tv-hex-duell-klaus-p-weigand"
+          "work": "bibi-blocksberg-folge-112-das-tv-hex-duell"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B07C9JZH9F",
+          "ref": "B00OHN1DEI",
           "type": "libex-import"
         }
       ],
@@ -4225,7 +4107,6 @@
     "bibi-blocksberg-folge-122-chaos-im-hexeninternat": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -4243,134 +4124,7 @@
             {
               "asin": "B074TK9S89",
               "region": "de"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93345,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 183856,
-              "start_ms": 93345,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 105720,
-              "start_ms": 277201,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 124087,
-              "start_ms": 382921,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 111177,
-              "start_ms": 507008,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 175752,
-              "start_ms": 618185,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 229135,
-              "start_ms": 793937,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 241534,
-              "start_ms": 1023072,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 194955,
-              "start_ms": 1264606,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 249847,
-              "start_ms": 1459561,
-              "title": "Kapitel 10"
-            },
-            {
-              "length_ms": 141990,
-              "start_ms": 1709408,
-              "title": "Kapitel 11"
-            },
-            {
-              "length_ms": 139738,
-              "start_ms": 1851398,
-              "title": "Kapitel 12"
-            },
-            {
-              "length_ms": 253446,
-              "start_ms": 1991136,
-              "title": "Kapitel 13"
-            },
-            {
-              "length_ms": 202223,
-              "start_ms": 2244582,
-              "title": "Kapitel 14"
-            },
-            {
-              "length_ms": 113151,
-              "start_ms": 2446805,
-              "title": "Kapitel 15"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/916XjBVQOSL.jpg",
-          "id": "susanna-bonasewicz-2017",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "gunter-schoss",
-            "gabriele-streichhahn",
-            "bodo-wolf"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2017-09-08",
-          "runtime_min": 43,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B074TK9S89",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-122-chaos-im-hexeninternat"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B074TK9S89",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 122: Chaos im Hexeninternat"
-    },
-    "bibi-blocksberg-folge-122-chaos-im-hexeninternat-klaus-p-weigand": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "klaus-p-weigand"
-      ],
-      "genres": [
-        "childrens",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-122-chaos-im-hexeninternat-klaus-p-weigand",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2017": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B07F16M87Q",
               "region": "us"
@@ -4501,6 +4255,11 @@
           "sources": [
             {
               "imported_at": "2026-12-25",
+              "ref": "B074TK9S89",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
               "ref": "B07F16M87Q",
               "type": "libex-import"
             },
@@ -4545,13 +4304,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-122-chaos-im-hexeninternat-klaus-p-weigand"
+          "work": "bibi-blocksberg-folge-122-chaos-im-hexeninternat"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B07F16M87Q",
+          "ref": "B074TK9S89",
           "type": "libex-import"
         }
       ],
@@ -4777,7 +4536,6 @@
     "bibi-blocksberg-folge-135-freunde-in-gefahr": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -4796,131 +4554,7 @@
             {
               "asin": "B08JZHMVZB",
               "region": "de"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93111,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 228368,
-              "start_ms": 93111,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 211626,
-              "start_ms": 321479,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 122926,
-              "start_ms": 533105,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 190264,
-              "start_ms": 656031,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 110503,
-              "start_ms": 846295,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 262942,
-              "start_ms": 956798,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 134884,
-              "start_ms": 1219740,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 261015,
-              "start_ms": 1354624,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 197857,
-              "start_ms": 1615639,
-              "title": "Kapitel 10"
-            },
-            {
-              "length_ms": 183693,
-              "start_ms": 1813496,
-              "title": "Kapitel 11"
-            },
-            {
-              "length_ms": 157338,
-              "start_ms": 1997189,
-              "title": "Kapitel 12"
-            },
-            {
-              "length_ms": 180511,
-              "start_ms": 2154527,
-              "title": "Kapitel 13"
-            },
-            {
-              "length_ms": 86099,
-              "start_ms": 2335038,
-              "title": "Kapitel 14"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91GHtQTFxOL.jpg",
-          "id": "susanna-bonasewicz-2020",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "gunter-schoss",
-            "gabriele-streichhahn",
-            "bodo-wolf"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2020-10-02",
-          "runtime_min": 40,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B08JZHMVZB",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-135-freunde-in-gefahr"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B08JZHMVZB",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 135: Freunde in Gefahr"
-    },
-    "bibi-blocksberg-folge-135-freunde-in-gefahr-klaus-p-weigand": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "klaus-p-weigand"
-      ],
-      "genres": [
-        "action-adventure",
-        "childrens",
-        "coming-of-age",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-135-freunde-in-gefahr-klaus-p-weigand",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2020": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B08JZFDPTP",
               "region": "us"
@@ -5046,6 +4680,11 @@
           "sources": [
             {
               "imported_at": "2026-12-25",
+              "ref": "B08JZHMVZB",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
               "ref": "B08JZFDPTP",
               "type": "libex-import"
             },
@@ -5090,13 +4729,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-135-freunde-in-gefahr-klaus-p-weigand"
+          "work": "bibi-blocksberg-folge-135-freunde-in-gefahr"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B08JZFDPTP",
+          "ref": "B08JZHMVZB",
           "type": "libex-import"
         }
       ],
@@ -5105,7 +4744,6 @@
     "bibi-blocksberg-folge-136-im-verhexten-winterwald": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -5124,130 +4762,7 @@
             {
               "asin": "B08PZ51LM8",
               "region": "de"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93529,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 264196,
-              "start_ms": 93529,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 234057,
-              "start_ms": 357725,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 252470,
-              "start_ms": 591782,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 245597,
-              "start_ms": 844252,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 210581,
-              "start_ms": 1089849,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 154575,
-              "start_ms": 1300430,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 268794,
-              "start_ms": 1455005,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 198112,
-              "start_ms": 1723799,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 207284,
-              "start_ms": 1921911,
-              "title": "Kapitel 10"
-            },
-            {
-              "length_ms": 298446,
-              "start_ms": 2129195,
-              "title": "Kapitel 11"
-            },
-            {
-              "length_ms": 233058,
-              "start_ms": 2427641,
-              "title": "Kapitel 12"
-            },
-            {
-              "length_ms": 149536,
-              "start_ms": 2660699,
-              "title": "Kapitel 13"
-            },
-            {
-              "length_ms": 94063,
-              "start_ms": 2810235,
-              "title": "Kapitel 14"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91Gv9xaKf0L.jpg",
-          "id": "susanna-bonasewicz-2020",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "gunter-schoss",
-            "gabriele-streichhahn",
-            "bodo-wolf"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2020-12-08",
-          "runtime_min": 48,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B08PZ51LM8",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-136-im-verhexten-winterwald"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B08PZ51LM8",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 136: Im verhexten Winterwald"
-    },
-    "bibi-blocksberg-folge-136-im-verhexten-winterwald-klaus-p-weigand": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "klaus-p-weigand"
-      ],
-      "genres": [
-        "childrens",
-        "coming-of-age",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-136-im-verhexten-winterwald-klaus-p-weigand",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2020": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B08PZ9PWVN",
               "region": "us"
@@ -5373,6 +4888,11 @@
           "sources": [
             {
               "imported_at": "2026-12-25",
+              "ref": "B08PZ51LM8",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
               "ref": "B08PZ9PWVN",
               "type": "libex-import"
             },
@@ -5417,13 +4937,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-136-im-verhexten-winterwald-klaus-p-weigand"
+          "work": "bibi-blocksberg-folge-136-im-verhexten-winterwald"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B08PZ9PWVN",
+          "ref": "B08PZ51LM8",
           "type": "libex-import"
         }
       ],
@@ -5450,107 +4970,7 @@
             {
               "asin": "B08T1VZXGH",
               "region": "de"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93297,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 233360,
-              "start_ms": 93297,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 223445,
-              "start_ms": 326657,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 211208,
-              "start_ms": 550102,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 212253,
-              "start_ms": 761310,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 242718,
-              "start_ms": 973563,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 148143,
-              "start_ms": 1216281,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 210837,
-              "start_ms": 1364424,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 184459,
-              "start_ms": 1575261,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 197067,
-              "start_ms": 1759720,
-              "title": "Kapitel 10"
-            },
-            {
-              "length_ms": 254746,
-              "start_ms": 1956787,
-              "title": "Kapitel 11"
-            },
-            {
-              "length_ms": 264568,
-              "start_ms": 2211533,
-              "title": "Kapitel 12"
-            },
-            {
-              "length_ms": 317207,
-              "start_ms": 2476101,
-              "title": "Kapitel 13"
-            },
-            {
-              "length_ms": 91555,
-              "start_ms": 2793308,
-              "title": "Kapitel 14"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91KZiWNxG+L.jpg",
-          "id": "susanna-bonasewicz-2021",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "gunter-schoss",
-            "gabriele-streichhahn",
-            "bodo-wolf",
-            "susanna-bonaasewicz"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2021-02-05",
-          "runtime_min": 47,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B08T1VZXGH",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-137-ein-verruckter-ausflug"
-        },
-        "susanna-bonasewicz-2021-2": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B08T1SMVPG",
               "region": "us"
@@ -5661,7 +5081,7 @@
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/91KZiWNxG+L.jpg",
-          "id": "susanna-bonasewicz-2021-2",
+          "id": "susanna-bonasewicz-2021",
           "language": "de",
           "license": "CC0-1.0",
           "narrators": [
@@ -5674,6 +5094,11 @@
           "release_date": "2021-02-05",
           "runtime_min": 47,
           "sources": [
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B08T1VZXGH",
+              "type": "libex-import"
+            },
             {
               "imported_at": "2026-12-25",
               "ref": "B08T1SMVPG",
@@ -5735,7 +5160,6 @@
     "bibi-blocksberg-folge-138-urlaub-am-see": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -6129,7 +5553,6 @@
     "bibi-blocksberg-folge-141-mit-papi-allein-zu-haus": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -6148,134 +5571,7 @@
             {
               "asin": "B09PC1ZP69",
               "region": "de"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93506,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 118886,
-              "start_ms": 93506,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 150442,
-              "start_ms": 212392,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 248848,
-              "start_ms": 362834,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 274784,
-              "start_ms": 611682,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 165279,
-              "start_ms": 886466,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 225744,
-              "start_ms": 1051745,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 163189,
-              "start_ms": 1277489,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 184064,
-              "start_ms": 1440678,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 144126,
-              "start_ms": 1624742,
-              "title": "Kapitel 10"
-            },
-            {
-              "length_ms": 354568,
-              "start_ms": 1768868,
-              "title": "Kapitel 11"
-            },
-            {
-              "length_ms": 238747,
-              "start_ms": 2123436,
-              "title": "Kapitel 12"
-            },
-            {
-              "length_ms": 195372,
-              "start_ms": 2362183,
-              "title": "Kapitel 13"
-            },
-            {
-              "length_ms": 184227,
-              "start_ms": 2557555,
-              "title": "Kapitel 14"
-            },
-            {
-              "length_ms": 93483,
-              "start_ms": 2741782,
-              "title": "Kapitel 15"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91hmJnGXvAL.jpg",
-          "id": "susanna-bonasewicz-2022",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "bodo-wolf",
-            "gunter-schoss"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2022-01-07",
-          "runtime_min": 47,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B09PC1ZP69",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-141-mit-papi-allein-zu-haus"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B09PC1ZP69",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 141: Mit Papi allein zu Haus"
-    },
-    "bibi-blocksberg-folge-141-mit-papi-allein-zu-haus-klaus-p-weigand": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "klaus-p-weigand"
-      ],
-      "genres": [
-        "childrens",
-        "coming-of-age",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-141-mit-papi-allein-zu-haus-klaus-p-weigand",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2022": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B09PBYWGTP",
               "region": "us"
@@ -6405,6 +5701,11 @@
           "sources": [
             {
               "imported_at": "2026-12-25",
+              "ref": "B09PC1ZP69",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
               "ref": "B09PBYWGTP",
               "type": "libex-import"
             },
@@ -6449,13 +5750,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-141-mit-papi-allein-zu-haus-klaus-p-weigand"
+          "work": "bibi-blocksberg-folge-141-mit-papi-allein-zu-haus"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B09PBYWGTP",
+          "ref": "B09PC1ZP69",
           "type": "libex-import"
         }
       ],
@@ -6464,7 +5765,6 @@
     "bibi-blocksberg-folge-142-ufos-uber-neustadt": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -6483,139 +5783,7 @@
             {
               "asin": "B09S6S2MK1",
               "region": "de"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93390,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 209722,
-              "start_ms": 93390,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 224490,
-              "start_ms": 303112,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 261340,
-              "start_ms": 527602,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 245156,
-              "start_ms": 788942,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 266077,
-              "start_ms": 1034098,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 247199,
-              "start_ms": 1300175,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 203313,
-              "start_ms": 1547374,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 193886,
-              "start_ms": 1750687,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 210163,
-              "start_ms": 1944573,
-              "title": "Kapitel 10"
-            },
-            {
-              "length_ms": 165976,
-              "start_ms": 2154736,
-              "title": "Kapitel 11"
-            },
-            {
-              "length_ms": 296518,
-              "start_ms": 2320712,
-              "title": "Kapitel 12"
-            },
-            {
-              "length_ms": 181115,
-              "start_ms": 2617230,
-              "title": "Kapitel 13"
-            },
-            {
-              "length_ms": 251147,
-              "start_ms": 2798345,
-              "title": "Kapitel 14"
-            },
-            {
-              "length_ms": 92786,
-              "start_ms": 3049492,
-              "title": "Kapitel 15"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81o8X6-djhL.jpg",
-          "id": "susanna-bonasewicz-2022",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "gabriele-streichhahn",
-            "bodo-wolf",
-            "peggy-pollow",
-            "ulrike-sturzbecher",
-            "roland-hemmo",
-            "stefan-krause",
-            "gunter-schoss"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2022-03-25",
-          "runtime_min": 52,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B09S6S2MK1",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-142-ufos-uber-neustadt"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B09S6S2MK1",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 142: UFOs über Neustadt"
-    },
-    "bibi-blocksberg-folge-142-ufos-uber-neustadt-klaus-p-weigand": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "klaus-p-weigand"
-      ],
-      "genres": [
-        "childrens",
-        "coming-of-age",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-142-ufos-uber-neustadt-klaus-p-weigand",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2022": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B09S9V5TX6",
               "region": "au"
@@ -6746,6 +5914,11 @@
           "sources": [
             {
               "imported_at": "2026-12-25",
+              "ref": "B09S6S2MK1",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
               "ref": "B09S9V5TX6",
               "type": "libex-import"
             },
@@ -6785,18 +5958,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-142-ufos-uber-neustadt-klaus-p-weigand"
+          "work": "bibi-blocksberg-folge-142-ufos-uber-neustadt"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B09S9V5TX6",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B09S6RFBT2",
+          "ref": "B09S6S2MK1",
           "type": "libex-import"
         }
       ],
@@ -6937,7 +6105,6 @@
     "bibi-blocksberg-folge-144-der-klimawettbewerb": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -6956,135 +6123,7 @@
             {
               "asin": "B0BG62H2G5",
               "region": "de"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93924,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 182323,
-              "start_ms": 93924,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 147725,
-              "start_ms": 276247,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 354847,
-              "start_ms": 423972,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 209095,
-              "start_ms": 778819,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 366689,
-              "start_ms": 987914,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 161912,
-              "start_ms": 1354603,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 242253,
-              "start_ms": 1516515,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 142965,
-              "start_ms": 1758768,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 267609,
-              "start_ms": 1901733,
-              "title": "Kapitel 10"
-            },
-            {
-              "length_ms": 136231,
-              "start_ms": 2169342,
-              "title": "Kapitel 11"
-            },
-            {
-              "length_ms": 292176,
-              "start_ms": 2305573,
-              "title": "Kapitel 12"
-            },
-            {
-              "length_ms": 410435,
-              "start_ms": 2597749,
-              "title": "Kapitel 13"
-            },
-            {
-              "length_ms": 85588,
-              "start_ms": 3008184,
-              "title": "Kapitel 14"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81Cv+x3EHzL.jpg",
-          "id": "susanna-bonasewicz-2022",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "uschi-hugo",
-            "gerrit-schmidt-foss",
-            "eva-maria-werth",
-            "ulrike-sturzbecher",
-            "roland-hemmo",
-            "stefan-krause",
-            "gunter-schoss"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2022-09-30",
-          "runtime_min": 51,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B0BG62H2G5",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-144-der-klimawettbewerb"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B0BG62H2G5",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 144: Der Klimawettbewerb"
-    },
-    "bibi-blocksberg-folge-144-der-klimawettbewerb-klaus-p-weigand": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "klaus-p-weigand"
-      ],
-      "genres": [
-        "action-adventure",
-        "childrens",
-        "coming-of-age",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-144-der-klimawettbewerb-klaus-p-weigand",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2022": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B0BG62RPV3",
               "region": "us"
@@ -7214,6 +6253,11 @@
           "sources": [
             {
               "imported_at": "2026-12-25",
+              "ref": "B0BG62H2G5",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
               "ref": "B0BG62RPV3",
               "type": "libex-import"
             },
@@ -7258,13 +6302,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-144-der-klimawettbewerb-klaus-p-weigand"
+          "work": "bibi-blocksberg-folge-144-der-klimawettbewerb"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B0BG62RPV3",
+          "ref": "B0BG62H2G5",
           "type": "libex-import"
         }
       ],
@@ -7430,118 +6474,7 @@
             {
               "asin": "B0BVW97HQ3",
               "region": "de"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93808,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 153274,
-              "start_ms": 93808,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 129938,
-              "start_ms": 247082,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 244506,
-              "start_ms": 377020,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 211533,
-              "start_ms": 621526,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 166092,
-              "start_ms": 833059,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 211371,
-              "start_ms": 999151,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 199738,
-              "start_ms": 1210522,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 161912,
-              "start_ms": 1410260,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 151672,
-              "start_ms": 1572172,
-              "title": "Kapitel 10"
-            },
-            {
-              "length_ms": 169436,
-              "start_ms": 1723844,
-              "title": "Kapitel 11"
-            },
-            {
-              "length_ms": 233732,
-              "start_ms": 1893280,
-              "title": "Kapitel 12"
-            },
-            {
-              "length_ms": 302904,
-              "start_ms": 2127012,
-              "title": "Kapitel 13"
-            },
-            {
-              "length_ms": 259459,
-              "start_ms": 2429916,
-              "title": "Kapitel 14"
-            },
-            {
-              "length_ms": 87538,
-              "start_ms": 2689375,
-              "title": "Kapitel 15"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91r-tmthR9L.jpg",
-          "id": "susanna-bonasewicz-2024",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "bodo-wolf",
-            "maria-koschny",
-            "roland-hemmo",
-            "stefan-krause",
-            "ulrike-sturzbecher",
-            "gunter-schoss",
-            "gabriele-streichhahn",
-            "luise-lunow",
-            "melanie-hinze",
-            "peggy-pollow"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2024-05-16",
-          "runtime_min": 46,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B0BVW97HQ3",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-147-rettung-der-junghexeninsel"
-        },
-        "susanna-bonasewicz-2024-2": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B0BVVZGD89",
               "region": "us"
@@ -7657,7 +6590,7 @@
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/91r-tmthR9L.jpg",
-          "id": "susanna-bonasewicz-2024-2",
+          "id": "susanna-bonasewicz-2024",
           "language": "de",
           "license": "CC0-1.0",
           "narrators": [
@@ -7667,12 +6600,21 @@
             "roland-hemmo",
             "stefan-krause",
             "ulrike-sturzbecher",
-            "gunter-schoss"
+            "gunter-schoss",
+            "gabriele-streichhahn",
+            "luise-lunow",
+            "melanie-hinze",
+            "peggy-pollow"
           ],
           "publisher": "Kiddinx",
           "release_date": "2024-05-16",
           "runtime_min": 46,
           "sources": [
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B0BVW97HQ3",
+              "type": "libex-import"
+            },
             {
               "imported_at": "2026-12-25",
               "ref": "B0BVVZGD89",
@@ -7766,119 +6708,7 @@
             {
               "asin": "B00UDHMERM",
               "region": "uk"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 95086,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 235822,
-              "start_ms": 95086,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 328052,
-              "start_ms": 330908,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 235566,
-              "start_ms": 658960,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 240466,
-              "start_ms": 894526,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 270791,
-              "start_ms": 1134992,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 299445,
-              "start_ms": 1405783,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 356287,
-              "start_ms": 1705228,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 275876,
-              "start_ms": 2061515,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 199785,
-              "start_ms": 2337391,
-              "title": "Kapitel 10"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81G0uBSGN6L.jpg",
-          "id": "susanna-bonasewicz-2010",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "joachim-nottke",
-            "hallgard-bruckhaus"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2010-11-01",
-          "runtime_min": 42,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B004JVMA86",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B0716K6P5D",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B00UDHMERM",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-57-der-blaue-brief"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B004JVMA86",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 57: Der Blaue Brief"
-    },
-    "bibi-blocksberg-folge-57-der-blaue-brief-ulli-herzog": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "ulli-herzog"
-      ],
-      "genres": [
-        "childrens",
-        "coming-of-age",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-57-der-blaue-brief-ulli-herzog",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2010": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B00UDH3JE4",
               "region": "us"
@@ -7966,12 +6796,28 @@
           "license": "CC0-1.0",
           "narrators": [
             "susanna-bonasewicz",
-            "joachim-nottke"
+            "joachim-nottke",
+            "hallgard-bruckhaus"
           ],
           "publisher": "Kiddinx",
           "release_date": "2010-11-01",
           "runtime_min": 42,
           "sources": [
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B004JVMA86",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B0716K6P5D",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B00UDHMERM",
+              "type": "libex-import"
+            },
             {
               "imported_at": "2026-12-25",
               "ref": "B00UDH3JE4",
@@ -8008,13 +6854,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-57-der-blaue-brief-ulli-herzog"
+          "work": "bibi-blocksberg-folge-57-der-blaue-brief"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B00UDH3JE4",
+          "ref": "B004JVMA86",
           "type": "libex-import"
         }
       ],
@@ -8024,7 +6870,6 @@
       "added_at": "2026-12-25",
       "authors": [
         "jens-hagen",
-        "ulf-thiem",
         "ulf-tiehm"
       ],
       "genres": [
@@ -8055,6 +6900,30 @@
             {
               "asin": "B00TMFVZV2",
               "region": "us"
+            },
+            {
+              "asin": "B00TMFUDU6",
+              "region": "au"
+            },
+            {
+              "asin": "B00TMGBV3I",
+              "region": "fr"
+            },
+            {
+              "asin": "B07ZF3433F",
+              "region": "es"
+            },
+            {
+              "asin": "B07F15DZMF",
+              "region": "jp"
+            },
+            {
+              "asin": "B07BS3DD79",
+              "region": "in"
+            },
+            {
+              "asin": "B0BVVW44MN",
+              "region": "br"
             }
           ],
           "chapters": [
@@ -8141,128 +7010,7 @@
               "imported_at": "2026-12-25",
               "ref": "B00TMFVZV2",
               "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-60-der-geisterkater"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B004JVMAIQ",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 60: Der Geisterkater"
-    },
-    "bibi-blocksberg-folge-60-der-geisterkater-jens-hagen": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "jens-hagen",
-        "ulf-thiem"
-      ],
-      "genres": [
-        "childrens",
-        "coming-of-age",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-60-der-geisterkater-jens-hagen",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2010": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
-            {
-              "asin": "B00TMFUDU6",
-              "region": "au"
             },
-            {
-              "asin": "B00TMGBV3I",
-              "region": "fr"
-            },
-            {
-              "asin": "B07ZF3433F",
-              "region": "es"
-            },
-            {
-              "asin": "B07F15DZMF",
-              "region": "jp"
-            },
-            {
-              "asin": "B07BS3DD79",
-              "region": "in"
-            },
-            {
-              "asin": "B0BVVW44MN",
-              "region": "br"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93786,
-              "start_ms": 0,
-              "title": "Kapitel 1"
-            },
-            {
-              "length_ms": 204939,
-              "start_ms": 93786,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 174452,
-              "start_ms": 298725,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 275482,
-              "start_ms": 473177,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 286209,
-              "start_ms": 748659,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 397735,
-              "start_ms": 1034868,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 300838,
-              "start_ms": 1432603,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 182509,
-              "start_ms": 1733441,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 192377,
-              "start_ms": 1915950,
-              "title": "Kapitel 9"
-            },
-            {
-              "length_ms": 348114,
-              "start_ms": 2108327,
-              "title": "Kapitel 10"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81fHGLge3lL.jpg",
-          "id": "susanna-bonasewicz-2010",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "joachim-nottke"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2010-11-02",
-          "runtime_min": 40,
-          "sources": [
             {
               "imported_at": "2026-12-25",
               "ref": "B00TMFUDU6",
@@ -8294,18 +7042,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-60-der-geisterkater-jens-hagen"
+          "work": "bibi-blocksberg-folge-60-der-geisterkater"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B00TMFUDU6",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B00TMGBV3I",
+          "ref": "B004JVMAIQ",
           "type": "libex-import"
         }
       ],
@@ -8314,7 +7057,6 @@
     "bibi-blocksberg-folge-73-freitag-der-13": {
       "added_at": "2026-12-25",
       "authors": [
-        "ulf-thiem",
         "ulf-tiehm"
       ],
       "genres": [
@@ -8459,7 +7201,6 @@
     "bibi-blocksberg-folge-86-kann-papi-hexen": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -8574,7 +7315,6 @@
     "bibi-blocksberg-folge-99-die-kleine-spurnase": {
       "added_at": "2026-12-25",
       "authors": [
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -8601,114 +7341,7 @@
             {
               "asin": "B00TLNOW42",
               "region": "us"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 93368,
-              "start_ms": 0,
-              "title": "Kapitel 1"
             },
-            {
-              "length_ms": 285861,
-              "start_ms": 93368,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 155156,
-              "start_ms": 379229,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 325381,
-              "start_ms": 534385,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 167277,
-              "start_ms": 859766,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 238306,
-              "start_ms": 1027043,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 263546,
-              "start_ms": 1265349,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 294359,
-              "start_ms": 1528895,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 295033,
-              "start_ms": 1823254,
-              "title": "Kapitel 9"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81rj44uDvYL.jpg",
-          "id": "susanna-bonasewicz-2010",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "susanna-bonasewicz",
-            "gunter-schoss",
-            "gabriele-streichhahn"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2010-11-22",
-          "runtime_min": 35,
-          "sources": [
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B004EIH4VW",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B071L2D8FK",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-12-25",
-              "ref": "B00TLNOW42",
-              "type": "libex-import"
-            }
-          ],
-          "work": "bibi-blocksberg-folge-99-die-kleine-spurnase"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B004EIH4VW",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Bibi Blocksberg, Folge 99: Die kleine Spürnase"
-    },
-    "bibi-blocksberg-folge-99-die-kleine-spurnase-klaus-p-weigand": {
-      "added_at": "2026-12-25",
-      "authors": [
-        "klaus-p-weigand"
-      ],
-      "genres": [
-        "childrens",
-        "coming-of-age",
-        "fantasy"
-      ],
-      "id": "bibi-blocksberg-folge-99-die-kleine-spurnase-klaus-p-weigand",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "susanna-bonasewicz-2010": {
-          "abridged": false,
-          "added_at": "2026-12-25",
-          "asin": [
             {
               "asin": "B00TLNVQ8W",
               "region": "uk"
@@ -8791,12 +7424,28 @@
           "license": "CC0-1.0",
           "narrators": [
             "susanna-bonasewicz",
-            "gunter-schoss"
+            "gunter-schoss",
+            "gabriele-streichhahn"
           ],
           "publisher": "Kiddinx",
           "release_date": "2010-11-22",
           "runtime_min": 35,
           "sources": [
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B004EIH4VW",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B071L2D8FK",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B00TLNOW42",
+              "type": "libex-import"
+            },
             {
               "imported_at": "2026-12-25",
               "ref": "B00TLNVQ8W",
@@ -8833,18 +7482,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "bibi-blocksberg-folge-99-die-kleine-spurnase-klaus-p-weigand"
+          "work": "bibi-blocksberg-folge-99-die-kleine-spurnase"
         }
       },
       "sources": [
         {
           "imported_at": "2026-12-25",
-          "ref": "B00TLNVQ8W",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-25",
-          "ref": "B00TLOGVZ4",
+          "ref": "B004EIH4VW",
           "type": "libex-import"
         }
       ],
