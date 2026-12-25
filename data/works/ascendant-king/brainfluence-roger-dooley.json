@@ -5068,6 +5068,39 @@
               "region": "us"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 3251628,
+              "start_ms": 0,
+              "title": "Part 1"
+            },
+            {
+              "length_ms": 3881052,
+              "start_ms": 3251628,
+              "title": "Part 2"
+            },
+            {
+              "length_ms": 3427056,
+              "start_ms": 7132680,
+              "title": "Part 3"
+            },
+            {
+              "length_ms": 3886068,
+              "start_ms": 10559736,
+              "title": "Part 4"
+            },
+            {
+              "length_ms": 2746061,
+              "start_ms": 14445804,
+              "title": "Part 5"
+            },
+            {
+              "length_ms": 4252315,
+              "start_ms": 17191865,
+              "title": "Part 6"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/914The5CtNL.jpg",
           "id": "jonathan-bailey-2026",
           "language": "en",
           "license": "CC0-1.0",
@@ -5082,7 +5115,7 @@
             "maggie-gyllenhaal"
           ],
           "publisher": "Audible Originals",
-          "release_date": "2026",
+          "release_date": "2026-10-01",
           "runtime_min": 357,
           "sources": [
             {
@@ -5134,6 +5167,11 @@
               "imported_at": "2026-10-27",
               "ref": "B0H956N76W",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-25",
+              "ref": "B0H956N76W",
+              "type": "audible-lookup"
             }
           ],
           "work": "bram-stokers-dracula"
