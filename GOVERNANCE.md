@@ -625,8 +625,15 @@ By the maintainer's decision of 2026-12-23 the first backfill of people's
 descriptions (about 5,500, see [PEOPLE-DESCRIPTIONS.md](PEOPLE-DESCRIPTIONS.md))
 goes in outside the steward: draft pull requests of about a thousand people,
 merged once the required checks pass. Each text was checked against its source
-as it was written, and random samples were fact-checked separately. The
-exception is for that backfill alone; later batches keep to the bound above.
+as it was written, and random samples were fact-checked separately.
+
+By the maintainer's decision of 2026-12-26 the descriptions written along with
+new portraits go in the same way: draft pull requests of up to a thousand
+people, outside the steward. Two things stand in for the review bound, because
+`ai-verify` reads only about the first quarter of a change that size: a separate
+pass checks every text against its source page before it is sent, and anything
+`ai-verify` flags is dealt with before the merge. A description pull request
+that is not a draft keeps to the bound above.
 
 **Dependabot updates.** By the maintainer's decision of 2026-10-04 the steward
 also merges Dependabot's pull requests in each repository its configuration

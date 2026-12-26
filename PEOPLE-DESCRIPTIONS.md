@@ -151,7 +151,8 @@ done
 One wrong fact or wrong person means reading the whole batch, not only fixing that one. Correct a text in its
 file, or delete the file to leave that person out.
 
-**7. Apply**, about 100 people at a time so each pull request can be read. Look at the dry run first.
+**7. Apply**, about 100 people at a time so each pull request can be read. (The maintainer's own batches written along
+with portraits may hold up to 1000, as drafts: see [GOVERNANCE.md](GOVERNANCE.md), "The steward".) Look at the dry run first.
 
 ```sh
 git fetch origin
