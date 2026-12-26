@@ -628,12 +628,14 @@ merged once the required checks pass. Each text was checked against its source
 as it was written, and random samples were fact-checked separately.
 
 By the maintainer's decision of 2026-12-26 the descriptions written along with
-new portraits go in the same way: draft pull requests of up to a thousand
-people, outside the steward. Two things stand in for the review bound, because
-`ai-verify` reads only about the first quarter of a change that size: a separate
-pass checks every text against its source page before it is sent, and anything
-`ai-verify` flags is dealt with before the merge. A description pull request
-that is not a draft keeps to the bound above.
+new portraits go in the same way: the maintainer's own draft pull requests of up
+to a thousand people, outside the steward, merged by hand once the required
+checks pass. `ai-verify` reads only about the first quarter of a change that
+size, so before a batch is sent every text is checked against its source page by
+a pass that did not write it, all of them are read once more against
+[PEOPLE-DESCRIPTIONS.md](PEOPLE-DESCRIPTIONS.md), and a random sample is
+fact-checked separately; anything `ai-verify` flags is dealt with before the
+merge. Any other description pull request keeps to the bound above.
 
 **Dependabot updates.** By the maintainer's decision of 2026-10-04 the steward
 also merges Dependabot's pull requests in each repository its configuration
