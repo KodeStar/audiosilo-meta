@@ -608,18 +608,6 @@
         }
       ]
     },
-    "pip-ballantine": {
-      "id": "pip-ballantine",
-      "license": "CC0-1.0",
-      "name": "Pip Ballantine",
-      "sources": [
-        {
-          "imported_at": "2026-08-01",
-          "ref": "B01HDZ72W8",
-          "type": "libex-import"
-        }
-      ]
-    },
     "pip-bird": {
       "id": "pip-bird",
       "license": "CC0-1.0",
@@ -2262,6 +2250,7 @@
     "plutarch": {
       "description": "Plutarch was a Greek and later Roman philosopher, historian and biographer. He wrote Parallel Lives, biographies of eminent Greeks and Romans, and the essay collection Moralia. He also served as a priest at Delphi.",
       "id": "plutarch",
+      "librivox_author_id": 13,
       "license": "CC0-1.0",
       "name": "Plutarch",
       "portraits": {
@@ -2279,6 +2268,11 @@
           "imported_at": "2026-12-23",
           "ref": "https://en.wikipedia.org/wiki/Plutarch",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-10-27",
+          "ref": "1883",
+          "type": "librivox"
         }
       ]
     },
@@ -5473,18 +5467,6 @@
         }
       ]
     },
-    "preston-w-child": {
-      "id": "preston-w-child",
-      "license": "CC0-1.0",
-      "name": "Preston W. Child",
-      "sources": [
-        {
-          "imported_at": "2026-08-01",
-          "ref": "B00PZJYN3G",
-          "type": "libex-import"
-        }
-      ]
-    },
     "preston-walker": {
       "id": "preston-walker",
       "license": "CC0-1.0",
@@ -5529,6 +5511,11 @@
           "imported_at": "2026-12-26",
           "ref": "https://prestonwilliamchild.net",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-08-01",
+          "ref": "B00PZJYN3G",
+          "type": "libex-import"
         }
       ]
     },
@@ -6539,18 +6526,6 @@
         {
           "imported_at": "2026-07-29",
           "ref": "B002V1NSBE",
-          "type": "libex-import"
-        }
-      ]
-    },
-    "prof-peter-kreeft": {
-      "id": "prof-peter-kreeft",
-      "license": "CC0-1.0",
-      "name": "Prof. Peter Kreeft",
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B002UZHPWY",
           "type": "libex-import"
         }
       ]
@@ -8310,32 +8285,6 @@
         }
       ]
     },
-    "publius-cornelius-tacitus": {
-      "birth_year": 56,
-      "death_year": 117,
-      "description": "Publius Cornelius Tacitus (c. 56 – c. 120) was a Roman historian and politician who chronicled the early emperors in the Annals and Histories. He also wrote Agricola, a life of his father-in-law, and served as suffect consul in 97 and later as governor of Asia.",
-      "id": "publius-cornelius-tacitus",
-      "librivox_author_id": 704,
-      "license": "CC0-1.0",
-      "name": "Publius Cornelius Tacitus",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/publius-cornelius-tacitus.webp?v=6ce52053",
-        "flat": "https://assets.fanart.tv/people/flat/publius-cornelius-tacitus.webp?v=e03f5d8b",
-        "painted": "https://assets.fanart.tv/people/painted/publius-cornelius-tacitus.webp?v=38e4844e"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-10-27",
-          "ref": "1081",
-          "type": "librivox"
-        },
-        {
-          "imported_at": "2026-12-26",
-          "ref": "https://en.wikipedia.org/wiki/Tacitus",
-          "type": "user"
-        }
-      ]
-    },
     "publius-ovid-ovidius-naso": {
       "id": "publius-ovid-ovidius-naso",
       "librivox_author_id": 4959,
@@ -8371,29 +8320,6 @@
         {
           "imported_at": "2026-12-23",
           "ref": "https://en.wikipedia.org/wiki/Statius",
-          "type": "user"
-        }
-      ]
-    },
-    "publius-vergilius-maro": {
-      "description": "Publius Vergilius Maro (70–19 BC) wrote the Aeneid, an epic, along with the Eclogues and the Georgics. A Roman poet of Augustan times, he is called Virgil or Vergil in English.",
-      "id": "publius-vergilius-maro",
-      "license": "CC0-1.0",
-      "name": "Publius Vergilius Maro",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/publius-vergilius-maro.webp?v=ea79049e",
-        "flat": "https://assets.fanart.tv/people/flat/publius-vergilius-maro.webp?v=a41d8c8f",
-        "painted": "https://assets.fanart.tv/people/painted/publius-vergilius-maro.webp?v=c337d3e9"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-08-08",
-          "ref": "B09X66RQRJ",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-23",
-          "ref": "https://en.wikipedia.org/wiki/Virgil",
           "type": "user"
         }
       ]
@@ -8761,29 +8687,6 @@
           "imported_at": "2026-10-29",
           "ref": "9328",
           "type": "librivox"
-        }
-      ]
-    },
-    "pyotr-kropotkin": {
-      "description": "Pyotr Kropotkin (1842–1921) was a Russian anarchist philosopher and geographer. He wrote The Conquest of Bread and Mutual Aid, and spent decades in exile in Switzerland, France and England.",
-      "id": "pyotr-kropotkin",
-      "license": "CC0-1.0",
-      "name": "Pyotr Kropotkin",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/pyotr-kropotkin.webp?v=64a7ba1b",
-        "flat": "https://assets.fanart.tv/people/flat/pyotr-kropotkin.webp?v=6ed88329",
-        "painted": "https://assets.fanart.tv/people/painted/pyotr-kropotkin.webp?v=388386ed"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B07JQGK29B",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-23",
-          "ref": "https://en.wikipedia.org/wiki/Peter_Kropotkin",
-          "type": "user"
         }
       ]
     },

@@ -1775,29 +1775,6 @@
         }
       ]
     },
-    "annina-braunmiller": {
-      "description": "Annina Braunmiller (born 1985) is a German former audiobook narrator, actress and dubbing artist who trained at the Stage School Hamburg. She read the German audiobooks of Twilight and Lauren Oliver's Delirium, and voiced Kristen Stewart's Bella Swan in the German versions of the Twilight films.",
-      "id": "annina-braunmiller",
-      "license": "CC0-1.0",
-      "name": "Annina Braunmiller",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/annina-braunmiller.webp?v=30e54ea7",
-        "flat": "https://assets.fanart.tv/people/flat/annina-braunmiller.webp?v=8a75cdcd",
-        "painted": "https://assets.fanart.tv/people/painted/annina-braunmiller.webp?v=ff2665db"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-30",
-          "ref": "B0GGR87WMD",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-26",
-          "ref": "https://de.wikipedia.org/wiki/Annina_Braunmiller-Jest",
-          "type": "user"
-        }
-      ]
-    },
     "annina-braunmiller-jest": {
       "description": "Annina Braunmiller-Jest (born 1985) is a German former actress, dubbing artist and narrator of audio dramas and audiobooks. Her narrations include Bis(s) zum Morgengrauen and Bis(s) zur Mittagsstunde.",
       "id": "annina-braunmiller-jest",
@@ -1816,6 +1793,16 @@
         },
         {
           "imported_at": "2026-12-23",
+          "ref": "https://de.wikipedia.org/wiki/Annina_Braunmiller-Jest",
+          "type": "user"
+        },
+        {
+          "imported_at": "2026-07-30",
+          "ref": "B0GGR87WMD",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-26",
           "ref": "https://de.wikipedia.org/wiki/Annina_Braunmiller-Jest",
           "type": "user"
         }
@@ -10559,6 +10546,7 @@
     "apollonius-of-rhodes": {
       "description": "Apollonius of Rhodes was an ancient Greek poet and scholar active in the third century BC. He wrote the Argonautica, an epic about Jason and the quest for the Golden Fleece, and served as a librarian at Alexandria.",
       "id": "apollonius-of-rhodes",
+      "librivox_author_id": 6053,
       "license": "CC0-1.0",
       "name": "Apollonius of Rhodes",
       "portraits": {
@@ -10576,21 +10564,7 @@
           "imported_at": "2026-12-23",
           "ref": "https://en.wikipedia.org/wiki/Apollonius_of_Rhodes",
           "type": "user"
-        }
-      ]
-    },
-    "apollonius-rhodius": {
-      "description": "Apollonius Rhodius was a Greek writer and scholar of the early 3rd century BC who worked at the Library of Alexandria. His epic Argonautica follows Jason's voyage in search of the Golden Fleece.",
-      "id": "apollonius-rhodius",
-      "librivox_author_id": 6053,
-      "license": "CC0-1.0",
-      "name": "Apollonius Rhodius",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/apollonius-rhodius.webp?v=498eb8fc",
-        "flat": "https://assets.fanart.tv/people/flat/apollonius-rhodius.webp?v=f0b05a27",
-        "painted": "https://assets.fanart.tv/people/painted/apollonius-rhodius.webp?v=7630bfc2"
-      },
-      "sources": [
+        },
         {
           "imported_at": "2026-07-29",
           "ref": "B002UZL3MW",
@@ -10600,11 +10574,6 @@
           "imported_at": "2026-10-28",
           "ref": "7028",
           "type": "librivox"
-        },
-        {
-          "imported_at": "2026-12-23",
-          "ref": "https://en.wikipedia.org/wiki/Apollonius_of_Rhodes",
-          "type": "user"
         }
       ]
     },

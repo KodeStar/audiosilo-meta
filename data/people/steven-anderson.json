@@ -2743,29 +2743,6 @@
         }
       ]
     },
-    "steven-menasche": {
-      "description": "Steven Menasche is an actor, musician and voice actor who studied percussion and theatre at Brooklyn College. His audiobook narrations include Gamify and Free Will.",
-      "id": "steven-menasche",
-      "license": "CC0-1.0",
-      "name": "Steven Menasche",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/steven-menasche.webp?v=3e6b24d5",
-        "flat": "https://assets.fanart.tv/people/flat/steven-menasche.webp?v=d2a30468",
-        "painted": "https://assets.fanart.tv/people/painted/steven-menasche.webp?v=c9d8905c"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-08-02",
-          "ref": "B015NL50YQ",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-23",
-          "ref": "https://web.archive.org/web/20230602014517/https://tantor.com/narrator/steve-menasche.html",
-          "type": "user"
-        }
-      ]
-    },
     "steven-michael-bohls": {
       "id": "steven-michael-bohls",
       "license": "CC0-1.0",
@@ -9076,6 +9053,7 @@
     "suetonius": {
       "description": "Suetonius, born around AD 69, was a historian of the early Roman Empire who died after AD 122. His major surviving work, The Twelve Caesars, gives biographies of a dozen Roman leaders, starting with Julius Caesar.",
       "id": "suetonius",
+      "librivox_author_id": 4891,
       "license": "CC0-1.0",
       "name": "Suetonius",
       "portraits": {
@@ -9093,6 +9071,11 @@
           "imported_at": "2026-12-23",
           "ref": "https://en.wikipedia.org/wiki/Suetonius",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-10-28",
+          "ref": "2376",
+          "type": "librivox"
         }
       ]
     },

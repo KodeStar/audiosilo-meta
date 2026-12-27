@@ -1405,23 +1405,6 @@
         }
       ]
     },
-    "jack-meloche": {
-      "id": "jack-meloche",
-      "license": "CC0-1.0",
-      "name": "Jack Meloche",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/jack-meloche.webp?v=6e05be91",
-        "flat": "https://assets.fanart.tv/people/flat/jack-meloche.webp?v=33a0e26d",
-        "painted": "https://assets.fanart.tv/people/painted/jack-meloche.webp?v=ab4d8440"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-25",
-          "ref": "1974976971",
-          "type": "audiosilo-books-import"
-        }
-      ]
-    },
     "jack-met": {
       "id": "jack-met",
       "license": "CC0-1.0",
@@ -3803,6 +3786,11 @@
           "imported_at": "2026-08-01",
           "ref": "B0CP2S1D86",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-07-25",
+          "ref": "1974976971",
+          "type": "audiosilo-books-import"
         }
       ]
     },
@@ -4810,6 +4798,11 @@
           "imported_at": "2026-12-26",
           "ref": "https://en.wikipedia.org/wiki/Jacob_Riis",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B0032EZ22C",
+          "type": "libex-import"
         }
       ]
     },
@@ -4991,7 +4984,11 @@
       ]
     },
     "jacob-burckhardt": {
+      "birth_year": 1818,
+      "death_year": 1897,
+      "description": "Jacob Christoph Burckhardt (1818–1897), a historian from Switzerland, studied art and culture. He wrote Civilisation of the Period of the Renaissance in Italy and Weltgeschichtliche Betrachtungen.",
       "id": "jacob-burckhardt",
+      "librivox_author_id": 5246,
       "license": "CC0-1.0",
       "name": "Jacob Burckhardt",
       "portraits": {
@@ -5004,6 +5001,16 @@
           "imported_at": "2026-07-29",
           "ref": "B002V8KJDM",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-10-28",
+          "ref": "3282",
+          "type": "librivox"
+        },
+        {
+          "imported_at": "2026-12-23",
+          "ref": "https://en.wikipedia.org/wiki/Jacob_Burckhardt",
+          "type": "user"
         }
       ]
     },
@@ -5082,32 +5089,6 @@
           "imported_at": "2026-10-27",
           "ref": "1778",
           "type": "librivox"
-        }
-      ]
-    },
-    "jacob-christoph-burckhardt": {
-      "birth_year": 1818,
-      "death_year": 1897,
-      "description": "Jacob Christoph Burckhardt (1818–1897), a historian from Switzerland, studied art and culture. He wrote Civilisation of the Period of the Renaissance in Italy and Weltgeschichtliche Betrachtungen.",
-      "id": "jacob-christoph-burckhardt",
-      "librivox_author_id": 5246,
-      "license": "CC0-1.0",
-      "name": "Jacob Christoph Burckhardt",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/jacob-christoph-burckhardt.webp?v=8931920f",
-        "flat": "https://assets.fanart.tv/people/flat/jacob-christoph-burckhardt.webp?v=9b772d23",
-        "painted": "https://assets.fanart.tv/people/painted/jacob-christoph-burckhardt.webp?v=5310968f"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-10-28",
-          "ref": "3282",
-          "type": "librivox"
-        },
-        {
-          "imported_at": "2026-12-23",
-          "ref": "https://en.wikipedia.org/wiki/Jacob_Burckhardt",
-          "type": "user"
         }
       ]
     },
@@ -5955,29 +5936,6 @@
           "imported_at": "2026-10-28",
           "ref": "7249",
           "type": "librivox"
-        }
-      ]
-    },
-    "jacob-riis": {
-      "description": "Jacob Riis (1849–1914) was a Danish-American journalist, photographer and social reformer who documented life in the New York slums. He wrote How the Other Half Lives and the autobiography The Making of an American, and was an early user of flash photography.",
-      "id": "jacob-riis",
-      "license": "CC0-1.0",
-      "name": "Jacob Riis",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/jacob-riis.webp?v=b54ab307",
-        "flat": "https://assets.fanart.tv/people/flat/jacob-riis.webp?v=7cedc9ea",
-        "painted": "https://assets.fanart.tv/people/painted/jacob-riis.webp?v=4f9115f7"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B0032EZ22C",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-26",
-          "ref": "https://en.wikipedia.org/wiki/Jacob_Riis",
-          "type": "user"
         }
       ]
     },

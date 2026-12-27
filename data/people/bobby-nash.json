@@ -289,29 +289,6 @@
         }
       ]
     },
-    "boccace": {
-      "description": "Boccace (1313–1375), or Giovanni Boccaccio in Italian, was a writer and poet from Italy and a Renaissance humanist. His works include The Decameron, a book of short tales, and On Famous Women.",
-      "id": "boccace",
-      "license": "CC0-1.0",
-      "name": "Boccace",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/boccace.webp?v=2a9b69c3",
-        "flat": "https://assets.fanart.tv/people/flat/boccace.webp?v=f9d302f9",
-        "painted": "https://assets.fanart.tv/people/painted/boccace.webp?v=f0182fb3"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B0777NBXKK",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-23",
-          "ref": "https://en.wikipedia.org/wiki/Giovanni_Boccaccio",
-          "type": "user"
-        }
-      ]
-    },
     "bode-brooks": {
       "id": "bode-brooks",
       "license": "CC0-1.0",
@@ -5038,6 +5015,7 @@
     "bradley-foster-smith": {
       "description": "Bradley Foster Smith is an actor, director and voice artist based in the US. His audiobook narrations include All Systems Red, and his creative work also extends to songwriting and cartooning.",
       "id": "bradley-foster-smith",
+      "librivox_reader_id": 5049,
       "license": "CC0-1.0",
       "name": "Bradley Foster Smith",
       "portraits": {
@@ -5055,6 +5033,16 @@
           "imported_at": "2026-12-23",
           "ref": "https://www.bradleyfostersmith.com/",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-07-17",
+          "ref": "1648813429",
+          "type": "audiosilo-books-import"
+        },
+        {
+          "imported_at": "2026-10-28",
+          "ref": "3985",
+          "type": "librivox"
         }
       ]
     },
@@ -5331,29 +5319,6 @@
           "imported_at": "2026-07-29",
           "ref": "0063048760",
           "type": "libex-import"
-        }
-      ]
-    },
-    "bradley-smith": {
-      "id": "bradley-smith",
-      "librivox_reader_id": 5049,
-      "license": "CC0-1.0",
-      "name": "Bradley Smith",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/bradley-smith.webp?v=cded529f",
-        "flat": "https://assets.fanart.tv/people/flat/bradley-smith.webp?v=507ea7e7",
-        "painted": "https://assets.fanart.tv/people/painted/bradley-smith.webp?v=07279bc7"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-17",
-          "ref": "1648813429",
-          "type": "audiosilo-books-import"
-        },
-        {
-          "imported_at": "2026-10-28",
-          "ref": "3985",
-          "type": "librivox"
         }
       ]
     },

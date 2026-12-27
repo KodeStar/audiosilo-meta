@@ -4166,26 +4166,6 @@
         }
       ]
     },
-    "paul-marie-verlaine": {
-      "birth_year": 1844,
-      "death_year": 1896,
-      "id": "paul-marie-verlaine",
-      "librivox_author_id": 445,
-      "license": "CC0-1.0",
-      "name": "Paul-Marie Verlaine",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/paul-marie-verlaine.webp?v=3bd4b6a8",
-        "flat": "https://assets.fanart.tv/people/flat/paul-marie-verlaine.webp?v=57ed1c77",
-        "painted": "https://assets.fanart.tv/people/painted/paul-marie-verlaine.webp?v=6367ba6c"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-10-27",
-          "ref": "1760",
-          "type": "librivox"
-        }
-      ]
-    },
     "paul-martelli": {
       "id": "paul-martelli",
       "license": "CC0-1.0",
@@ -7778,8 +7758,11 @@
       ]
     },
     "paul-verlaine": {
+      "birth_year": 1844,
+      "death_year": 1896,
       "description": "Paul Verlaine (1844–1896) was a French poet whose work is tied to Symbolism and the Decadent movement. He also wrote criticism, and his books include the collections Poèmes saturniens and Sagesse.",
       "id": "paul-verlaine",
+      "librivox_author_id": 445,
       "license": "CC0-1.0",
       "name": "Paul Verlaine",
       "portraits": {
@@ -7797,6 +7780,11 @@
           "imported_at": "2026-12-23",
           "ref": "https://en.wikipedia.org/wiki/Paul_Verlaine",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-10-27",
+          "ref": "1760",
+          "type": "librivox"
         }
       ]
     },

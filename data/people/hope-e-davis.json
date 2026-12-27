@@ -385,8 +385,11 @@
       ]
     },
     "horace": {
+      "birth_year": -65,
+      "death_year": -8,
       "description": "Horace (65 BC–8 BC), in Latin Quintus Horatius Flaccus, was a Roman lyric poet of the time of Augustus. He wrote the Odes, the Satires, the Epistles and the Epodes.",
       "id": "horace",
+      "librivox_author_id": 3050,
       "license": "CC0-1.0",
       "name": "Horace",
       "portraits": {
@@ -404,6 +407,11 @@
           "imported_at": "2026-12-23",
           "ref": "https://en.wikipedia.org/wiki/Horace",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-10-28",
+          "ref": "3021",
+          "type": "librivox"
         }
       ]
     },
@@ -2222,29 +2230,6 @@
           "imported_at": "2026-07-29",
           "ref": "B002V0RJ5G",
           "type": "libex-import"
-        }
-      ]
-    },
-    "howard-phillips-lovecraft": {
-      "description": "Howard Phillips Lovecraft (1890–1937) was an American author whose fiction spans horror, fantasy and science fiction. He created the Cthulhu Mythos and wrote The Call of Cthulhu and At the Mountains of Madness.",
-      "id": "howard-phillips-lovecraft",
-      "license": "CC0-1.0",
-      "name": "Howard Phillips Lovecraft",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/howard-phillips-lovecraft.webp?v=448a14e7",
-        "flat": "https://assets.fanart.tv/people/flat/howard-phillips-lovecraft.webp?v=10583fdf",
-        "painted": "https://assets.fanart.tv/people/painted/howard-phillips-lovecraft.webp?v=5176b815"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-08-02",
-          "ref": "B09D3YBFP3",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-23",
-          "ref": "https://en.wikipedia.org/wiki/H._P._Lovecraft",
-          "type": "user"
         }
       ]
     },
