@@ -878,8 +878,11 @@
       ]
     },
     "michel-de-montaigne": {
+      "birth_year": 1533,
+      "death_year": 1592,
       "description": "Michel de Montaigne (1533–1592) was a writer of the French Renaissance. He wrote the Essais, or Essays, a work mixing autobiography and anecdote with intellectual insight, which helped establish the essay as a literary genre.",
       "id": "michel-de-montaigne",
+      "librivox_author_id": 5004,
       "license": "CC0-1.0",
       "name": "Michel de Montaigne",
       "portraits": {
@@ -895,6 +898,26 @@
         },
         {
           "imported_at": "2026-12-23",
+          "ref": "https://en.wikipedia.org/wiki/Michel_de_Montaigne",
+          "type": "user"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B005NC866K",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-10-28",
+          "ref": "2625",
+          "type": "librivox"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B07P5F42GC",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-12-26",
           "ref": "https://en.wikipedia.org/wiki/Michel_de_Montaigne",
           "type": "user"
         }
@@ -945,37 +968,6 @@
           "imported_at": "2026-07-29",
           "ref": "B00TKIDHFI",
           "type": "libex-import"
-        }
-      ]
-    },
-    "michel-eyquem-de-montaigne": {
-      "birth_year": 1533,
-      "death_year": 1592,
-      "description": "Michel Eyquem de Montaigne (1533–1592) was a writer of the French Renaissance. He wrote the Essais, or Essays, which mix personal anecdote and autobiography with reflection, and he helped establish the essay as a literary form.",
-      "id": "michel-eyquem-de-montaigne",
-      "librivox_author_id": 5004,
-      "license": "CC0-1.0",
-      "name": "Michel Eyquem de Montaigne",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/michel-eyquem-de-montaigne.webp?v=788d3c23",
-        "flat": "https://assets.fanart.tv/people/flat/michel-eyquem-de-montaigne.webp?v=6612080b",
-        "painted": "https://assets.fanart.tv/people/painted/michel-eyquem-de-montaigne.webp?v=189344c9"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B005NC866K",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-10-28",
-          "ref": "2625",
-          "type": "librivox"
-        },
-        {
-          "imported_at": "2026-12-23",
-          "ref": "https://en.wikipedia.org/wiki/Michel_de_Montaigne",
-          "type": "user"
         }
       ]
     },

@@ -191,8 +191,10 @@
       ]
     },
     "apuleius": {
+      "death_year": 180,
       "description": "Apuleius (c. 124 – after 170) was a Latin prose writer, philosopher and rhetorician from Numidia in North Africa. He wrote the Metamorphoses, also called The Golden Ass, a novel about a man turned into a donkey.",
       "id": "apuleius",
+      "librivox_author_id": 2204,
       "license": "CC0-1.0",
       "name": "Apuleius",
       "portraits": {
@@ -210,6 +212,11 @@
           "imported_at": "2026-12-23",
           "ref": "https://en.wikipedia.org/wiki/Apuleius",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-10-28",
+          "ref": "3905",
+          "type": "librivox"
         }
       ]
     },
@@ -2882,6 +2889,11 @@
           "imported_at": "2026-12-26",
           "ref": "https://en.wikipedia.org/wiki/Arianna_Huffington",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B002V1OGLU",
+          "type": "libex-import"
         }
       ]
     },
@@ -2918,29 +2930,6 @@
           "imported_at": "2026-07-29",
           "ref": "B0C4BHDLY6",
           "type": "libex-import"
-        }
-      ]
-    },
-    "arianna-stassinopoulos-huffington": {
-      "description": "Arianna Stassinopoulos Huffington (born 1950) is a Greek-American writer whose biographies cover the opera singer Maria Callas and, in Picasso: Creator and Destroyer, the painter Pablo Picasso. An economics graduate of Cambridge, she went on to launch the wellbeing company Thrive Global in 2016.",
-      "id": "arianna-stassinopoulos-huffington",
-      "license": "CC0-1.0",
-      "name": "Arianna Stassinopoulos Huffington",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/arianna-stassinopoulos-huffington.webp?v=f3663201",
-        "flat": "https://assets.fanart.tv/people/flat/arianna-stassinopoulos-huffington.webp?v=7e3c58ec",
-        "painted": "https://assets.fanart.tv/people/painted/arianna-stassinopoulos-huffington.webp?v=b865c3ff"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B002V1OGLU",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-26",
-          "ref": "https://en.wikipedia.org/wiki/Arianna_Huffington",
-          "type": "user"
         }
       ]
     },
@@ -4234,46 +4223,6 @@
         }
       ]
     },
-    "aristote": {
-      "description": "Aristote (384–322 BC), known in English as Aristotle, was an ancient Greek philosopher whose writings range from the natural sciences to politics and the arts. He studied at Plato's Academy and founded the Peripatetic school in Athens.",
-      "id": "aristote",
-      "license": "CC0-1.0",
-      "name": "Aristote",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/aristote.webp?v=3972bc8a",
-        "flat": "https://assets.fanart.tv/people/flat/aristote.webp?v=0e0ac7b2",
-        "painted": "https://assets.fanart.tv/people/painted/aristote.webp?v=91f72e96"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-08-02",
-          "ref": "B073JDN82T",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-12-23",
-          "ref": "https://en.wikipedia.org/wiki/Aristotle",
-          "type": "user"
-        }
-      ]
-    },
-    "aristoteles": {
-      "id": "aristoteles",
-      "license": "CC0-1.0",
-      "name": "Aristoteles",
-      "portraits": {
-        "engraved": "https://assets.fanart.tv/people/engraved/aristoteles.webp?v=3972bc8a",
-        "flat": "https://assets.fanart.tv/people/flat/aristoteles.webp?v=0e0ac7b2",
-        "painted": "https://assets.fanart.tv/people/painted/aristoteles.webp?v=91f72e96"
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B07SJV7YBS",
-          "type": "libex-import"
-        }
-      ]
-    },
     "aristotelis-valaoritis": {
       "birth_year": 1824,
       "death_year": 1879,
@@ -4317,6 +4266,16 @@
           "imported_at": "2026-12-23",
           "ref": "https://en.wikipedia.org/wiki/Aristotle",
           "type": "user"
+        },
+        {
+          "imported_at": "2026-08-02",
+          "ref": "B073JDN82T",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B07SJV7YBS",
+          "type": "libex-import"
         }
       ]
     },
@@ -4838,14 +4797,7 @@
           "imported_at": "2026-07-29",
           "ref": "B01N5F3DF6",
           "type": "libex-import"
-        }
-      ]
-    },
-    "arlie-russell-hochschild-phd": {
-      "id": "arlie-russell-hochschild-phd",
-      "license": "CC0-1.0",
-      "name": "Arlie Russell Hochschild PhD",
-      "sources": [
+        },
         {
           "imported_at": "2026-07-29",
           "ref": "1684037891",
