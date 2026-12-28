@@ -1316,6 +1316,7 @@
         "seneca"
       ],
       "genres": [
+        "classics",
         "mythology",
         "philosophy",
         "politics"
@@ -1356,6 +1357,43 @@
             {
               "imported_at": "2026-10-09",
               "ref": "B0DVVBCVQV",
+              "type": "libex-import"
+            }
+          ],
+          "work": "on-the-shortness-of-life-lucius-annaeus-seneca"
+        },
+        "joseph-kent-2018": {
+          "abridged": false,
+          "added_at": "2026-07-29",
+          "asin": [
+            {
+              "asin": "B07BNZ44W3",
+              "region": "us"
+            },
+            {
+              "asin": "B07BNW1BX4",
+              "region": "uk"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91QlvNsmzvL.jpg",
+          "id": "joseph-kent-2018",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "joseph-kent"
+          ],
+          "publisher": "Combray Media",
+          "release_date": "2018-03-26",
+          "runtime_min": 57,
+          "sources": [
+            {
+              "imported_at": "2026-07-29",
+              "ref": "B07BNZ44W3",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B07BNW1BX4",
               "type": "libex-import"
             }
           ],
@@ -1527,6 +1565,11 @@
         {
           "imported_at": "2026-07-29",
           "ref": "B0DVTX2K9D",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B07BNZ44W3",
           "type": "libex-import"
         }
       ],
@@ -2043,67 +2086,6 @@
         }
       ],
       "title": "On the Shortness of Life, On the Happy Life, and Other Essays"
-    },
-    "on-the-shortness-of-life-seneca": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "seneca"
-      ],
-      "genres": [
-        "classics",
-        "philosophy",
-        "politics"
-      ],
-      "id": "on-the-shortness-of-life-seneca",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
-        "joseph-kent-2018": {
-          "abridged": false,
-          "added_at": "2026-07-29",
-          "asin": [
-            {
-              "asin": "B07BNZ44W3",
-              "region": "us"
-            },
-            {
-              "asin": "B07BNW1BX4",
-              "region": "uk"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91QlvNsmzvL.jpg",
-          "id": "joseph-kent-2018",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "joseph-kent"
-          ],
-          "publisher": "Combray Media",
-          "release_date": "2018-03-26",
-          "runtime_min": 57,
-          "sources": [
-            {
-              "imported_at": "2026-07-29",
-              "ref": "B07BNZ44W3",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B07BNW1BX4",
-              "type": "libex-import"
-            }
-          ],
-          "work": "on-the-shortness-of-life-seneca"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B07BNZ44W3",
-          "type": "libex-import"
-        }
-      ],
-      "title": "On the Shortness of Life"
     },
     "on-the-shoulders-of-giants": {
       "added_at": "2026-07-29",

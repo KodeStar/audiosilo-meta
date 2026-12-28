@@ -8759,6 +8759,8 @@
         "m-r-james"
       ],
       "genres": [
+        "horror",
+        "occult",
         "short-stories"
       ],
       "id": "the-ash-tree",
@@ -8868,31 +8870,7 @@
             }
           ],
           "work": "the-ash-tree"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-08-02",
-          "ref": "B0030GQFS2",
-          "type": "libex-import"
-        }
-      ],
-      "title": "The Ash-tree"
-    },
-    "the-ash-tree-m-r-james": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "m-r-james"
-      ],
-      "genres": [
-        "horror",
-        "occult",
-        "short-stories"
-      ],
-      "id": "the-ash-tree-m-r-james",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
+        },
         "david-suchet-2013": {
           "abridged": false,
           "added_at": "2026-07-29",
@@ -8928,17 +8906,22 @@
               "type": "libex-import"
             }
           ],
-          "work": "the-ash-tree-m-r-james"
+          "work": "the-ash-tree"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-08-02",
+          "ref": "B0030GQFS2",
+          "type": "libex-import"
+        },
         {
           "imported_at": "2026-07-29",
           "ref": "B00HAKIBSQ",
           "type": "libex-import"
         }
       ],
-      "title": "The Ash Tree"
+      "title": "The Ash-tree"
     },
     "the-ashe-walker-chronicles-prequel-saga": {
       "added_at": "2026-08-01",

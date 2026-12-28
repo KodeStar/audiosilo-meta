@@ -7109,7 +7109,8 @@
         "business",
         "health-wellness",
         "psychology",
-        "science"
+        "science",
+        "technology"
       ],
       "id": "the-design-of-everyday-things",
       "language": "en",
@@ -7151,33 +7152,7 @@
             }
           ],
           "work": "the-design-of-everyday-things"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B07L5YQDRT",
-          "type": "libex-import"
-        }
-      ],
-      "title": "The Design of Everyday Things"
-    },
-    "the-design-of-everyday-things-donald-a-norman": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "don-norman"
-      ],
-      "genres": [
-        "business",
-        "health-wellness",
-        "psychology",
-        "science",
-        "technology"
-      ],
-      "id": "the-design-of-everyday-things-donald-a-norman",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
+        },
         "peter-berkrot-2011": {
           "abridged": false,
           "added_at": "2026-07-29",
@@ -7436,10 +7411,15 @@
               "type": "libex-import"
             }
           ],
-          "work": "the-design-of-everyday-things-donald-a-norman"
+          "work": "the-design-of-everyday-things"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B07L5YQDRT",
+          "type": "libex-import"
+        },
         {
           "imported_at": "2026-07-29",
           "ref": "B005I5MDGQ",

@@ -3472,66 +3472,6 @@
       ],
       "title": "The Confessional"
     },
-    "the-confessions": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "saint-augustine-of-hippo"
-      ],
-      "genres": [
-        "biography-memoir",
-        "classics"
-      ],
-      "id": "the-confessions",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
-        "various-2020": {
-          "abridged": false,
-          "added_at": "2026-07-29",
-          "asin": [
-            {
-              "asin": "B087VTCLDW",
-              "region": "us"
-            },
-            {
-              "asin": "B087WC9VMS",
-              "region": "uk"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91P6Q1+wjhL.jpg",
-          "id": "various-2020",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "various"
-          ],
-          "publisher": "New City Press",
-          "release_date": "2020-05-01",
-          "runtime_min": 838,
-          "sources": [
-            {
-              "imported_at": "2026-07-29",
-              "ref": "B087VTCLDW",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B087WC9VMS",
-              "type": "libex-import"
-            }
-          ],
-          "work": "the-confessions"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B087VTCLDW",
-          "type": "libex-import"
-        }
-      ],
-      "title": "The Confessions"
-    },
     "the-confessions-of-arsene-lupin": {
       "added_at": "2026-07-25T17:12:12+01:00",
       "authors": [
@@ -6043,65 +5983,6 @@
       "language": "en",
       "license": "CC0-1.0",
       "recordings": {
-        "mark-meadows-2017": {
-          "abridged": false,
-          "added_at": "2026-07-29",
-          "asin": [
-            {
-              "asin": "B06XCWPR3Y",
-              "region": "us"
-            },
-            {
-              "asin": "B06XCKNJRR",
-              "region": "uk"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91PPQgjQjaL.jpg",
-          "id": "mark-meadows-2017",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "mark-meadows"
-          ],
-          "publisher": "Naxos AudioBooks",
-          "release_date": "2017-03-09",
-          "runtime_min": 890,
-          "sources": [
-            {
-              "imported_at": "2026-07-29",
-              "ref": "B06XCWPR3Y",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B06XCKNJRR",
-              "type": "libex-import"
-            }
-          ],
-          "work": "the-confessions-of-st-augustine"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B06XCWPR3Y",
-          "type": "libex-import"
-        }
-      ],
-      "title": "The Confessions of St. Augustine"
-    },
-    "the-confessions-of-st-augustine-saint-augustine": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "saint-augustine-of-hippo"
-      ],
-      "genres": [
-        "religion-spirituality"
-      ],
-      "id": "the-confessions-of-st-augustine-saint-augustine",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
         "david-mccallion-2015": {
           "abridged": false,
           "added_at": "2026-07-29",
@@ -6219,10 +6100,52 @@
               "type": "libex-import"
             }
           ],
-          "work": "the-confessions-of-st-augustine-saint-augustine"
+          "work": "the-confessions-of-st-augustine"
+        },
+        "mark-meadows-2017": {
+          "abridged": false,
+          "added_at": "2026-07-29",
+          "asin": [
+            {
+              "asin": "B06XCWPR3Y",
+              "region": "us"
+            },
+            {
+              "asin": "B06XCKNJRR",
+              "region": "uk"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91PPQgjQjaL.jpg",
+          "id": "mark-meadows-2017",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "mark-meadows"
+          ],
+          "publisher": "Naxos AudioBooks",
+          "release_date": "2017-03-09",
+          "runtime_min": 890,
+          "sources": [
+            {
+              "imported_at": "2026-07-29",
+              "ref": "B06XCWPR3Y",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B06XCKNJRR",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-confessions-of-st-augustine"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B06XCWPR3Y",
+          "type": "libex-import"
+        },
         {
           "imported_at": "2026-07-29",
           "ref": "B016V9T9DC",

@@ -383,115 +383,6 @@
       ],
       "title": "The SlipSpace Chronicles"
     },
-    "the-slithering-shadow": {
-      "added_at": "2026-07-30T14:42:56+01:00",
-      "authors": [
-        "robert-e-howard"
-      ],
-      "genres": [
-        "short-stories"
-      ],
-      "id": "the-slithering-shadow",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
-        "the-cybrarian-2021": {
-          "abridged": false,
-          "added_at": "2026-07-30T14:42:56+01:00",
-          "asin": [
-            {
-              "asin": "B09FYKB9KC",
-              "region": "us"
-            },
-            {
-              "asin": "B09FYGD4VK",
-              "region": "uk"
-            },
-            {
-              "asin": "B09FYHMHQ3",
-              "region": "de"
-            },
-            {
-              "asin": "B09FYGD4VJ",
-              "region": "ca"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 106231,
-              "start_ms": 0,
-              "title": "Opening Credits"
-            },
-            {
-              "length_ms": 3166133,
-              "start_ms": 106231,
-              "title": "Chapter 1"
-            },
-            {
-              "length_ms": 852172,
-              "start_ms": 3272364,
-              "title": "Chapter 2"
-            },
-            {
-              "length_ms": 788480,
-              "start_ms": 4124536,
-              "title": "Chapter 3"
-            },
-            {
-              "length_ms": 976700,
-              "start_ms": 4913016,
-              "title": "Chapter 4"
-            },
-            {
-              "length_ms": 174659,
-              "start_ms": 5889716,
-              "title": "End Credits"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91Ls5lYyRVL.jpg",
-          "id": "the-cybrarian-2021",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "the-cybrarian"
-          ],
-          "publisher": "Vein Studios",
-          "release_date": "2021-09-14",
-          "runtime_min": 100,
-          "sources": [
-            {
-              "imported_at": "2026-07-30",
-              "ref": "B09FYKB9KC",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-03",
-              "ref": "B09FYGD4VK",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-12-18",
-              "ref": "B09FYHMHQ3",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-12-18",
-              "ref": "B09FYGD4VJ",
-              "type": "libex-import"
-            }
-          ],
-          "work": "the-slithering-shadow"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-30",
-          "ref": "B09FYKB9KC",
-          "type": "libex-import"
-        }
-      ],
-      "title": "The Slithering Shadow"
-    },
     "the-slithering-shadow-robert-e-howard": {
       "added_at": "2026-07-30T14:42:56+01:00",
       "authors": [
@@ -503,6 +394,7 @@
         "epic-fantasy",
         "fantasy",
         "paranormal",
+        "short-stories",
         "thriller-suspense"
       ],
       "id": "the-slithering-shadow-robert-e-howard",
@@ -595,12 +487,104 @@
             }
           ],
           "work": "the-slithering-shadow-robert-e-howard"
+        },
+        "the-cybrarian-2021": {
+          "abridged": false,
+          "added_at": "2026-07-30T14:42:56+01:00",
+          "asin": [
+            {
+              "asin": "B09FYKB9KC",
+              "region": "us"
+            },
+            {
+              "asin": "B09FYGD4VK",
+              "region": "uk"
+            },
+            {
+              "asin": "B09FYHMHQ3",
+              "region": "de"
+            },
+            {
+              "asin": "B09FYGD4VJ",
+              "region": "ca"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 106231,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 3166133,
+              "start_ms": 106231,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 852172,
+              "start_ms": 3272364,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 788480,
+              "start_ms": 4124536,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 976700,
+              "start_ms": 4913016,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 174659,
+              "start_ms": 5889716,
+              "title": "End Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91Ls5lYyRVL.jpg",
+          "id": "the-cybrarian-2021",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "the-cybrarian"
+          ],
+          "publisher": "Vein Studios",
+          "release_date": "2021-09-14",
+          "runtime_min": 100,
+          "sources": [
+            {
+              "imported_at": "2026-07-30",
+              "ref": "B09FYKB9KC",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-03",
+              "ref": "B09FYGD4VK",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B09FYHMHQ3",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-18",
+              "ref": "B09FYGD4VJ",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-slithering-shadow-robert-e-howard"
         }
       },
       "sources": [
         {
           "imported_at": "2026-07-30",
           "ref": "B0D931FXR5",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-07-30",
+          "ref": "B09FYKB9KC",
           "type": "libex-import"
         }
       ],

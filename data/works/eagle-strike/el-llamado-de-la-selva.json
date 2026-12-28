@@ -2012,12 +2012,354 @@
         "l-frank-baum"
       ],
       "genres": [
-        "classics"
+        "action-adventure",
+        "childrens",
+        "classics",
+        "fairy-tales-folklore",
+        "fantasy"
       ],
       "id": "el-mago-de-oz",
       "language": "es",
       "license": "CC0-1.0",
       "recordings": {
+        "aery-talento-de-voz-2021": {
+          "abridged": false,
+          "added_at": "2026-08-01",
+          "asin": [
+            {
+              "asin": "B09JXTVT87",
+              "region": "us"
+            },
+            {
+              "asin": "B09JXXW5M1",
+              "region": "uk"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 21501,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 485668,
+              "start_ms": 21501,
+              "title": "CAPÍTULO 1. El ciclón"
+            },
+            {
+              "length_ms": 747287,
+              "start_ms": 507169,
+              "title": "CAPÍTULO 2. La conferencia con los Munchkings"
+            },
+            {
+              "length_ms": 695228,
+              "start_ms": 1254456,
+              "title": "CAPÍTULO 3. De cómo salvó Dorothy al Espantapájaros"
+            },
+            {
+              "length_ms": 540560,
+              "start_ms": 1949684,
+              "title": "CAPÍTULO 4. El camino del bosque"
+            },
+            {
+              "length_ms": 683409,
+              "start_ms": 2490244,
+              "title": "CAPÍTULO 5. El Leñador de Hojalata"
+            },
+            {
+              "length_ms": 542534,
+              "start_ms": 3173653,
+              "title": "CAPÍTULO 6. El León cobarde"
+            },
+            {
+              "length_ms": 662604,
+              "start_ms": 3716187,
+              "title": "CAPÍTULO 7. En busca del gran Oz"
+            },
+            {
+              "length_ms": 658099,
+              "start_ms": 4378791,
+              "title": "CAPÍTULO 8. El campo de amapolas"
+            },
+            {
+              "length_ms": 470552,
+              "start_ms": 5036890,
+              "title": "CAPÍTULO 9. La Reina de los ratones"
+            },
+            {
+              "length_ms": 671567,
+              "start_ms": 5507442,
+              "title": "CAPÍTULO 10. El guardían de la puerta"
+            },
+            {
+              "length_ms": 1218560,
+              "start_ms": 6179009,
+              "title": "CAPÍTULO 11. La Ciudad Esmeralda"
+            },
+            {
+              "length_ms": 1277538,
+              "start_ms": 7397569,
+              "title": "CAPÍTULO 12. En busca de la Bruja Maligna"
+            },
+            {
+              "length_ms": 414035,
+              "start_ms": 8675107,
+              "title": "CAPÍTULO 13. El rescate"
+            },
+            {
+              "length_ms": 683549,
+              "start_ms": 9089142,
+              "title": "CAPÍTULO 14. Los Monos Alados"
+            },
+            {
+              "length_ms": 998550,
+              "start_ms": 9772691,
+              "title": "CAPÍTULO 15. La identidad de Oz el Terrible"
+            },
+            {
+              "length_ms": 332579,
+              "start_ms": 10771241,
+              "title": "CAPÍTULO 16. La magia del gran farsante"
+            },
+            {
+              "length_ms": 387912,
+              "start_ms": 11103820,
+              "title": "CAPÍTULO 17. La partida del globo"
+            },
+            {
+              "length_ms": 423648,
+              "start_ms": 11491732,
+              "title": "CAPÍTULO 18. En camino al Sur"
+            },
+            {
+              "length_ms": 377417,
+              "start_ms": 11915380,
+              "title": "CAPÍTULO 19. El ataque de los árboles belicosos"
+            },
+            {
+              "length_ms": 566682,
+              "start_ms": 12292797,
+              "title": "CAPÍTULO 20. El delicado País de Porcelana"
+            },
+            {
+              "length_ms": 347045,
+              "start_ms": 12859479,
+              "title": "CAPÍTULO 21. El León llega a ser el Rey de las Bestias"
+            },
+            {
+              "length_ms": 341913,
+              "start_ms": 13206524,
+              "title": "CAPÍTULO 22. El País de los Quadlings"
+            },
+            {
+              "length_ms": 457293,
+              "start_ms": 13548437,
+              "title": "CAPÍTULO 23. Glinda otorga a Dorothy su deseo"
+            },
+            {
+              "length_ms": 32507,
+              "start_ms": 14005730,
+              "title": "CAPÍTULO 24. De nuevo en casa"
+            },
+            {
+              "length_ms": 14302,
+              "start_ms": 14038237,
+              "title": "End Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91cKlh+tNML.jpg",
+          "id": "aery-talento-de-voz-2021",
+          "language": "es",
+          "license": "CC0-1.0",
+          "narrators": [
+            "aery-talento-de-voz"
+          ],
+          "publisher": "Aery Mas",
+          "release_date": "2021-10-21",
+          "runtime_min": 234,
+          "sources": [
+            {
+              "imported_at": "2026-08-01",
+              "ref": "B09JXTVT87",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B09JXXW5M1",
+              "type": "libex-import"
+            }
+          ],
+          "work": "el-mago-de-oz"
+        },
+        "armando-hernandez-2022": {
+          "abridged": true,
+          "added_at": "2026-08-02",
+          "asin": [
+            {
+              "asin": "B0BDBX75KD",
+              "region": "us"
+            },
+            {
+              "asin": "B0BDBFDW4C",
+              "region": "uk"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 18552,
+              "start_ms": 0,
+              "title": "Capítulo 1"
+            },
+            {
+              "length_ms": 161123,
+              "start_ms": 18552,
+              "title": "Capítulo 2"
+            },
+            {
+              "length_ms": 482023,
+              "start_ms": 179675,
+              "title": "Capítulo 3"
+            },
+            {
+              "length_ms": 320087,
+              "start_ms": 661698,
+              "title": "Capítulo 4"
+            },
+            {
+              "length_ms": 211115,
+              "start_ms": 981785,
+              "title": "Capítulo 5"
+            },
+            {
+              "length_ms": 358910,
+              "start_ms": 1192900,
+              "title": "Capítulo 6"
+            },
+            {
+              "length_ms": 203035,
+              "start_ms": 1551810,
+              "title": "Capítulo 7"
+            },
+            {
+              "length_ms": 296379,
+              "start_ms": 1754845,
+              "title": "Capítulo 8"
+            },
+            {
+              "length_ms": 422138,
+              "start_ms": 2051224,
+              "title": "Capítulo 9"
+            },
+            {
+              "length_ms": 210628,
+              "start_ms": 2473362,
+              "title": "Capítulo 10"
+            },
+            {
+              "length_ms": 292130,
+              "start_ms": 2683990,
+              "title": "Capítulo 11"
+            },
+            {
+              "length_ms": 392974,
+              "start_ms": 2976120,
+              "title": "Capítulo 12"
+            },
+            {
+              "length_ms": 498741,
+              "start_ms": 3369094,
+              "title": "Capítulo 13"
+            },
+            {
+              "length_ms": 305621,
+              "start_ms": 3867835,
+              "title": "Capítulo 14"
+            },
+            {
+              "length_ms": 213623,
+              "start_ms": 4173456,
+              "title": "Capítulo 15"
+            },
+            {
+              "length_ms": 352037,
+              "start_ms": 4387079,
+              "title": "Capítulo 16"
+            },
+            {
+              "length_ms": 254583,
+              "start_ms": 4739116,
+              "title": "Capítulo 17"
+            },
+            {
+              "length_ms": 180999,
+              "start_ms": 4993699,
+              "title": "Capítulo 18"
+            },
+            {
+              "length_ms": 119629,
+              "start_ms": 5174698,
+              "title": "Capítulo 19"
+            },
+            {
+              "length_ms": 91579,
+              "start_ms": 5294327,
+              "title": "Capítulo 20"
+            },
+            {
+              "length_ms": 96641,
+              "start_ms": 5385906,
+              "title": "Capítulo 21"
+            },
+            {
+              "length_ms": 166301,
+              "start_ms": 5482547,
+              "title": "Capítulo 22"
+            },
+            {
+              "length_ms": 212044,
+              "start_ms": 5648848,
+              "title": "Capítulo 23"
+            },
+            {
+              "length_ms": 279986,
+              "start_ms": 5860892,
+              "title": "Capítulo 24"
+            },
+            {
+              "length_ms": 34876,
+              "start_ms": 6140878,
+              "title": "Capítulo 25"
+            },
+            {
+              "length_ms": 18575,
+              "start_ms": 6175754,
+              "title": "Capítulo 26"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81KtsFimscL.jpg",
+          "id": "armando-hernandez-2022",
+          "language": "es",
+          "license": "CC0-1.0",
+          "narrators": [
+            "armando-hernandez"
+          ],
+          "publisher": "Author's Republic",
+          "release_date": "2022-09-06",
+          "runtime_min": 103,
+          "sources": [
+            {
+              "imported_at": "2026-08-02",
+              "ref": "B0BDBX75KD",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B0BDBFDW4C",
+              "type": "libex-import"
+            }
+          ],
+          "work": "el-mago-de-oz"
+        },
         "sonia-roman-2020": {
           "abridged": false,
           "added_at": "2026-07-29",
@@ -2312,6 +2654,16 @@
           "imported_at": "2026-07-29",
           "ref": "B089QJ1MTT",
           "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-08-01",
+          "ref": "B09JXTVT87",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-08-02",
+          "ref": "B0BDBX75KD",
+          "type": "libex-import"
         }
       ],
       "title": "El mago de Oz"
@@ -2498,375 +2850,6 @@
         }
       ],
       "title": "El mago de Oz [The Wizard of Oz]"
-    },
-    "el-mago-de-oz-wonderful-wizard-of-oz": {
-      "added_at": "2026-08-01",
-      "authors": [
-        "l-frank-baum"
-      ],
-      "genres": [
-        "action-adventure",
-        "childrens",
-        "classics",
-        "fairy-tales-folklore",
-        "fantasy"
-      ],
-      "id": "el-mago-de-oz-wonderful-wizard-of-oz",
-      "language": "es",
-      "license": "CC0-1.0",
-      "recordings": {
-        "aery-talento-de-voz-2021": {
-          "abridged": false,
-          "added_at": "2026-08-01",
-          "asin": [
-            {
-              "asin": "B09JXTVT87",
-              "region": "us"
-            },
-            {
-              "asin": "B09JXXW5M1",
-              "region": "uk"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 21501,
-              "start_ms": 0,
-              "title": "Opening Credits"
-            },
-            {
-              "length_ms": 485668,
-              "start_ms": 21501,
-              "title": "CAPÍTULO 1. El ciclón"
-            },
-            {
-              "length_ms": 747287,
-              "start_ms": 507169,
-              "title": "CAPÍTULO 2. La conferencia con los Munchkings"
-            },
-            {
-              "length_ms": 695228,
-              "start_ms": 1254456,
-              "title": "CAPÍTULO 3. De cómo salvó Dorothy al Espantapájaros"
-            },
-            {
-              "length_ms": 540560,
-              "start_ms": 1949684,
-              "title": "CAPÍTULO 4. El camino del bosque"
-            },
-            {
-              "length_ms": 683409,
-              "start_ms": 2490244,
-              "title": "CAPÍTULO 5. El Leñador de Hojalata"
-            },
-            {
-              "length_ms": 542534,
-              "start_ms": 3173653,
-              "title": "CAPÍTULO 6. El León cobarde"
-            },
-            {
-              "length_ms": 662604,
-              "start_ms": 3716187,
-              "title": "CAPÍTULO 7. En busca del gran Oz"
-            },
-            {
-              "length_ms": 658099,
-              "start_ms": 4378791,
-              "title": "CAPÍTULO 8. El campo de amapolas"
-            },
-            {
-              "length_ms": 470552,
-              "start_ms": 5036890,
-              "title": "CAPÍTULO 9. La Reina de los ratones"
-            },
-            {
-              "length_ms": 671567,
-              "start_ms": 5507442,
-              "title": "CAPÍTULO 10. El guardían de la puerta"
-            },
-            {
-              "length_ms": 1218560,
-              "start_ms": 6179009,
-              "title": "CAPÍTULO 11. La Ciudad Esmeralda"
-            },
-            {
-              "length_ms": 1277538,
-              "start_ms": 7397569,
-              "title": "CAPÍTULO 12. En busca de la Bruja Maligna"
-            },
-            {
-              "length_ms": 414035,
-              "start_ms": 8675107,
-              "title": "CAPÍTULO 13. El rescate"
-            },
-            {
-              "length_ms": 683549,
-              "start_ms": 9089142,
-              "title": "CAPÍTULO 14. Los Monos Alados"
-            },
-            {
-              "length_ms": 998550,
-              "start_ms": 9772691,
-              "title": "CAPÍTULO 15. La identidad de Oz el Terrible"
-            },
-            {
-              "length_ms": 332579,
-              "start_ms": 10771241,
-              "title": "CAPÍTULO 16. La magia del gran farsante"
-            },
-            {
-              "length_ms": 387912,
-              "start_ms": 11103820,
-              "title": "CAPÍTULO 17. La partida del globo"
-            },
-            {
-              "length_ms": 423648,
-              "start_ms": 11491732,
-              "title": "CAPÍTULO 18. En camino al Sur"
-            },
-            {
-              "length_ms": 377417,
-              "start_ms": 11915380,
-              "title": "CAPÍTULO 19. El ataque de los árboles belicosos"
-            },
-            {
-              "length_ms": 566682,
-              "start_ms": 12292797,
-              "title": "CAPÍTULO 20. El delicado País de Porcelana"
-            },
-            {
-              "length_ms": 347045,
-              "start_ms": 12859479,
-              "title": "CAPÍTULO 21. El León llega a ser el Rey de las Bestias"
-            },
-            {
-              "length_ms": 341913,
-              "start_ms": 13206524,
-              "title": "CAPÍTULO 22. El País de los Quadlings"
-            },
-            {
-              "length_ms": 457293,
-              "start_ms": 13548437,
-              "title": "CAPÍTULO 23. Glinda otorga a Dorothy su deseo"
-            },
-            {
-              "length_ms": 32507,
-              "start_ms": 14005730,
-              "title": "CAPÍTULO 24. De nuevo en casa"
-            },
-            {
-              "length_ms": 14302,
-              "start_ms": 14038237,
-              "title": "End Credits"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91cKlh+tNML.jpg",
-          "id": "aery-talento-de-voz-2021",
-          "language": "es",
-          "license": "CC0-1.0",
-          "narrators": [
-            "aery-talento-de-voz"
-          ],
-          "publisher": "Aery Mas",
-          "release_date": "2021-10-21",
-          "runtime_min": 234,
-          "sources": [
-            {
-              "imported_at": "2026-08-01",
-              "ref": "B09JXTVT87",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B09JXXW5M1",
-              "type": "libex-import"
-            }
-          ],
-          "work": "el-mago-de-oz-wonderful-wizard-of-oz"
-        },
-        "armando-hernandez-2022": {
-          "abridged": true,
-          "added_at": "2026-08-02",
-          "asin": [
-            {
-              "asin": "B0BDBX75KD",
-              "region": "us"
-            },
-            {
-              "asin": "B0BDBFDW4C",
-              "region": "uk"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 18552,
-              "start_ms": 0,
-              "title": "Capítulo 1"
-            },
-            {
-              "length_ms": 161123,
-              "start_ms": 18552,
-              "title": "Capítulo 2"
-            },
-            {
-              "length_ms": 482023,
-              "start_ms": 179675,
-              "title": "Capítulo 3"
-            },
-            {
-              "length_ms": 320087,
-              "start_ms": 661698,
-              "title": "Capítulo 4"
-            },
-            {
-              "length_ms": 211115,
-              "start_ms": 981785,
-              "title": "Capítulo 5"
-            },
-            {
-              "length_ms": 358910,
-              "start_ms": 1192900,
-              "title": "Capítulo 6"
-            },
-            {
-              "length_ms": 203035,
-              "start_ms": 1551810,
-              "title": "Capítulo 7"
-            },
-            {
-              "length_ms": 296379,
-              "start_ms": 1754845,
-              "title": "Capítulo 8"
-            },
-            {
-              "length_ms": 422138,
-              "start_ms": 2051224,
-              "title": "Capítulo 9"
-            },
-            {
-              "length_ms": 210628,
-              "start_ms": 2473362,
-              "title": "Capítulo 10"
-            },
-            {
-              "length_ms": 292130,
-              "start_ms": 2683990,
-              "title": "Capítulo 11"
-            },
-            {
-              "length_ms": 392974,
-              "start_ms": 2976120,
-              "title": "Capítulo 12"
-            },
-            {
-              "length_ms": 498741,
-              "start_ms": 3369094,
-              "title": "Capítulo 13"
-            },
-            {
-              "length_ms": 305621,
-              "start_ms": 3867835,
-              "title": "Capítulo 14"
-            },
-            {
-              "length_ms": 213623,
-              "start_ms": 4173456,
-              "title": "Capítulo 15"
-            },
-            {
-              "length_ms": 352037,
-              "start_ms": 4387079,
-              "title": "Capítulo 16"
-            },
-            {
-              "length_ms": 254583,
-              "start_ms": 4739116,
-              "title": "Capítulo 17"
-            },
-            {
-              "length_ms": 180999,
-              "start_ms": 4993699,
-              "title": "Capítulo 18"
-            },
-            {
-              "length_ms": 119629,
-              "start_ms": 5174698,
-              "title": "Capítulo 19"
-            },
-            {
-              "length_ms": 91579,
-              "start_ms": 5294327,
-              "title": "Capítulo 20"
-            },
-            {
-              "length_ms": 96641,
-              "start_ms": 5385906,
-              "title": "Capítulo 21"
-            },
-            {
-              "length_ms": 166301,
-              "start_ms": 5482547,
-              "title": "Capítulo 22"
-            },
-            {
-              "length_ms": 212044,
-              "start_ms": 5648848,
-              "title": "Capítulo 23"
-            },
-            {
-              "length_ms": 279986,
-              "start_ms": 5860892,
-              "title": "Capítulo 24"
-            },
-            {
-              "length_ms": 34876,
-              "start_ms": 6140878,
-              "title": "Capítulo 25"
-            },
-            {
-              "length_ms": 18575,
-              "start_ms": 6175754,
-              "title": "Capítulo 26"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81KtsFimscL.jpg",
-          "id": "armando-hernandez-2022",
-          "language": "es",
-          "license": "CC0-1.0",
-          "narrators": [
-            "armando-hernandez"
-          ],
-          "publisher": "Author's Republic",
-          "release_date": "2022-09-06",
-          "runtime_min": 103,
-          "sources": [
-            {
-              "imported_at": "2026-08-02",
-              "ref": "B0BDBX75KD",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B0BDBFDW4C",
-              "type": "libex-import"
-            }
-          ],
-          "work": "el-mago-de-oz-wonderful-wizard-of-oz"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-08-01",
-          "ref": "B09JXTVT87",
-          "type": "libex-import"
-        },
-        {
-          "imported_at": "2026-08-02",
-          "ref": "B0BDBX75KD",
-          "type": "libex-import"
-        }
-      ],
-      "title": "El Mago de Oz [Wonderful Wizard of Oz]"
     },
     "el-mago-the-magician": {
       "added_at": "2026-07-29",

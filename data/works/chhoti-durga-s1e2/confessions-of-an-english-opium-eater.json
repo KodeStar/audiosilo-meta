@@ -5095,37 +5095,7 @@
             }
           ],
           "work": "confessions-saint-augustine"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B002V9Z1OI",
-          "type": "libex-import"
         },
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B002V0QOMA",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Confessions"
-    },
-    "confessions-st-augustine": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "saint-augustine-of-hippo",
-        "henry-chadwick"
-      ],
-      "genres": [
-        "biography-memoir",
-        "religion-spirituality",
-        "religious-fiction"
-      ],
-      "id": "confessions-st-augustine",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
         "s-d-cousins-2021": {
           "abridged": false,
           "added_at": "2026-07-29",
@@ -5161,13 +5131,65 @@
               "type": "libex-import"
             }
           ],
-          "work": "confessions-st-augustine"
+          "work": "confessions-saint-augustine"
+        },
+        "various-2020": {
+          "abridged": false,
+          "added_at": "2026-07-29",
+          "asin": [
+            {
+              "asin": "B087VTCLDW",
+              "region": "us"
+            },
+            {
+              "asin": "B087WC9VMS",
+              "region": "uk"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91P6Q1+wjhL.jpg",
+          "id": "various-2020",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "various"
+          ],
+          "publisher": "New City Press",
+          "release_date": "2020-05-01",
+          "runtime_min": 838,
+          "sources": [
+            {
+              "imported_at": "2026-07-29",
+              "ref": "B087VTCLDW",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B087WC9VMS",
+              "type": "libex-import"
+            }
+          ],
+          "work": "confessions-saint-augustine"
         }
       },
       "sources": [
         {
           "imported_at": "2026-07-29",
+          "ref": "B002V9Z1OI",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B002V0QOMA",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-07-29",
           "ref": "B09B4DR8SS",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B087VTCLDW",
           "type": "libex-import"
         }
       ],

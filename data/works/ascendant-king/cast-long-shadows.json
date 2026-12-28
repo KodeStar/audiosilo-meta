@@ -9888,6 +9888,8 @@
         "m-r-james"
       ],
       "genres": [
+        "horror",
+        "occult",
         "short-stories"
       ],
       "id": "casting-the-runes",
@@ -9937,12 +9939,61 @@
             }
           ],
           "work": "casting-the-runes"
+        },
+        "david-suchet-2013": {
+          "abridged": false,
+          "added_at": "2026-07-29",
+          "asin": [
+            {
+              "asin": "B00HAP914O",
+              "region": "us"
+            },
+            {
+              "asin": "B00HAPB5XO",
+              "region": "uk"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 3448860,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81TTmmQ3p0L.jpg",
+          "id": "david-suchet-2013",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "david-suchet"
+          ],
+          "publisher": "Audible Studios",
+          "release_date": "2013-12-24",
+          "runtime_min": 57,
+          "sources": [
+            {
+              "imported_at": "2026-07-29",
+              "ref": "B00HAP914O",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B00HAPB5XO",
+              "type": "libex-import"
+            }
+          ],
+          "work": "casting-the-runes"
         }
       },
       "sources": [
         {
           "imported_at": "2026-08-02",
           "ref": "B0030GQGNQ",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B00HAP914O",
           "type": "libex-import"
         }
       ],
@@ -10201,74 +10252,6 @@
         }
       ],
       "title": "Casting the Runes, and Other Classic Stories of the Supernatural"
-    },
-    "casting-the-runes-m-r-james": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "m-r-james"
-      ],
-      "genres": [
-        "horror",
-        "occult",
-        "short-stories"
-      ],
-      "id": "casting-the-runes-m-r-james",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
-        "david-suchet-2013": {
-          "abridged": false,
-          "added_at": "2026-07-29",
-          "asin": [
-            {
-              "asin": "B00HAP914O",
-              "region": "us"
-            },
-            {
-              "asin": "B00HAPB5XO",
-              "region": "uk"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 3448860,
-              "start_ms": 0,
-              "title": "Chapter 1"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81TTmmQ3p0L.jpg",
-          "id": "david-suchet-2013",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "david-suchet"
-          ],
-          "publisher": "Audible Studios",
-          "release_date": "2013-12-24",
-          "runtime_min": 57,
-          "sources": [
-            {
-              "imported_at": "2026-07-29",
-              "ref": "B00HAP914O",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B00HAPB5XO",
-              "type": "libex-import"
-            }
-          ],
-          "work": "casting-the-runes-m-r-james"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B00HAP914O",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Casting the Runes"
     },
     "casting-your-troubles-into-the-grand-canyon": {
       "added_at": "2026-07-29",

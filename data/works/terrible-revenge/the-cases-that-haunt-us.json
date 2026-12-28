@@ -6,10 +6,66 @@
         "john-e-douglas",
         "mark-olshaker"
       ],
+      "credits": [
+        {
+          "person": "john-e-douglas",
+          "role": "introduction"
+        },
+        {
+          "person": "mark-olshaker",
+          "role": "introduction"
+        }
+      ],
+      "genres": [
+        "biography-memoir",
+        "law",
+        "politics",
+        "science",
+        "social-sciences",
+        "true-crime"
+      ],
       "id": "the-cases-that-haunt-us",
       "language": "en",
       "license": "CC0-1.0",
       "recordings": {
+        "fred-sanders-2026": {
+          "abridged": false,
+          "added_at": "2026-07-29",
+          "asin": [
+            {
+              "asin": "B0G2KT6TNW",
+              "region": "us"
+            },
+            {
+              "asin": "B0G2L58RLP",
+              "region": "uk"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91qVIqBDm2L.jpg",
+          "id": "fred-sanders-2026",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "fred-sanders",
+            "malcolm-hillgardener"
+          ],
+          "publisher": "Simon & Schuster Audio",
+          "release_date": "2026-02-24",
+          "runtime_min": 868,
+          "sources": [
+            {
+              "imported_at": "2026-07-29",
+              "ref": "B0G2KT6TNW",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B0G2L58RLP",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-cases-that-haunt-us"
+        },
         "malcolm-hillgartner-2016": {
           "abridged": false,
           "added_at": "2026-07-17T09:08:56+00:00",
@@ -116,78 +172,7 @@
           "imported_at": "2026-07-17",
           "ref": "B01M9G1I6X",
           "type": "audiosilo-books-import"
-        }
-      ],
-      "title": "The Cases That Haunt Us"
-    },
-    "the-cases-that-haunt-us-mark-olshaker": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "mark-olshaker",
-        "john-e-douglas"
-      ],
-      "credits": [
-        {
-          "person": "john-e-douglas",
-          "role": "introduction"
         },
-        {
-          "person": "mark-olshaker",
-          "role": "introduction"
-        }
-      ],
-      "genres": [
-        "biography-memoir",
-        "law",
-        "politics",
-        "science",
-        "social-sciences",
-        "true-crime"
-      ],
-      "id": "the-cases-that-haunt-us-mark-olshaker",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
-        "fred-sanders-2026": {
-          "abridged": false,
-          "added_at": "2026-07-29",
-          "asin": [
-            {
-              "asin": "B0G2KT6TNW",
-              "region": "us"
-            },
-            {
-              "asin": "B0G2L58RLP",
-              "region": "uk"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91qVIqBDm2L.jpg",
-          "id": "fred-sanders-2026",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "fred-sanders",
-            "malcolm-hillgardener"
-          ],
-          "publisher": "Simon & Schuster Audio",
-          "release_date": "2026-02-24",
-          "runtime_min": 868,
-          "sources": [
-            {
-              "imported_at": "2026-07-29",
-              "ref": "B0G2KT6TNW",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B0G2L58RLP",
-              "type": "libex-import"
-            }
-          ],
-          "work": "the-cases-that-haunt-us-mark-olshaker"
-        }
-      },
-      "sources": [
         {
           "imported_at": "2026-07-29",
           "ref": "B0G2KT6TNW",

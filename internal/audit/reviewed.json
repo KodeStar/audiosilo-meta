@@ -1158,6 +1158,14 @@
   },
   {
     "decision": "assert",
+    "from": "19",
+    "op": "drop-membership",
+    "reason": "the series numbers the stories in publication order, where The Slithering Shadow is 5, the position its other record holds; 19 is a stray number past the end",
+    "series": "conan",
+    "target": "the-slithering-shadow"
+  },
+  {
+    "decision": "assert",
     "from": "8",
     "op": "drop-membership",
     "reason": "The Thirteenth Santa is the prequel novella in which Rebecca and Richie meet, numbered 0.5 on the first listing; the 2021 re-release's 8 places it after books it precedes",
@@ -8668,6 +8676,15 @@
     "target": "a-devils-queen"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "a-distant-mirror-barbara-tuchman"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "a-distant-mirror"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -9067,6 +9084,15 @@
     ],
     "reason": "different collections: Books K-N (positions 11-14) and Books O-R (positions 15-18)",
     "target": "a-to-z-mysteries-books-k-n"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "a-warning-to-the-curious-m-r-james"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "a-warning-to-the-curious"
   },
   {
     "decision": "reject",
@@ -9987,6 +10013,15 @@
     "target": "apollyon-tim-lahaye"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "apologia-pro-vita-sua-a-defense-of-ones-life"
+    ],
+    "reason": "the same book by the same author: the bracket only glosses the Latin title in English",
+    "target": "apologia-pro-vita-sua"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -10389,6 +10424,15 @@
     ],
     "reason": "different volumes: positions 1 and 6 of autumn, a year apart, and one title states Book 1",
     "target": "autumn-autumn-series-book-1"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "autumn-karl-ove-knausgaard"
+    ],
+    "reason": "the same book in the same 262-minute Edoardo Ballerini reading, released in the US by Recorded Books and in the UK by W. F. Howes",
+    "target": "autumn-karl-ove-knausgard"
   },
   {
     "decision": "assert",
@@ -11578,6 +11622,15 @@
     "target": "cast-in-time"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "casting-the-runes-m-r-james"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "casting-the-runes"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -11847,6 +11900,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "city-of-god-saint-augustine-of-hippo"
+    ],
+    "reason": "the same book by Augustine; Marcus Dods is the translator, not a co-author",
+    "target": "city-of-god-saint-augustine"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "city-of-the-dead-a-maximum-ride-novel"
     ],
     "reason": "the same novel read by the same narrator at the same length; the Cornerstone Digital UK record omits the co-author the book carries",
@@ -11878,6 +11940,15 @@
     ],
     "reason": "different volumes: positions 1 and 4 of clifton-falls, different narrators four years apart, and one title states Book 4",
     "target": "clifton-falls"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "clouds-of-witness-dorothy-sayers"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "clouds-of-witness"
   },
   {
     "decision": "assert",
@@ -12053,6 +12124,26 @@
     ],
     "reason": "not one book: separately named translation, no recording of it on the catalogued title: Pusey's Confessions",
     "target": "confessions-pusey-translation"
+  },
+  {
+    "decision": "reject",
+    "op": "merge-works",
+    "others": [
+      "confessions-outler-translation",
+      "confessions-pusey-translation"
+    ],
+    "reason": "not one book: separately named translations, no recording of either on the catalogued title: Outler's and Pusey's Confessions",
+    "target": "confessions-saint-augustine"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "confessions-st-augustine",
+      "the-confessions"
+    ],
+    "reason": "the same book by Augustine: neither title names a translation, and Henry Chadwick is the translator, not a co-author",
+    "target": "confessions-saint-augustine"
   },
   {
     "decision": "assert",
@@ -13143,6 +13234,15 @@
     "target": "der-flotenschreck"
   },
   {
+    "decision": "reject",
+    "op": "merge-works",
+    "others": [
+      "der-flusterer-im-dunkeln-h-p-lovecraft"
+    ],
+    "reason": "the 74-minute WinterZeit record is episode 8 of Chroniken des Grauens, a radio play Markus Winter wrote with its own frame story, not a reading of Lovecraft's novella",
+    "target": "der-flusterer-im-dunkeln"
+  },
+  {
     "decision": "assert",
     "op": "merge-works",
     "others": [
@@ -13927,6 +14027,15 @@
     "target": "domestic-decay"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "don-juan-tenorio-spanish-edition"
+    ],
+    "reason": "the same play by the same author in its original Spanish: Spanish Edition is a marketplace note",
+    "target": "don-juan-tenorio"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -14549,6 +14658,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "el-mago-de-oz-wonderful-wizard-of-oz"
+    ],
+    "reason": "the same novel in Spanish, Baum's The Wonderful Wizard of Oz; the bracket only repeats the English title, and the 103-minute reading is flagged abridged",
+    "target": "el-mago-de-oz"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "el-mago-de-oz-the-wizard-of-oz"
     ],
     "reason": "the same Spanish translation of Baum's The Wonderful Wizard of Oz, unabridged (234 min) vs abridged (103 min); the brackets only repeat the English title, and the survivor holds oz-spanish-edition@1",
@@ -15002,6 +15120,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "evelina-fanny-burney"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "evelina"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "even-the-dead-benjamin-black"
     ],
     "reason": "the same Quirke novel in US (John Keating) and UK (Sean Barrett) readings weeks apart; Benjamin Black is John Banville's pen name, not a different author",
@@ -15339,6 +15466,16 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "first-lensman-e-e-doc-smith",
+      "first-lensman-edward-elmer-smith"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "first-lensman"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "first-light-red-rain"
     ],
     "reason": "the same novella: the same narrator at the same 155-minute runtime, re-released by a different publisher, and the second title only adds the series name",
@@ -15415,6 +15552,15 @@
     ],
     "reason": "the same book: AmazonClassics Edition names the publisher's edition of the recording, not a different work",
     "target": "flatland-a-romance-of-many-dimensions"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "flatland"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "flatland-edwin-a-abbott"
   },
   {
     "decision": "reject",
@@ -15642,6 +15788,33 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "frankenstein-mary-wollstonecraft-shelley"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "frankenstein"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "frankenstein-or-the-modern-prometheus"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "frankenstein-or-the-modern-prometheus-mary-wollstonecraft-shelley"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "frankenstein-el-moderno-prometeo"
+    ],
+    "reason": "the same novel in Spanish: Spanish Edition is a marketplace note, and L. Costarias is the translator, not a co-author",
+    "target": "frankenstein-spanish-edition"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "free-fall-an-elvis-cole-and-joe-pike-novel-book-4"
     ],
     "reason": "the same book by the same author: \"Free Fall: An Elvis Cole and Joe Pike Novel, Book 4\" only adds a retailer series decoration to \"Free Fall\", and both sit at the same position of two spellings of one series",
@@ -15727,6 +15900,15 @@
     ],
     "reason": "series-designation duplicate (LibraForge benchmark follow-up): the same book by the same authors; gabby-duran-the-unsittables-alien-babysitting-adventures spells its title with an ampersand for \"and\" and is read by katie-schorr at 132 minutes against 132",
     "target": "gabby-duran-and-the-unsittables-alien-babysitting-adventures"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "galactic-patrol-e-e-doc-smith"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "galactic-patrol"
   },
   {
     "decision": "reject",
@@ -15954,6 +16136,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "god-and-the-state-michael-bakunin"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "god-and-the-state"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "gods-and-ends-dramatized-adaptation"
     ],
     "reason": "the same book by the same author: the decorated title names the dramatized full-cast production, which is a property of the recording, not of the work",
@@ -16077,6 +16268,15 @@
     ],
     "reason": "different volumes: positions 1, 2 and 3 of the-graviton-wars, with Book 2 and Book 3 in the titles",
     "target": "gravity-wave"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "gray-lensman-e-e-smith"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "gray-lensman"
   },
   {
     "decision": "reject",
@@ -16504,6 +16704,15 @@
     "target": "have-me"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "hbrs-10-must-reads-on-managing-yourself-with-bonus-article-how-will-you-measure-your-life-by-clayton"
+    ],
+    "reason": "the same collection in the same 446-minute Chris Kayser reading: the publisher states the same bonus article for both releases",
+    "target": "hbrs-10-must-reads-on-managing-yourself"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -16871,6 +17080,15 @@
     ],
     "reason": "the Audible Originals record is a full-cast radio play scripted by Anja Herrenbrück and John Beckmann, an adaptation by different writers, while honigtot-hanni-munzer is the reading of the novel",
     "target": "honigtot"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "hood-stephen-lawhead"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "hood-stephen-r-lawhead"
   },
   {
     "decision": "assert",
@@ -17349,6 +17567,15 @@
     ],
     "reason": "the same book: same narrator, same 728 min runtime and release date, the subtitle A Thriller is a marketing decoration and the UK vs US publisher is a marketplace note; the Terminal List 5 membership moves onto the survivor",
     "target": "in-the-blood"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "in-the-hall-of-the-dragon-king-stephen-lawhead"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "in-the-hall-of-the-dragon-king"
   },
   {
     "decision": "reject",
@@ -18034,6 +18261,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "king-solomons-mines-h-rider-haggard"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "king-solomons-mines"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "kingdom-of-the-necromancer-immersive-edition"
     ],
     "reason": "the same book: Audible lists both as The Hands of Aldulan Book 1 read by David Ilchert, and the Immersive Edition is the same narration with soundscapes and music meant to follow along with the book, a property of the recording",
@@ -18192,6 +18428,15 @@
     ],
     "reason": "same book and same production: one record per marketplace, the bracketed or suffixed title and series spellings are retailer decorations",
     "target": "la-catedral-del-mar"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "la-ciencia-de-hacerse-rico-the-science-of-getting-rich"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "la-ciencia-de-hacerse-rico-the-science-of-getting-rich-wallace-d-wattles"
   },
   {
     "decision": "assert",
@@ -18858,6 +19103,15 @@
     ],
     "reason": "different volumes: LibriVox projects 13429 (no volume number), 13789 (Vol 2) and 13921 (Vol 3) are three separate recordings of the volumes of Lives of the Most Remarkable Criminals; the slugs only read alike because Slugify cuts the long title at 100 characters",
     "target": "lives-of-the-most-remarkable-criminals-who-have-been-condemned-and-executed-for-arthur-l-hayward"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "lives-of-the-twelve-caesars-t-forester"
+    ],
+    "reason": "the same book by Suetonius: Alexander Thomson is the translator and T. Forester revised the translation, neither a co-author, and the 433-minute reading is flagged abridged",
+    "target": "lives-of-the-twelve-caesars"
   },
   {
     "decision": "reject",
@@ -20407,6 +20661,15 @@
     "target": "offenbarung-23-ultimative-sammlung"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "oh-whistle-and-ill-come-to-you-my-lad-m-r-james"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "oh-whistle-and-ill-come-to-you-my-lad"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -20488,6 +20751,15 @@
     ],
     "reason": "the same novel by Jack Kerouac, abridged (155 min, flagged) and unabridged; 50th Anniversary Edition names the edition, not a different text",
     "target": "on-the-road"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "on-the-shortness-of-life-seneca"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "on-the-shortness-of-life-lucius-annaeus-seneca"
   },
   {
     "decision": "reject",
@@ -20681,6 +20953,15 @@
     ],
     "reason": "the same novel by Anthony Trollope: the decorated title names the BBC Radio 4 Classic Serial dramatization, which is a property of the recording, not of the work",
     "target": "orley-farm"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "orthodoxy-gilbert-keith-chesterton"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "orthodoxy"
   },
   {
     "decision": "reject",
@@ -22571,6 +22852,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "the-satyricon"
+    ],
+    "reason": "the same book by Petronius: W. C. Firebaugh is the translator, not a co-author, and the titles differ by an article",
+    "target": "satyricon"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "savage-texas-dramatized-adaptation"
     ],
     "reason": "the same book by the same author: the decorated title names the dramatized full-cast production, which is a property of the recording, not of the work",
@@ -22603,6 +22893,15 @@
     ],
     "reason": "different volumes: positions 1 and 5 of saving-supervillains, and the second title states Book 5",
     "target": "saving-supervillains"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "scarlet-stephen-lawhead"
+    ],
+    "reason": "the same novel by the same author and reader: the decorated title only repeats the King Raven position",
+    "target": "scarlet-king-raven-trilogy-book-2"
   },
   {
     "decision": "assert",
@@ -23023,6 +23322,24 @@
     "target": "shawn-obrien-town-tamer"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "she-a-history-of-adventure"
+    ],
+    "reason": "the same novel by the same author: A History of Adventure is the book's own subtitle, and the shorter readings are flagged abridged",
+    "target": "she"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "she-henry-rider-haggard"
+    ],
+    "reason": "the same novel by the same author; the shorter readings are flagged abridged",
+    "target": "she"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -23109,6 +23426,15 @@
     ],
     "reason": "a collection versus a volume it contains: shopping-for-a-billionaire covers positions 1-5 (927 min) while the other record is Book 1 alone (151 min)",
     "target": "shopping-for-a-billionaire"
+  },
+  {
+    "decision": "reject",
+    "op": "merge-works",
+    "others": [
+      "short-stories-by-saki-hector-hugh-munro"
+    ],
+    "reason": "different selections under one title: the 688-minute Blackstone collection and the seven stories Stephen Fry reads in 78 minutes",
+    "target": "short-stories-by-saki"
   },
   {
     "decision": "reject",
@@ -23704,6 +24030,15 @@
     ],
     "reason": "the same Clive Cussler novel: \"FARGO Adventures #1\" is a retailer series decoration, and both records sit at slot 1 of the Fargo Adventures and its abridged spelling",
     "target": "spartan-gold"
+  },
+  {
+    "decision": "reject",
+    "op": "merge-works",
+    "others": [
+      "speaks-the-nightbird-dramatized-adaptation"
+    ],
+    "reason": "the two GraphicAudio releases on the record are Part 1 of 2 (646 min) and 2 of 2 (683 min) of a split dramatization, and a part of a split release is kept apart from the whole novel",
+    "target": "speaks-the-nightbird"
   },
   {
     "decision": "assert",
@@ -24856,6 +25191,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "the-aeneid-vergil"
+    ],
+    "reason": "the same epic by Virgil, credited to two spellings of the name until the person records were merged; neither title names a translation",
+    "target": "the-aeneid"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "the-afterlife-series-books-1-2"
     ],
     "reason": "the same two-book collection read by Rebecca Cade at the same length (585 vs 584 min) from two publishers",
@@ -24960,6 +25304,15 @@
     ],
     "reason": "different volumes: positions 2 and 3 of The Bodyguard series, different narrators",
     "target": "the-artifact-x-aratare"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-ash-tree-m-r-james"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-ash-tree"
   },
   {
     "decision": "reject",
@@ -25233,6 +25586,15 @@
     ],
     "reason": "a collection vs a volume it contains: the 1703-minute Books 1-4 set vs the 401-minute Vol. 1",
     "target": "the-book-of-siavon"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-book-of-tea"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-book-of-tea-kakuzo-okakura"
   },
   {
     "decision": "assert",
@@ -25624,6 +25986,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "the-cases-that-haunt-us-mark-olshaker"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-cases-that-haunt-us"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "the-cask-of-amontillado-dramatized",
       "the-cask-of-amontillado-edgar-allan-poe"
     ],
@@ -25752,6 +26123,24 @@
     ],
     "reason": "one book: The Compleat Angler by Izaak Walton with Charles Cotton (the Recorded Books listing credited Cotton as Joseph Cotton), in its Naxos and Recorded Books readings",
     "target": "the-compleat-angler-izaak-walton"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-confessions-of-st-augustine-saint-augustine"
+    ],
+    "reason": "the same book by Augustine: neither title names a translation, and R. S. Pine-Coffin is the translator, not a co-author",
+    "target": "the-confessions-of-st-augustine"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-conquest-of-bread"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-conquest-of-bread-peter-kropotkin"
   },
   {
     "decision": "assert",
@@ -25988,6 +26377,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "the-design-of-everyday-things-donald-a-norman"
+    ],
+    "reason": "the same book by the same author: the 2018 recording reads the revised and expanded edition, which explains the runtime gap to the 2011 one, and only one side states an edition",
+    "target": "the-design-of-everyday-things"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "the-detective-dramatized-adaptation"
     ],
     "reason": "the same book by the same author: the decorated title names the dramatized full-cast production, which is a property of the recording, not of the work",
@@ -26199,6 +26597,15 @@
     "target": "the-enchanted-castle-edith-nesbit"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-endless-knot-stephen-lawhead"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-endless-knot"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -26329,6 +26736,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "the-first-salute-barbara-tuchman"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-first-salute"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "five-red-herrings"
     ],
     "reason": "the same novel by the same author: the 213-minute BBC recording with Ian Carmichael is the full-cast radio dramatisation, a property of the recording, and the title only drops the article",
@@ -26361,6 +26777,15 @@
     ],
     "reason": "the same book and the same 151-minute Peter Coyote reading; Janet Mills is the publisher and editor, not a co-author",
     "target": "the-four-agreements"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-four-horsemen-richard-dawkins"
+    ],
+    "reason": "the same conversation by the same four speakers at the same length; Stephen Fry wrote the introduction",
+    "target": "the-four-horsemen"
   },
   {
     "decision": "assert",
@@ -26820,6 +27245,15 @@
     "target": "the-hunger-games"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-hunter-from-the-woods-dramatized-adaptation"
+    ],
+    "reason": "the same book by the same author: the decorated title names the GraphicAudio production, released whole, which is a property of the recording, not of the work",
+    "target": "the-hunter-from-the-woods"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -26912,6 +27346,15 @@
     ],
     "reason": "the same Robert Pinsky translation of the Inferno; Pinsky is the translator, not a co-author",
     "target": "the-inferno-of-dante"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-initiates-of-the-flame"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-initiates-of-the-flame-manly-p-hall"
   },
   {
     "decision": "reject",
@@ -27198,6 +27641,15 @@
     ],
     "reason": "the same novel in the same Suzy Jackson reading (496 and 497 minutes): the title only adds the retailer series decoration",
     "target": "the-last-legacy"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-last-man-mary-shelley"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-last-man-mary-wollstonecraft-shelley"
   },
   {
     "decision": "assert",
@@ -28065,6 +28517,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "the-paradise-war-stephen-lawhead"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-paradise-war"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "robert-ludlums-the-paris-option"
     ],
     "reason": "the same Covert-One novel: the \"Robert Ludlum's\" prefix is the brand on the cover, and both records sit at slot 3 of the Covert-One series and its abridged spelling",
@@ -28271,6 +28732,15 @@
     ],
     "reason": "the same book: \"The Promise: An Elvis Cole and Joe Pike Novel, Book 16\" and \"The Promise\" differ only by retailer decoration; both sit at 2 of scott-james-abridged and its canonical series, by the same author",
     "target": "the-promise-robert-crais"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-prophet-khalil-gibran"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-prophet-kahlil-gibran"
   },
   {
     "decision": "assert",
@@ -28668,9 +29138,27 @@
     "decision": "reject",
     "op": "merge-works",
     "others": [
+      "the-science-of-being-great-mitch-horowitz"
+    ],
+    "reason": "the Mitch Horowitz record is his Condensed Classics edition, a text he abridged and introduces and is credited for, not a recording of Wattles's book; the same ruling as the-science-of-getting-rich-mitch-horowitz",
+    "target": "the-science-of-being-great"
+  },
+  {
+    "decision": "reject",
+    "op": "merge-works",
+    "others": [
       "the-science-of-getting-rich-mitch-horowitz"
     ],
     "reason": "the Mitch Horowitz record is his Condensed Classics condensation, a rewritten text crediting him as author, not a recording of Wattles's book",
+    "target": "the-science-of-getting-rich"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-science-of-getting-rich-wallace-wattles"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
     "target": "the-science-of-getting-rich"
   },
   {
@@ -28911,6 +29399,15 @@
     "target": "the-sky-ghost"
   },
   {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-slithering-shadow-robert-e-howard"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-slithering-shadow"
+  },
+  {
     "decision": "reject",
     "op": "merge-works",
     "others": [
@@ -29128,6 +29625,15 @@
     ],
     "reason": "the same book: \"The Survivor: Mitch Rapp, Book #14\" and \"The Survivor\" differ only by retailer decoration; both sit at 14 of mitch-rapp-abridged and its canonical series, by the same author",
     "target": "the-survivor-vince-flynn"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-sword-and-the-flame-stephen-lawhead"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-sword-and-the-flame"
   },
   {
     "decision": "assert",
@@ -29630,6 +30136,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "the-warlords-of-nin-stephen-lawhead"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "the-warlords-of-nin"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "the-warship-the-rise-of-jain-2"
     ],
     "reason": "series-designation duplicate (LibraForge benchmark follow-up): the same book by the same authors; the-warship-the-rise-of-jain-2 spells its title with the series position the plain work holds (\"the rise of jain 2\") and is read by peter-noble at 1031 minutes against 1031",
@@ -29670,6 +30185,15 @@
     ],
     "reason": "a collection vs a volume it contains: The Werewolf M.D. Series holds books 1-2 at 537 minutes, Werewolf M.D. is book 1 at 272",
     "target": "the-werewolf-m-d-series"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-whole-brain-child-daniel-j-siegel"
+    ],
+    "reason": "the same book in the same reading by its two authors; the second record omits co-author Tina Payne Bryson",
+    "target": "the-whole-brain-child"
   },
   {
     "decision": "reject",
@@ -29753,6 +30277,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "the-wolfs-hour-dramatized-adaptation"
+    ],
+    "reason": "the same novel by the same author: the decorated title names the GraphicAudio production, which is a property of the recording, not of the work",
+    "target": "the-wolfs-hour"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "the-woman-in-white-amazonclassics-edition",
       "the-woman-in-white-dramatized"
     ],
@@ -29789,6 +30322,15 @@
     ],
     "reason": "one book: LibriVox project 2440 is the third LibriVox recording of Baum's novel, as a dramatic reading; \"(version 3) (Dramatic Reading)\" names the project, not the work (meta#2778)",
     "target": "the-wonderful-wizard-of-oz"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "the-wonderful-wizard-of-oz-annotated-l-frank-baum"
+    ],
+    "reason": "the same novel by Baum: Annotated is each publisher's edition note, which is a property of the recording",
+    "target": "the-wonderful-wizard-of-oz-annotated"
   },
   {
     "decision": "reject",
@@ -30612,6 +31154,15 @@
     "decision": "assert",
     "op": "merge-works",
     "others": [
+      "triplanetary-e-e-doc-smith"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "triplanetary"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
       "the-fabled-stables-trouble-with-tattle-tails"
     ],
     "reason": "series-designation duplicate (LibraForge benchmark follow-up): the same book by the same authors; the-fabled-stables-trouble-with-tattle-tails spells its title with the name of the series the book is listed in (\"the fabled stables\") and is read by gary-furlong, gildart-jackson, katherine-littrell, matthew-brenher, nano-nagle at 33 minutes against 33",
@@ -30662,6 +31213,15 @@
     ],
     "reason": "a collection versus a volume: true-crime-stories sits at 1-3 (423 minutes) and contains Volume 2 (142 minutes)",
     "target": "true-crime-stories"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "tuck-stephen-lawhead"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "tuck"
   },
   {
     "decision": "reject",
@@ -30878,6 +31438,15 @@
       "unnatural-death-a-lord-peter-wimsey-mystery-book-3"
     ],
     "reason": "series-designation duplicate (LibraForge benchmark follow-up): the same book by the same authors; unnatural-death-a-lord-peter-wimsey-mystery-book-3 spells its title with the series position the plain work holds (\"a lord peter wimsey mystery book 3\") and is read by ian-carmichael at 468 minutes against 468",
+    "target": "unnatural-death"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "unnatural-death-dorothy-sayers"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
     "target": "unnatural-death"
   },
   {
@@ -31613,6 +32182,15 @@
     ],
     "reason": "different volumes: positions 1, 2 and 3 of who-let-a-demon-lord-into-the-mage-tower, and the titles state Volume 2 and Volume 3",
     "target": "who-let-a-demon-lord-into-the-mage-tower"
+  },
+  {
+    "decision": "assert",
+    "op": "merge-works",
+    "others": [
+      "whose-body-dorothy-sayers"
+    ],
+    "reason": "the same book by the same author, credited to two spellings of the name until the person records were merged",
+    "target": "whose-body"
   },
   {
     "decision": "reject",
