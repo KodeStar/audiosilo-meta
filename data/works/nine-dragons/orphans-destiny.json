@@ -7908,6 +7908,9 @@
         "g-k-chesterton"
       ],
       "genres": [
+        "essays",
+        "history",
+        "literary-fiction",
         "philosophy",
         "politics",
         "religion-spirituality"
@@ -8602,96 +8605,7 @@
             }
           ],
           "work": "orthodoxy"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B004SH4TSK",
-          "type": "libex-import"
         },
-        {
-          "imported_at": "2026-07-29",
-          "ref": "1978679394",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Orthodoxy"
-    },
-    "orthodoxy-and-heterodoxy-finding-the-way-to-christ-in-a-complicated-religious-landscape": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "andrew-stephen-damick"
-      ],
-      "genres": [
-        "religion-spirituality"
-      ],
-      "id": "orthodoxy-and-heterodoxy-finding-the-way-to-christ-in-a-complicated-religious-landscape",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
-        "andrew-stephen-damick-2021": {
-          "abridged": false,
-          "added_at": "2026-07-29",
-          "asin": [
-            {
-              "asin": "B09G4WQP75",
-              "region": "us"
-            },
-            {
-              "asin": "B09G4HVMDD",
-              "region": "uk"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81HOte+VZ6L.jpg",
-          "id": "andrew-stephen-damick-2021",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "andrew-stephen-damick"
-          ],
-          "publisher": "Ancient Faith Publishing",
-          "release_date": "2021-09-14",
-          "runtime_min": 899,
-          "sources": [
-            {
-              "imported_at": "2026-07-29",
-              "ref": "B09G4WQP75",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B09G4HVMDD",
-              "type": "libex-import"
-            }
-          ],
-          "work": "orthodoxy-and-heterodoxy-finding-the-way-to-christ-in-a-complicated-religious-landscape"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B09G4WQP75",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Orthodoxy and Heterodoxy: Finding the Way to Christ in a Complicated Religious Landscape"
-    },
-    "orthodoxy-gilbert-keith-chesterton": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "g-k-chesterton"
-      ],
-      "genres": [
-        "essays",
-        "history",
-        "literary-fiction",
-        "religion-spirituality"
-      ],
-      "id": "orthodoxy-gilbert-keith-chesterton",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
         "stephen-gammond-2009": {
           "abridged": false,
           "added_at": "2026-07-29",
@@ -8783,10 +8697,20 @@
               "type": "libex-import"
             }
           ],
-          "work": "orthodoxy-gilbert-keith-chesterton"
+          "work": "orthodoxy"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B004SH4TSK",
+          "type": "libex-import"
+        },
+        {
+          "imported_at": "2026-07-29",
+          "ref": "1978679394",
+          "type": "libex-import"
+        },
         {
           "imported_at": "2026-07-29",
           "ref": "B00319EYTK",
@@ -8794,6 +8718,65 @@
         }
       ],
       "title": "Orthodoxy"
+    },
+    "orthodoxy-and-heterodoxy-finding-the-way-to-christ-in-a-complicated-religious-landscape": {
+      "added_at": "2026-07-29",
+      "authors": [
+        "andrew-stephen-damick"
+      ],
+      "genres": [
+        "religion-spirituality"
+      ],
+      "id": "orthodoxy-and-heterodoxy-finding-the-way-to-christ-in-a-complicated-religious-landscape",
+      "language": "en",
+      "license": "CC0-1.0",
+      "recordings": {
+        "andrew-stephen-damick-2021": {
+          "abridged": false,
+          "added_at": "2026-07-29",
+          "asin": [
+            {
+              "asin": "B09G4WQP75",
+              "region": "us"
+            },
+            {
+              "asin": "B09G4HVMDD",
+              "region": "uk"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81HOte+VZ6L.jpg",
+          "id": "andrew-stephen-damick-2021",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "andrew-stephen-damick"
+          ],
+          "publisher": "Ancient Faith Publishing",
+          "release_date": "2021-09-14",
+          "runtime_min": 899,
+          "sources": [
+            {
+              "imported_at": "2026-07-29",
+              "ref": "B09G4WQP75",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B09G4HVMDD",
+              "type": "libex-import"
+            }
+          ],
+          "work": "orthodoxy-and-heterodoxy-finding-the-way-to-christ-in-a-complicated-religious-landscape"
+        }
+      },
+      "sources": [
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B09G4WQP75",
+          "type": "libex-import"
+        }
+      ],
+      "title": "Orthodoxy and Heterodoxy: Finding the Way to Christ in a Complicated Religious Landscape"
     },
     "ortona": {
       "added_at": "2026-07-29",

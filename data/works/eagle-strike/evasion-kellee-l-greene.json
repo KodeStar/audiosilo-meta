@@ -9879,55 +9879,6 @@
           ],
           "work": "evelina"
         },
-        "judi-dench-2015": {
-          "abridged": false,
-          "added_at": "2026-07-29",
-          "asin": [
-            {
-              "asin": "B017WMYMZC",
-              "region": "us"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81Wnmp8o-kL.jpg",
-          "id": "judi-dench-2015",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "judi-dench",
-            "finty-williams",
-            "geoffrey-palmer"
-          ],
-          "publisher": "silksoundbooks Limited",
-          "release_date": "2015-11-13",
-          "runtime_min": 986,
-          "sources": [
-            {
-              "imported_at": "2026-07-29",
-              "ref": "B017WMYMZC",
-              "type": "libex-import"
-            }
-          ],
-          "work": "evelina"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B00JBNSKO0",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Evelina"
-    },
-    "evelina-fanny-burney": {
-      "added_at": "2026-10-27",
-      "authors": [
-        "fanny-burney"
-      ],
-      "id": "evelina-fanny-burney",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
         "great-plains": {
           "added_at": "2026-10-27",
           "archive_id": "evelina_0812_librivox",
@@ -10816,10 +10767,45 @@
               "type": "librivox"
             }
           ],
-          "work": "evelina-fanny-burney"
+          "work": "evelina"
+        },
+        "judi-dench-2015": {
+          "abridged": false,
+          "added_at": "2026-07-29",
+          "asin": [
+            {
+              "asin": "B017WMYMZC",
+              "region": "us"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81Wnmp8o-kL.jpg",
+          "id": "judi-dench-2015",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "judi-dench",
+            "finty-williams",
+            "geoffrey-palmer"
+          ],
+          "publisher": "silksoundbooks Limited",
+          "release_date": "2015-11-13",
+          "runtime_min": 986,
+          "sources": [
+            {
+              "imported_at": "2026-07-29",
+              "ref": "B017WMYMZC",
+              "type": "libex-import"
+            }
+          ],
+          "work": "evelina"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B00JBNSKO0",
+          "type": "libex-import"
+        },
         {
           "imported_at": "2026-10-27",
           "ref": "1913",

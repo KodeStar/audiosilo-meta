@@ -11419,7 +11419,11 @@
       ],
       "genres": [
         "action-adventure",
-        "classics"
+        "classics",
+        "historical-fiction",
+        "literary-fiction",
+        "mystery",
+        "thriller-suspense"
       ],
       "id": "king-solomons-mines",
       "language": "en",
@@ -11645,6 +11649,204 @@
             {
               "imported_at": "2026-11-18",
               "ref": "B07DTD8KH8",
+              "type": "libex-import"
+            }
+          ],
+          "work": "king-solomons-mines"
+        },
+        "b-j-harrison-2014": {
+          "abridged": false,
+          "added_at": "2026-08-02",
+          "asin": [
+            {
+              "asin": "B00OQT6YD8",
+              "region": "us"
+            },
+            {
+              "asin": "B00OQSTTG8",
+              "region": "de"
+            },
+            {
+              "asin": "B00OQSZ3KO",
+              "region": "uk"
+            },
+            {
+              "asin": "B0711GZ444",
+              "region": "ca"
+            },
+            {
+              "asin": "B00OQSORKG",
+              "region": "au"
+            },
+            {
+              "asin": "B0CBNBKMY7",
+              "region": "br"
+            },
+            {
+              "asin": "B079K2R7HQ",
+              "region": "in"
+            },
+            {
+              "asin": "B00OQT4EIK",
+              "region": "fr"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 249243,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 1247608,
+              "start_ms": 249243,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 1287407,
+              "start_ms": 1496851,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 1580350,
+              "start_ms": 2784258,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 1279280,
+              "start_ms": 4364608,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 1998634,
+              "start_ms": 5643888,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 1610815,
+              "start_ms": 7642522,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 2323017,
+              "start_ms": 9253337,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 1218026,
+              "start_ms": 11576354,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 1982334,
+              "start_ms": 12794380,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 1998309,
+              "start_ms": 14776714,
+              "title": "Chapter 11"
+            },
+            {
+              "length_ms": 2090121,
+              "start_ms": 16775023,
+              "title": "Chapter 12"
+            },
+            {
+              "length_ms": 1529591,
+              "start_ms": 18865144,
+              "title": "Chapter 13"
+            },
+            {
+              "length_ms": 1243475,
+              "start_ms": 20394735,
+              "title": "Chapter 14"
+            },
+            {
+              "length_ms": 2421284,
+              "start_ms": 21638210,
+              "title": "Chapter 15"
+            },
+            {
+              "length_ms": 1570226,
+              "start_ms": 24059494,
+              "title": "Chapter 16"
+            },
+            {
+              "length_ms": 1601991,
+              "start_ms": 25629720,
+              "title": "Chapter 17"
+            },
+            {
+              "length_ms": 1704066,
+              "start_ms": 27231711,
+              "title": "Chapter 18"
+            },
+            {
+              "length_ms": 1472099,
+              "start_ms": 28935777,
+              "title": "Chapter 19"
+            },
+            {
+              "length_ms": 1320612,
+              "start_ms": 30407876,
+              "title": "Chapter 20"
+            },
+            {
+              "length_ms": 858999,
+              "start_ms": 31728488,
+              "title": "Chapter 21"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/61h6HV0NfAL.jpg",
+          "id": "b-j-harrison-2014",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "b-j-harrison"
+          ],
+          "publisher": "B.J. Harrison",
+          "release_date": "2014-10-22",
+          "runtime_min": 543,
+          "sources": [
+            {
+              "imported_at": "2026-08-02",
+              "ref": "B00OQT6YD8",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B00OQSTTG8",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B00OQSZ3KO",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B0711GZ444",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B00OQSORKG",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B0CBNBKMY7",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B079K2R7HQ",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-20",
+              "ref": "B00OQT4EIK",
               "type": "libex-import"
             }
           ],
@@ -12148,656 +12350,6 @@
           ],
           "work": "king-solomons-mines"
         },
-        "deborah-kerr-2010": {
-          "abridged": true,
-          "added_at": "2026-08-02",
-          "asin": [
-            {
-              "asin": "B003LZ2UK4",
-              "region": "us"
-            },
-            {
-              "asin": "B004F21HG0",
-              "region": "uk"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 2950467,
-              "start_ms": 0,
-              "title": "Chapter 1"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/41f+iKhfU+L.jpg",
-          "id": "deborah-kerr-2010",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "deborah-kerr",
-            "stewart-granger"
-          ],
-          "publisher": "Saland Publishing",
-          "release_date": "2010-05-13",
-          "runtime_min": 49,
-          "sources": [
-            {
-              "imported_at": "2026-08-02",
-              "ref": "B003LZ2UK4",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B004F21HG0",
-              "type": "libex-import"
-            }
-          ],
-          "work": "king-solomons-mines"
-        },
-        "nigel-graham-2013": {
-          "abridged": true,
-          "added_at": "2026-08-02",
-          "asin": [
-            {
-              "asin": "B00TN1BOIO",
-              "region": "us"
-            },
-            {
-              "asin": "B00TN1T70G",
-              "region": "uk"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 812211,
-              "start_ms": 0,
-              "title": "Chapter 1"
-            },
-            {
-              "length_ms": 1021399,
-              "start_ms": 812211,
-              "title": "Chapter 2"
-            },
-            {
-              "length_ms": 763774,
-              "start_ms": 1833610,
-              "title": "Chapter 3"
-            },
-            {
-              "length_ms": 915609,
-              "start_ms": 2597384,
-              "title": "Chapter 4"
-            },
-            {
-              "length_ms": 1286293,
-              "start_ms": 3512993,
-              "title": "Chapter 5"
-            },
-            {
-              "length_ms": 1189419,
-              "start_ms": 4799286,
-              "title": "Chapter 6"
-            },
-            {
-              "length_ms": 943705,
-              "start_ms": 5988705,
-              "title": "Chapter 7"
-            },
-            {
-              "length_ms": 1105386,
-              "start_ms": 6932410,
-              "title": "Chapter 8"
-            },
-            {
-              "length_ms": 982599,
-              "start_ms": 8037796,
-              "title": "Chapter 9"
-            },
-            {
-              "length_ms": 1744933,
-              "start_ms": 9020395,
-              "title": "Chapter 10"
-            },
-            {
-              "length_ms": 1430303,
-              "start_ms": 10765328,
-              "title": "Chapter 11"
-            },
-            {
-              "length_ms": 799231,
-              "start_ms": 12195631,
-              "title": "Chapter 12"
-            },
-            {
-              "length_ms": 1241223,
-              "start_ms": 12994862,
-              "title": "Chapter 13"
-            },
-            {
-              "length_ms": 1554831,
-              "start_ms": 14236085,
-              "title": "Chapter 14"
-            },
-            {
-              "length_ms": 1360573,
-              "start_ms": 15790916,
-              "title": "Chapter 15"
-            },
-            {
-              "length_ms": 1538113,
-              "start_ms": 17151489,
-              "title": "Chapter 16"
-            },
-            {
-              "length_ms": 815578,
-              "start_ms": 18689602,
-              "title": "Chapter 17"
-            },
-            {
-              "length_ms": 1663385,
-              "start_ms": 19505180,
-              "title": "Chapter 18"
-            },
-            {
-              "length_ms": 813674,
-              "start_ms": 21168565,
-              "title": "Chapter 19"
-            },
-            {
-              "length_ms": 806754,
-              "start_ms": 21982239,
-              "title": "Chapter 20"
-            },
-            {
-              "length_ms": 1031221,
-              "start_ms": 22788993,
-              "title": "Chapter 21"
-            },
-            {
-              "length_ms": 745082,
-              "start_ms": 23820214,
-              "title": "Chapter 22"
-            },
-            {
-              "length_ms": 1507486,
-              "start_ms": 24565296,
-              "title": "Chapter 23"
-            },
-            {
-              "length_ms": 1369095,
-              "start_ms": 26072782,
-              "title": "Chapter 24"
-            },
-            {
-              "length_ms": 787064,
-              "start_ms": 27441877,
-              "title": "Chapter 25"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/71v+geq2HYL.jpg",
-          "id": "nigel-graham-2013",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "nigel-graham"
-          ],
-          "publisher": "Books Be Spoken",
-          "release_date": "2013-03-26",
-          "runtime_min": 470,
-          "sources": [
-            {
-              "imported_at": "2026-08-02",
-              "ref": "B00TN1BOIO",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B00TN1T70G",
-              "type": "libex-import"
-            }
-          ],
-          "work": "king-solomons-mines"
-        },
-        "simon-prebble-2011": {
-          "abridged": false,
-          "added_at": "2026-08-02",
-          "asin": [
-            {
-              "asin": "B004IAI5BE",
-              "region": "us"
-            },
-            {
-              "asin": "B004IAK5KI",
-              "region": "uk"
-            },
-            {
-              "asin": "B0711LCJ9N",
-              "region": "ca"
-            },
-            {
-              "asin": "B00FPG1DHS",
-              "region": "au"
-            },
-            {
-              "asin": "B0BQZWMQHM",
-              "region": "br"
-            },
-            {
-              "asin": "B004IAK6AW",
-              "region": "de"
-            },
-            {
-              "asin": "B07YRM2LSW",
-              "region": "es"
-            },
-            {
-              "asin": "B008RQTC4O",
-              "region": "fr"
-            },
-            {
-              "asin": "B01N0T8BQN",
-              "region": "in"
-            },
-            {
-              "asin": "1452670625",
-              "region": "it"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 231503,
-              "start_ms": 0,
-              "title": "Chapter 1"
-            },
-            {
-              "length_ms": 1248908,
-              "start_ms": 231503,
-              "title": "Chapter 2"
-            },
-            {
-              "length_ms": 1297485,
-              "start_ms": 1480411,
-              "title": "Chapter 3"
-            },
-            {
-              "length_ms": 1521650,
-              "start_ms": 2777896,
-              "title": "Chapter 4"
-            },
-            {
-              "length_ms": 1289079,
-              "start_ms": 4299546,
-              "title": "Chapter 5"
-            },
-            {
-              "length_ms": 1958278,
-              "start_ms": 5588625,
-              "title": "Chapter 6"
-            },
-            {
-              "length_ms": 1676666,
-              "start_ms": 7546903,
-              "title": "Chapter 7"
-            },
-            {
-              "length_ms": 2258233,
-              "start_ms": 9223569,
-              "title": "Chapter 8"
-            },
-            {
-              "length_ms": 1205673,
-              "start_ms": 11481802,
-              "title": "Chapter 9"
-            },
-            {
-              "length_ms": 1897302,
-              "start_ms": 12687475,
-              "title": "Chapter 10"
-            },
-            {
-              "length_ms": 1857736,
-              "start_ms": 14584777,
-              "title": "Chapter 11"
-            },
-            {
-              "length_ms": 1983309,
-              "start_ms": 16442513,
-              "title": "Chapter 12"
-            },
-            {
-              "length_ms": 1485891,
-              "start_ms": 18425822,
-              "title": "Chapter 13"
-            },
-            {
-              "length_ms": 1259775,
-              "start_ms": 19911713,
-              "title": "Chapter 14"
-            },
-            {
-              "length_ms": 2437027,
-              "start_ms": 21171488,
-              "title": "Chapter 15"
-            },
-            {
-              "length_ms": 1465086,
-              "start_ms": 23608515,
-              "title": "Chapter 16"
-            },
-            {
-              "length_ms": 1592471,
-              "start_ms": 25073601,
-              "title": "Chapter 17"
-            },
-            {
-              "length_ms": 1636960,
-              "start_ms": 26666072,
-              "title": "Chapter 18"
-            },
-            {
-              "length_ms": 1484220,
-              "start_ms": 28303032,
-              "title": "Chapter 19"
-            },
-            {
-              "length_ms": 1276354,
-              "start_ms": 29787252,
-              "title": "Chapter 20"
-            },
-            {
-              "length_ms": 778983,
-              "start_ms": 31063606,
-              "title": "Chapter 21"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/91FWZxt5UML.jpg",
-          "id": "simon-prebble-2011",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "simon-prebble"
-          ],
-          "publisher": "Tantor Audio",
-          "release_date": "2011-01-13",
-          "runtime_min": 530,
-          "sources": [
-            {
-              "imported_at": "2026-08-02",
-              "ref": "B004IAI5BE",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B004IAK5KI",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B0711LCJ9N",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B00FPG1DHS",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B0BQZWMQHM",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B004IAK6AW",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B07YRM2LSW",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B008RQTC4O",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B01N0T8BQN",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "1452670625",
-              "type": "libex-import"
-            }
-          ],
-          "work": "king-solomons-mines"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-08-01",
-          "ref": "B00W8FRDMS",
-          "type": "libex-import"
-        }
-      ],
-      "title": "King Solomon's Mines"
-    },
-    "king-solomons-mines-h-rider-haggard": {
-      "added_at": "2026-08-01",
-      "authors": [
-        "h-rider-haggard"
-      ],
-      "genres": [
-        "action-adventure",
-        "classics",
-        "historical-fiction",
-        "literary-fiction",
-        "mystery",
-        "thriller-suspense"
-      ],
-      "id": "king-solomons-mines-h-rider-haggard",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
-        "b-j-harrison-2014": {
-          "abridged": false,
-          "added_at": "2026-08-02",
-          "asin": [
-            {
-              "asin": "B00OQT6YD8",
-              "region": "us"
-            },
-            {
-              "asin": "B00OQSTTG8",
-              "region": "de"
-            },
-            {
-              "asin": "B00OQSZ3KO",
-              "region": "uk"
-            },
-            {
-              "asin": "B0711GZ444",
-              "region": "ca"
-            },
-            {
-              "asin": "B00OQSORKG",
-              "region": "au"
-            },
-            {
-              "asin": "B0CBNBKMY7",
-              "region": "br"
-            },
-            {
-              "asin": "B079K2R7HQ",
-              "region": "in"
-            },
-            {
-              "asin": "B00OQT4EIK",
-              "region": "fr"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 249243,
-              "start_ms": 0,
-              "title": "Chapter 1"
-            },
-            {
-              "length_ms": 1247608,
-              "start_ms": 249243,
-              "title": "Chapter 2"
-            },
-            {
-              "length_ms": 1287407,
-              "start_ms": 1496851,
-              "title": "Chapter 3"
-            },
-            {
-              "length_ms": 1580350,
-              "start_ms": 2784258,
-              "title": "Chapter 4"
-            },
-            {
-              "length_ms": 1279280,
-              "start_ms": 4364608,
-              "title": "Chapter 5"
-            },
-            {
-              "length_ms": 1998634,
-              "start_ms": 5643888,
-              "title": "Chapter 6"
-            },
-            {
-              "length_ms": 1610815,
-              "start_ms": 7642522,
-              "title": "Chapter 7"
-            },
-            {
-              "length_ms": 2323017,
-              "start_ms": 9253337,
-              "title": "Chapter 8"
-            },
-            {
-              "length_ms": 1218026,
-              "start_ms": 11576354,
-              "title": "Chapter 9"
-            },
-            {
-              "length_ms": 1982334,
-              "start_ms": 12794380,
-              "title": "Chapter 10"
-            },
-            {
-              "length_ms": 1998309,
-              "start_ms": 14776714,
-              "title": "Chapter 11"
-            },
-            {
-              "length_ms": 2090121,
-              "start_ms": 16775023,
-              "title": "Chapter 12"
-            },
-            {
-              "length_ms": 1529591,
-              "start_ms": 18865144,
-              "title": "Chapter 13"
-            },
-            {
-              "length_ms": 1243475,
-              "start_ms": 20394735,
-              "title": "Chapter 14"
-            },
-            {
-              "length_ms": 2421284,
-              "start_ms": 21638210,
-              "title": "Chapter 15"
-            },
-            {
-              "length_ms": 1570226,
-              "start_ms": 24059494,
-              "title": "Chapter 16"
-            },
-            {
-              "length_ms": 1601991,
-              "start_ms": 25629720,
-              "title": "Chapter 17"
-            },
-            {
-              "length_ms": 1704066,
-              "start_ms": 27231711,
-              "title": "Chapter 18"
-            },
-            {
-              "length_ms": 1472099,
-              "start_ms": 28935777,
-              "title": "Chapter 19"
-            },
-            {
-              "length_ms": 1320612,
-              "start_ms": 30407876,
-              "title": "Chapter 20"
-            },
-            {
-              "length_ms": 858999,
-              "start_ms": 31728488,
-              "title": "Chapter 21"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/61h6HV0NfAL.jpg",
-          "id": "b-j-harrison-2014",
-          "language": "en",
-          "license": "CC0-1.0",
-          "narrators": [
-            "b-j-harrison"
-          ],
-          "publisher": "B.J. Harrison",
-          "release_date": "2014-10-22",
-          "runtime_min": 543,
-          "sources": [
-            {
-              "imported_at": "2026-08-02",
-              "ref": "B00OQT6YD8",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B00OQSTTG8",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-09",
-              "ref": "B00OQSZ3KO",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B0711GZ444",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B00OQSORKG",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B0CBNBKMY7",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-11-18",
-              "ref": "B079K2R7HQ",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-12-20",
-              "ref": "B00OQT4EIK",
-              "type": "libex-import"
-            }
-          ],
-          "work": "king-solomons-mines-h-rider-haggard"
-        },
         "david-sturzaker-2017": {
           "abridged": false,
           "added_at": "2026-08-02",
@@ -12847,7 +12399,52 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
+        },
+        "deborah-kerr-2010": {
+          "abridged": true,
+          "added_at": "2026-08-02",
+          "asin": [
+            {
+              "asin": "B003LZ2UK4",
+              "region": "us"
+            },
+            {
+              "asin": "B004F21HG0",
+              "region": "uk"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 2950467,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/41f+iKhfU+L.jpg",
+          "id": "deborah-kerr-2010",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "deborah-kerr",
+            "stewart-granger"
+          ],
+          "publisher": "Saland Publishing",
+          "release_date": "2010-05-13",
+          "runtime_min": 49,
+          "sources": [
+            {
+              "imported_at": "2026-08-02",
+              "ref": "B003LZ2UK4",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B004F21HG0",
+              "type": "libex-import"
+            }
+          ],
+          "work": "king-solomons-mines"
         },
         "felbrigg-napoleon-herriot-2016": {
           "abridged": false,
@@ -13018,7 +12615,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "jack-sondericker-2007": {
           "abridged": false,
@@ -13133,7 +12730,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "jason-smith-2026": {
           "abridged": false,
@@ -13345,7 +12942,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "jim-ellis-2019": {
           "abridged": false,
@@ -13538,7 +13135,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "john-nicholson": {
           "added_at": "2026-10-27",
@@ -13693,7 +13290,7 @@
               "type": "librivox"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "john-nicholson-2018": {
           "abridged": false,
@@ -13901,7 +13498,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "john-rayburn-2021": {
           "abridged": false,
@@ -14126,7 +13723,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "michael-ward-2026": {
           "abridged": false,
@@ -14356,7 +13953,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "nathaniel-priestley-2026": {
           "abridged": false,
@@ -14560,7 +14157,171 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
+        },
+        "nigel-graham-2013": {
+          "abridged": true,
+          "added_at": "2026-08-02",
+          "asin": [
+            {
+              "asin": "B00TN1BOIO",
+              "region": "us"
+            },
+            {
+              "asin": "B00TN1T70G",
+              "region": "uk"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 812211,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 1021399,
+              "start_ms": 812211,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 763774,
+              "start_ms": 1833610,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 915609,
+              "start_ms": 2597384,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 1286293,
+              "start_ms": 3512993,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 1189419,
+              "start_ms": 4799286,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 943705,
+              "start_ms": 5988705,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 1105386,
+              "start_ms": 6932410,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 982599,
+              "start_ms": 8037796,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 1744933,
+              "start_ms": 9020395,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 1430303,
+              "start_ms": 10765328,
+              "title": "Chapter 11"
+            },
+            {
+              "length_ms": 799231,
+              "start_ms": 12195631,
+              "title": "Chapter 12"
+            },
+            {
+              "length_ms": 1241223,
+              "start_ms": 12994862,
+              "title": "Chapter 13"
+            },
+            {
+              "length_ms": 1554831,
+              "start_ms": 14236085,
+              "title": "Chapter 14"
+            },
+            {
+              "length_ms": 1360573,
+              "start_ms": 15790916,
+              "title": "Chapter 15"
+            },
+            {
+              "length_ms": 1538113,
+              "start_ms": 17151489,
+              "title": "Chapter 16"
+            },
+            {
+              "length_ms": 815578,
+              "start_ms": 18689602,
+              "title": "Chapter 17"
+            },
+            {
+              "length_ms": 1663385,
+              "start_ms": 19505180,
+              "title": "Chapter 18"
+            },
+            {
+              "length_ms": 813674,
+              "start_ms": 21168565,
+              "title": "Chapter 19"
+            },
+            {
+              "length_ms": 806754,
+              "start_ms": 21982239,
+              "title": "Chapter 20"
+            },
+            {
+              "length_ms": 1031221,
+              "start_ms": 22788993,
+              "title": "Chapter 21"
+            },
+            {
+              "length_ms": 745082,
+              "start_ms": 23820214,
+              "title": "Chapter 22"
+            },
+            {
+              "length_ms": 1507486,
+              "start_ms": 24565296,
+              "title": "Chapter 23"
+            },
+            {
+              "length_ms": 1369095,
+              "start_ms": 26072782,
+              "title": "Chapter 24"
+            },
+            {
+              "length_ms": 787064,
+              "start_ms": 27441877,
+              "title": "Chapter 25"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/71v+geq2HYL.jpg",
+          "id": "nigel-graham-2013",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "nigel-graham"
+          ],
+          "publisher": "Books Be Spoken",
+          "release_date": "2013-03-26",
+          "runtime_min": 470,
+          "sources": [
+            {
+              "imported_at": "2026-08-02",
+              "ref": "B00TN1BOIO",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B00TN1T70G",
+              "type": "libex-import"
+            }
+          ],
+          "work": "king-solomons-mines"
         },
         "patrick-tull-2014": {
           "abridged": false,
@@ -14744,7 +14505,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "raymond-haggart-2023": {
           "abridged": false,
@@ -15924,7 +15685,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "seth-thompson-2020": {
           "abridged": false,
@@ -16096,7 +15857,223 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
+        },
+        "simon-prebble-2011": {
+          "abridged": false,
+          "added_at": "2026-08-02",
+          "asin": [
+            {
+              "asin": "B004IAI5BE",
+              "region": "us"
+            },
+            {
+              "asin": "B004IAK5KI",
+              "region": "uk"
+            },
+            {
+              "asin": "B0711LCJ9N",
+              "region": "ca"
+            },
+            {
+              "asin": "B00FPG1DHS",
+              "region": "au"
+            },
+            {
+              "asin": "B0BQZWMQHM",
+              "region": "br"
+            },
+            {
+              "asin": "B004IAK6AW",
+              "region": "de"
+            },
+            {
+              "asin": "B07YRM2LSW",
+              "region": "es"
+            },
+            {
+              "asin": "B008RQTC4O",
+              "region": "fr"
+            },
+            {
+              "asin": "B01N0T8BQN",
+              "region": "in"
+            },
+            {
+              "asin": "1452670625",
+              "region": "it"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 231503,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 1248908,
+              "start_ms": 231503,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 1297485,
+              "start_ms": 1480411,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 1521650,
+              "start_ms": 2777896,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 1289079,
+              "start_ms": 4299546,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 1958278,
+              "start_ms": 5588625,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 1676666,
+              "start_ms": 7546903,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 2258233,
+              "start_ms": 9223569,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 1205673,
+              "start_ms": 11481802,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 1897302,
+              "start_ms": 12687475,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 1857736,
+              "start_ms": 14584777,
+              "title": "Chapter 11"
+            },
+            {
+              "length_ms": 1983309,
+              "start_ms": 16442513,
+              "title": "Chapter 12"
+            },
+            {
+              "length_ms": 1485891,
+              "start_ms": 18425822,
+              "title": "Chapter 13"
+            },
+            {
+              "length_ms": 1259775,
+              "start_ms": 19911713,
+              "title": "Chapter 14"
+            },
+            {
+              "length_ms": 2437027,
+              "start_ms": 21171488,
+              "title": "Chapter 15"
+            },
+            {
+              "length_ms": 1465086,
+              "start_ms": 23608515,
+              "title": "Chapter 16"
+            },
+            {
+              "length_ms": 1592471,
+              "start_ms": 25073601,
+              "title": "Chapter 17"
+            },
+            {
+              "length_ms": 1636960,
+              "start_ms": 26666072,
+              "title": "Chapter 18"
+            },
+            {
+              "length_ms": 1484220,
+              "start_ms": 28303032,
+              "title": "Chapter 19"
+            },
+            {
+              "length_ms": 1276354,
+              "start_ms": 29787252,
+              "title": "Chapter 20"
+            },
+            {
+              "length_ms": 778983,
+              "start_ms": 31063606,
+              "title": "Chapter 21"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91FWZxt5UML.jpg",
+          "id": "simon-prebble-2011",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "simon-prebble"
+          ],
+          "publisher": "Tantor Audio",
+          "release_date": "2011-01-13",
+          "runtime_min": 530,
+          "sources": [
+            {
+              "imported_at": "2026-08-02",
+              "ref": "B004IAI5BE",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-09",
+              "ref": "B004IAK5KI",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B0711LCJ9N",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B00FPG1DHS",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B0BQZWMQHM",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B004IAK6AW",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B07YRM2LSW",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B008RQTC4O",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "B01N0T8BQN",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-11-18",
+              "ref": "1452670625",
+              "type": "libex-import"
+            }
+          ],
+          "work": "king-solomons-mines"
         },
         "stefan-rudnicki-2009": {
           "abridged": false,
@@ -16289,7 +16266,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "toby-stephens-2009": {
           "abridged": false,
@@ -16491,7 +16468,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         },
         "walter-covell-2010": {
           "abridged": false,
@@ -16693,17 +16670,22 @@
               "type": "libex-import"
             }
           ],
-          "work": "king-solomons-mines-h-rider-haggard"
+          "work": "king-solomons-mines"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-08-01",
+          "ref": "B00W8FRDMS",
+          "type": "libex-import"
+        },
         {
           "imported_at": "2026-08-01",
           "ref": "B07D6SFT9N",
           "type": "libex-import"
         }
       ],
-      "title": "King Solomon’s Mines"
+      "title": "King Solomon's Mines"
     }
   }
 }

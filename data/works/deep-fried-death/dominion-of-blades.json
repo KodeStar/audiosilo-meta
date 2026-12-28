@@ -8936,6 +8936,8 @@
         "jose-zorrilla"
       ],
       "genres": [
+        "classics",
+        "drama-plays",
         "romance"
       ],
       "id": "don-juan-tenorio",
@@ -9018,30 +9020,7 @@
             }
           ],
           "work": "don-juan-tenorio"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-10-29",
-          "ref": "16967",
-          "type": "librivox"
-        }
-      ],
-      "title": "Don Juan Tenorio"
-    },
-    "don-juan-tenorio-spanish-edition": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "jose-zorrilla"
-      ],
-      "genres": [
-        "classics",
-        "drama-plays"
-      ],
-      "id": "don-juan-tenorio-spanish-edition",
-      "language": "es",
-      "license": "CC0-1.0",
-      "recordings": {
+        },
         "lidia-ariza-2017": {
           "abridged": false,
           "added_at": "2026-07-29",
@@ -9400,17 +9379,22 @@
               "type": "libex-import"
             }
           ],
-          "work": "don-juan-tenorio-spanish-edition"
+          "work": "don-juan-tenorio"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-10-29",
+          "ref": "16967",
+          "type": "librivox"
+        },
         {
           "imported_at": "2026-07-29",
           "ref": "B06XP36B74",
           "type": "libex-import"
         }
       ],
-      "title": "Don Juan Tenorio [Spanish Edition]"
+      "title": "Don Juan Tenorio"
     },
     "don-katz-interviews-jane-fonda": {
       "added_at": "2026-07-29",

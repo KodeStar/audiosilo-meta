@@ -2619,7 +2619,14 @@
     "lives-of-the-twelve-caesars": {
       "added_at": "2026-07-29",
       "authors": [
-        "suetonius"
+        "suetonius",
+        "t-forester"
+      ],
+      "credits": [
+        {
+          "person": "alexander-thomson",
+          "role": "translator"
+        }
       ],
       "genres": [
         "biography-memoir",
@@ -2697,37 +2704,7 @@
             }
           ],
           "work": "lives-of-the-twelve-caesars"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-07-29",
-          "ref": "B002V8H1JC",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Lives of the Twelve Caesars"
-    },
-    "lives-of-the-twelve-caesars-t-forester": {
-      "added_at": "2026-10-28",
-      "authors": [
-        "t-forester",
-        "suetonius",
-        "alexander-thomson"
-      ],
-      "credits": [
-        {
-          "person": "alexander-thomson",
-          "role": "translator"
-        }
-      ],
-      "genres": [
-        "biography-memoir"
-      ],
-      "id": "lives-of-the-twelve-caesars-t-forester",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
+        },
         "graham-redman": {
           "added_at": "2026-10-28",
           "archive_id": "lives_of_twelve_caesars_0810_librivox1",
@@ -3168,10 +3145,15 @@
               "type": "librivox"
             }
           ],
-          "work": "lives-of-the-twelve-caesars-t-forester"
+          "work": "lives-of-the-twelve-caesars"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-07-29",
+          "ref": "B002V8H1JC",
+          "type": "libex-import"
+        },
         {
           "imported_at": "2026-10-28",
           "ref": "2376",

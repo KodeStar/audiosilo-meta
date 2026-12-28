@@ -3412,7 +3412,10 @@
         "e-e-smith"
       ],
       "genres": [
+        "action-adventure",
+        "politics",
         "science-fiction",
+        "social-sciences",
         "space-opera"
       ],
       "id": "triplanetary",
@@ -4053,33 +4056,7 @@
             }
           ],
           "work": "triplanetary"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-08-01",
-          "ref": "B01DKV1AN6",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Triplanetary"
-    },
-    "triplanetary-e-e-doc-smith": {
-      "added_at": "2026-08-02",
-      "authors": [
-        "e-e-smith"
-      ],
-      "genres": [
-        "action-adventure",
-        "politics",
-        "science-fiction",
-        "social-sciences",
-        "space-opera"
-      ],
-      "id": "triplanetary-e-e-doc-smith",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
+        },
         "phil-chenevert-2014": {
           "abridged": false,
           "added_at": "2026-08-02",
@@ -4212,7 +4189,7 @@
               "type": "libex-import"
             }
           ],
-          "work": "triplanetary-e-e-doc-smith"
+          "work": "triplanetary"
         },
         "reed-mccolm-2007": {
           "abridged": false,
@@ -4296,10 +4273,15 @@
               "type": "libex-import"
             }
           ],
-          "work": "triplanetary-e-e-doc-smith"
+          "work": "triplanetary"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-08-01",
+          "ref": "B01DKV1AN6",
+          "type": "libex-import"
+        },
         {
           "imported_at": "2026-08-02",
           "ref": "B002V1PK3I",

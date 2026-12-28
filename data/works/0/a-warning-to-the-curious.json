@@ -6,7 +6,10 @@
         "m-r-james"
       ],
       "genres": [
-        "classics"
+        "classics",
+        "horror",
+        "occult",
+        "short-stories"
       ],
       "id": "a-warning-to-the-curious",
       "language": "en",
@@ -135,31 +138,7 @@
             }
           ],
           "work": "a-warning-to-the-curious"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2026-08-02",
-          "ref": "B003V6FFWS",
-          "type": "libex-import"
-        }
-      ],
-      "title": "A Warning to the Curious"
-    },
-    "a-warning-to-the-curious-m-r-james": {
-      "added_at": "2026-07-29",
-      "authors": [
-        "m-r-james"
-      ],
-      "genres": [
-        "horror",
-        "occult",
-        "short-stories"
-      ],
-      "id": "a-warning-to-the-curious-m-r-james",
-      "language": "en",
-      "license": "CC0-1.0",
-      "recordings": {
+        },
         "david-suchet-2013": {
           "abridged": false,
           "added_at": "2026-07-29",
@@ -202,10 +181,15 @@
               "type": "libex-import"
             }
           ],
-          "work": "a-warning-to-the-curious-m-r-james"
+          "work": "a-warning-to-the-curious"
         }
       },
       "sources": [
+        {
+          "imported_at": "2026-08-02",
+          "ref": "B003V6FFWS",
+          "type": "libex-import"
+        },
         {
           "imported_at": "2026-07-29",
           "ref": "B00HAQ0CWS",
