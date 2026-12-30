@@ -2737,6 +2737,10 @@
           "added_at": "2026-07-17T09:27:30+00:00",
           "asin": [
             {
+              "asin": "B008AHW2J2",
+              "region": "uk"
+            },
+            {
               "asin": "B008ALC7JS",
               "region": "us"
             }
@@ -2803,6 +2807,11 @@
               "imported_at": "2026-07-30",
               "ref": "B008ALC7JS",
               "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-10-08",
+              "ref": "B008AHW2J2",
+              "type": "audiosilo-books-import"
             }
           ],
           "work": "the-gunslinger"
@@ -2813,10 +2822,6 @@
           "asin": [
             {
               "asin": "B019NNU7XE",
-              "region": "us"
-            },
-            {
-              "asin": "B008AHW2J2",
               "region": "us"
             }
           ],
@@ -2877,11 +2882,6 @@
               "imported_at": "2026-07-30",
               "ref": "B019NNU7XE",
               "type": "libex-import"
-            },
-            {
-              "imported_at": "2026-10-08",
-              "ref": "B008AHW2J2",
-              "type": "audiosilo-books-import"
             }
           ],
           "work": "the-gunslinger"
