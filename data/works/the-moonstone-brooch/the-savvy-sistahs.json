@@ -81,6 +81,18 @@
             {
               "asin": "1978624484",
               "region": "de"
+            },
+            {
+              "asin": "B07JR39W1B",
+              "region": "ca"
+            },
+            {
+              "asin": "B07YRFFJ2R",
+              "region": "es"
+            },
+            {
+              "asin": "B07JR8G8V3",
+              "region": "in"
             }
           ],
           "chapters": [
@@ -345,6 +357,21 @@
             {
               "imported_at": "2026-12-19",
               "ref": "intake:1978624484",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-30",
+              "ref": "B07JR39W1B",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-30",
+              "ref": "B07YRFFJ2R",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-30",
+              "ref": "B07JR8G8V3",
               "type": "libex-import"
             }
           ],
