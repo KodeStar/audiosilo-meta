@@ -2706,7 +2706,69 @@
               "region": "jp"
             }
           ],
-          "cover_url": "https://m.media-amazon.com/images/I/81Jeyv7NyKL.jpg",
+          "chapters": [
+            {
+              "length_ms": 19225,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 2031397,
+              "start_ms": 19225,
+              "title": "One"
+            },
+            {
+              "length_ms": 1779646,
+              "start_ms": 2050622,
+              "title": "Two"
+            },
+            {
+              "length_ms": 1700606,
+              "start_ms": 3830268,
+              "title": "Three"
+            },
+            {
+              "length_ms": 1664127,
+              "start_ms": 5530874,
+              "title": "Four"
+            },
+            {
+              "length_ms": 1668609,
+              "start_ms": 7195001,
+              "title": "Five"
+            },
+            {
+              "length_ms": 1664638,
+              "start_ms": 8863610,
+              "title": "Six"
+            },
+            {
+              "length_ms": 1653492,
+              "start_ms": 10528248,
+              "title": "Seven"
+            },
+            {
+              "length_ms": 1662246,
+              "start_ms": 12181740,
+              "title": "Eight"
+            },
+            {
+              "length_ms": 1794275,
+              "start_ms": 13843986,
+              "title": "Nine"
+            },
+            {
+              "length_ms": 1116368,
+              "start_ms": 15638261,
+              "title": "Ten"
+            },
+            {
+              "length_ms": 81942,
+              "start_ms": 16754629,
+              "title": "Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/71Xh8lnFObL.jpg",
           "id": "tanya-eby-2026",
           "language": "en",
           "license": "CC0-1.0",
@@ -2715,7 +2777,7 @@
           ],
           "publisher": "Harlequin Special Releases",
           "release_date": "2026-12-29",
-          "runtime_min": 720,
+          "runtime_min": 280,
           "sources": [
             {
               "imported_at": "2026-09-22",
@@ -2745,6 +2807,11 @@
             {
               "imported_at": "2026-11-03",
               "ref": "B0GYZJSM92",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0GYZFR21F",
               "type": "libex-import"
             }
           ],
