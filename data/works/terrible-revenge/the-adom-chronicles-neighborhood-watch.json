@@ -5352,6 +5352,10 @@
             {
               "asin": "B07J5NVS4F",
               "region": "de"
+            },
+            {
+              "asin": "B07J5F22LG",
+              "region": "au"
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/81E9oh0GwoL.jpg",
@@ -5378,6 +5382,11 @@
             {
               "imported_at": "2026-12-18",
               "ref": "B07J5NVS4F",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B07J5F22LG",
               "type": "libex-import"
             }
           ],
@@ -6220,6 +6229,123 @@
       "language": "en",
       "license": "CC0-1.0",
       "recordings": {
+        "ashish-vidyarthi-2026": {
+          "abridged": false,
+          "added_at": "2026-12-31",
+          "asin": [
+            {
+              "asin": "B0HXG3KV2F",
+              "region": "au"
+            },
+            {
+              "asin": "B0HXGD3MYW",
+              "region": "us"
+            },
+            {
+              "asin": "B0HXFZTXZF",
+              "region": "uk"
+            },
+            {
+              "asin": "B0HXG5PWW3",
+              "region": "ca"
+            },
+            {
+              "asin": "B0HXG4812Z",
+              "region": "de"
+            },
+            {
+              "asin": "B0HXGCC6KJ",
+              "region": "fr"
+            },
+            {
+              "asin": "B0HXFZTXZG",
+              "region": "es"
+            },
+            {
+              "asin": "B0HXG9R258",
+              "region": "jp"
+            },
+            {
+              "asin": "B0HXFRS8KR",
+              "region": "in"
+            }
+          ],
+          "chapters": [
+            {
+              "length_ms": 20699,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 2930195,
+              "start_ms": 20699,
+              "title": "The Adventure of The Abbey Grange"
+            },
+            {
+              "length_ms": 43780,
+              "start_ms": 2950894,
+              "title": "Closing Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/813+AhzzZ0L.jpg",
+          "id": "ashish-vidyarthi-2026",
+          "language": "en",
+          "license": "CC0-1.0",
+          "narrators": [
+            "ashish-vidyarthi"
+          ],
+          "publisher": "Audible Studios",
+          "release_date": "2026-12-31",
+          "runtime_min": 49,
+          "sources": [
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0HXG3KV2F",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0HXGD3MYW",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0HXFZTXZF",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0HXG5PWW3",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0HXG4812Z",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0HXGCC6KJ",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0HXFZTXZG",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0HXG9R258",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0HXFRS8KR",
+              "type": "libex-import"
+            }
+          ],
+          "work": "the-adventure-of-the-abbey-grange"
+        },
         "kaz-wilbur-2017": {
           "abridged": false,
           "added_at": "2026-10-09",
