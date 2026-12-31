@@ -9203,6 +9203,12 @@
       "authors": [
         "myke-cole"
       ],
+      "genres": [
+        "action-adventure",
+        "military-science-fiction",
+        "science-fiction",
+        "space-opera"
+      ],
       "id": "sixteenth-watch",
       "language": "en",
       "license": "CC0-1.0",
@@ -9215,6 +9221,104 @@
               "region": "us"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 15997,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 3359324,
+              "start_ms": 15997,
+              "title": "Prologue"
+            },
+            {
+              "length_ms": 2333698,
+              "start_ms": 3375321,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 1153938,
+              "start_ms": 5709019,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 1111887,
+              "start_ms": 6862957,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 1011786,
+              "start_ms": 7974844,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 3861547,
+              "start_ms": 8986630,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 3661971,
+              "start_ms": 12848177,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 3976695,
+              "start_ms": 16510148,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 2562623,
+              "start_ms": 20486843,
+              "title": "Chapter 8"
+            },
+            {
+              "length_ms": 2756881,
+              "start_ms": 23049466,
+              "title": "Chapter 9"
+            },
+            {
+              "length_ms": 1735157,
+              "start_ms": 25806347,
+              "title": "Chapter 10"
+            },
+            {
+              "length_ms": 1949361,
+              "start_ms": 27541504,
+              "title": "Chapter 11"
+            },
+            {
+              "length_ms": 7259787,
+              "start_ms": 29490865,
+              "title": "Chapter 12"
+            },
+            {
+              "length_ms": 1251044,
+              "start_ms": 36750652,
+              "title": "Chapter 13"
+            },
+            {
+              "length_ms": 5877759,
+              "start_ms": 38001696,
+              "title": "Chapter 14"
+            },
+            {
+              "length_ms": 1200193,
+              "start_ms": 43879455,
+              "title": "Chapter 15"
+            },
+            {
+              "length_ms": 334367,
+              "start_ms": 45079648,
+              "title": "Epilogue"
+            },
+            {
+              "length_ms": 29930,
+              "start_ms": 45414015,
+              "title": "End Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81zNeS30nQL.jpg",
           "id": "mia-barron-2020",
           "language": "en",
           "license": "CC0-1.0",
@@ -9229,6 +9333,11 @@
               "imported_at": "2026-12-24",
               "ref": "1980006377",
               "type": "audiosilo-books-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "1980006377",
+              "type": "libex-import"
             }
           ],
           "work": "sixteenth-watch"
@@ -9239,6 +9348,11 @@
           "imported_at": "2026-12-24",
           "ref": "1980006377",
           "type": "audiosilo-books-import"
+        },
+        {
+          "imported_at": "2026-12-31",
+          "ref": "1980006377",
+          "type": "libex-import"
         }
       ],
       "title": "Sixteenth Watch"
