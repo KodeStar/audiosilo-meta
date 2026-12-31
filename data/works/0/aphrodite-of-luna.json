@@ -3660,6 +3660,11 @@
       "authors": [
         "tea-krulos"
       ],
+      "genres": [
+        "arts-entertainment",
+        "politics",
+        "social-sciences"
+      ],
       "id": "apocalypse-any-day-now",
       "language": "en",
       "license": "CC0-1.0",
@@ -3672,6 +3677,89 @@
               "region": "us"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 21005,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 363703,
+              "start_ms": 21005,
+              "title": "Introduction: Two Minutes to Midnight"
+            },
+            {
+              "length_ms": 2286701,
+              "start_ms": 384708,
+              "title": "1: Blood Moon Prophecy"
+            },
+            {
+              "length_ms": 2407723,
+              "start_ms": 2671409,
+              "title": "2: When the SHTF"
+            },
+            {
+              "length_ms": 1755428,
+              "start_ms": 5079132,
+              "title": "3: Rose"
+            },
+            {
+              "length_ms": 3092526,
+              "start_ms": 6834560,
+              "title": "4: My Zombie Con Journal"
+            },
+            {
+              "length_ms": 1771821,
+              "start_ms": 9927086,
+              "title": "5: Apocalypse Apple Pie"
+            },
+            {
+              "length_ms": 1975182,
+              "start_ms": 11698907,
+              "title": "6: Monster Planet"
+            },
+            {
+              "length_ms": 1400674,
+              "start_ms": 13674089,
+              "title": "7: Survival"
+            },
+            {
+              "length_ms": 3374230,
+              "start_ms": 15074763,
+              "title": "8: Doomsday Bunkers of the Rich and Famous"
+            },
+            {
+              "length_ms": 2404472,
+              "start_ms": 18448993,
+              "title": "9: The Sixth Extinction"
+            },
+            {
+              "length_ms": 1617130,
+              "start_ms": 20853465,
+              "title": "10: Bugging out"
+            },
+            {
+              "length_ms": 2111761,
+              "start_ms": 22470595,
+              "title": "11: Wastelanders"
+            },
+            {
+              "length_ms": 1951265,
+              "start_ms": 24582356,
+              "title": "12: One-Way Ticket to Mars"
+            },
+            {
+              "length_ms": 454459,
+              "start_ms": 26533621,
+              "title": "Epilogue: I Twisted My Ankle and Watched Four Documentaries on Nostradamus"
+            },
+            {
+              "length_ms": 37478,
+              "start_ms": 26988080,
+              "title": "End Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/91WhfSDdtFL.jpg",
           "id": "eric-michael-summerer-2019",
           "language": "en",
           "license": "CC0-1.0",
@@ -3686,6 +3774,11 @@
               "imported_at": "2026-12-24",
               "ref": "1977339697",
               "type": "audiosilo-books-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "1977339697",
+              "type": "libex-import"
             }
           ],
           "work": "apocalypse-any-day-now"
@@ -3696,6 +3789,11 @@
           "imported_at": "2026-12-24",
           "ref": "1977339697",
           "type": "audiosilo-books-import"
+        },
+        {
+          "imported_at": "2026-12-31",
+          "ref": "1977339697",
+          "type": "libex-import"
         }
       ],
       "title": "Apocalypse Any Day Now"

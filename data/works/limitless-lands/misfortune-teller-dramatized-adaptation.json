@@ -7099,6 +7099,9 @@
       "authors": [
         "bart-d-ehrman"
       ],
+      "genres": [
+        "religion-spirituality"
+      ],
       "id": "misquoting-jesus",
       "language": "en",
       "license": "CC0-1.0",
@@ -7111,6 +7114,64 @@
               "region": "us"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 79445,
+              "start_ms": 0,
+              "title": "Opening Credits"
+            },
+            {
+              "length_ms": 2471375,
+              "start_ms": 79445,
+              "title": "Introduction"
+            },
+            {
+              "length_ms": 4067384,
+              "start_ms": 2550820,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 3864167,
+              "start_ms": 6618204,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 4478004,
+              "start_ms": 10482371,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 3734610,
+              "start_ms": 14960375,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 3686689,
+              "start_ms": 18694985,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 4092066,
+              "start_ms": 22381674,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 4530149,
+              "start_ms": 26473740,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 1735397,
+              "start_ms": 31003889,
+              "title": "Conclusion"
+            },
+            {
+              "length_ms": 15898,
+              "start_ms": 32739286,
+              "title": "End Credits"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/81qttHt3weL.jpg",
           "id": "richard-m-davidson-2006",
           "language": "en",
           "license": "CC0-1.0",
@@ -7125,6 +7186,11 @@
               "imported_at": "2026-12-24",
               "ref": "B002V1M3WY",
               "type": "audiosilo-books-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B002V1M3WY",
+              "type": "libex-import"
             }
           ],
           "work": "misquoting-jesus"
@@ -7135,6 +7201,11 @@
           "imported_at": "2026-12-24",
           "ref": "B002V1M3WY",
           "type": "audiosilo-books-import"
+        },
+        {
+          "imported_at": "2026-12-31",
+          "ref": "B002V1M3WY",
+          "type": "libex-import"
         }
       ],
       "title": "Misquoting Jesus"
