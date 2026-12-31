@@ -14103,6 +14103,14 @@
             {
               "asin": "B0H1NZ2WRY",
               "region": "br"
+            },
+            {
+              "asin": "B0H1PH7NHT",
+              "region": "es"
+            },
+            {
+              "asin": "B0H1P4ZVB5",
+              "region": "it"
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/81BSpYrLE6L.jpg",
@@ -14116,11 +14124,21 @@
           ],
           "publisher": "Hörbuch Hamburg",
           "release_date": "2026-12-28",
-          "runtime_min": 1020,
+          "runtime_min": 1054,
           "sources": [
             {
               "imported_at": "2026-11-03",
               "ref": "B0H1NZ2WRY",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0H1PH7NHT",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2026-12-31",
+              "ref": "B0H1P4ZVB5",
               "type": "libex-import"
             }
           ],
