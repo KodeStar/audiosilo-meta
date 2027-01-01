@@ -13987,6 +13987,14 @@
             {
               "asin": "B0B4BM9ZZT",
               "region": "us"
+            },
+            {
+              "asin": "B0B4BP5QFV",
+              "region": "ca"
+            },
+            {
+              "asin": "B0B4BPK45T",
+              "region": "uk"
             }
           ],
           "chapters": [
@@ -14140,6 +14148,16 @@
             {
               "imported_at": "2027-01-01",
               "ref": "intake:B0B4BM9ZZT",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2027-01-01",
+              "ref": "B0B4BP5QFV",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2027-01-01",
+              "ref": "B0B4BPK45T",
               "type": "libex-import"
             }
           ],
