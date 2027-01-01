@@ -1895,7 +1895,7 @@
       "language": "de",
       "license": "CC0-1.0",
       "recordings": {
-        "m-klemm-2026": {
+        "matt-klemm-2026": {
           "abridged": false,
           "added_at": "2027-01-01",
           "asin": [
@@ -1994,17 +1994,17 @@
             }
           ],
           "cover_url": "https://m.media-amazon.com/images/I/81o5vIdcYJL.jpg",
-          "id": "m-klemm-2026",
+          "id": "matt-klemm-2026",
           "language": "de",
           "license": "CC0-1.0",
           "narrators": [
-            "m-klemm",
-            "k-primel",
+            "matt-klemm",
+            "katja-primel",
             "l-schnell",
             "t-nath",
             "j-blankenburg",
             "v-sturm",
-            "g-schoss"
+            "gunter-schoss"
           ],
           "publisher": "Kiddinx",
           "release_date": "2026-12-02",
@@ -2264,8 +2264,7 @@
     "benjamin-blumchen-folge-87-das-laternenfest": {
       "added_at": "2027-01-01",
       "authors": [
-        "ulf-thiem",
-        "ulf-tiehm"
+        "ulf-thiem"
       ],
       "genres": [
         "childrens",
@@ -2295,6 +2294,30 @@
             {
               "asin": "B00TMIS7WY",
               "region": "us"
+            },
+            {
+              "asin": "B00TMIPQNM",
+              "region": "au"
+            },
+            {
+              "asin": "B00TMJ77GU",
+              "region": "fr"
+            },
+            {
+              "asin": "B08255K36G",
+              "region": "es"
+            },
+            {
+              "asin": "B07G2CGL82",
+              "region": "jp"
+            },
+            {
+              "asin": "B07BRYK8G9",
+              "region": "in"
+            },
+            {
+              "asin": "B0BVVVSNZX",
+              "region": "br"
             }
           ],
           "chapters": [
@@ -2376,122 +2399,7 @@
               "imported_at": "2027-01-01",
               "ref": "B00TMIS7WY",
               "type": "libex-import"
-            }
-          ],
-          "work": "benjamin-blumchen-folge-87-das-laternenfest"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2027-01-01",
-          "ref": "B004JVJ83G",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Benjamin Blümchen, Folge 87: Das Laternenfest"
-    },
-    "benjamin-blumchen-folge-87-das-laternenfest-ulf-thiem": {
-      "added_at": "2027-01-01",
-      "authors": [
-        "ulf-thiem"
-      ],
-      "genres": [
-        "childrens",
-        "coming-of-age",
-        "nature"
-      ],
-      "id": "benjamin-blumchen-folge-87-das-laternenfest-ulf-thiem",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "jurgen-kluckert-2010": {
-          "abridged": false,
-          "added_at": "2027-01-01",
-          "asin": [
-            {
-              "asin": "B00TMIPQNM",
-              "region": "au"
             },
-            {
-              "asin": "B00TMJ77GU",
-              "region": "fr"
-            },
-            {
-              "asin": "B08255K36G",
-              "region": "es"
-            },
-            {
-              "asin": "B07G2CGL82",
-              "region": "jp"
-            },
-            {
-              "asin": "B07BRYK8G9",
-              "region": "in"
-            },
-            {
-              "asin": "B0BVVVSNZX",
-              "region": "br"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 55798,
-              "start_ms": 0,
-              "title": "Kapitel 1"
-            },
-            {
-              "length_ms": 160705,
-              "start_ms": 55798,
-              "title": "Kapitel 2"
-            },
-            {
-              "length_ms": 408323,
-              "start_ms": 216503,
-              "title": "Kapitel 3"
-            },
-            {
-              "length_ms": 175891,
-              "start_ms": 624826,
-              "title": "Kapitel 4"
-            },
-            {
-              "length_ms": 224769,
-              "start_ms": 800717,
-              "title": "Kapitel 5"
-            },
-            {
-              "length_ms": 260644,
-              "start_ms": 1025486,
-              "title": "Kapitel 6"
-            },
-            {
-              "length_ms": 303090,
-              "start_ms": 1286130,
-              "title": "Kapitel 7"
-            },
-            {
-              "length_ms": 391326,
-              "start_ms": 1589220,
-              "title": "Kapitel 8"
-            },
-            {
-              "length_ms": 303485,
-              "start_ms": 1980546,
-              "title": "Kapitel 9"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81yTCSyThXL.jpg",
-          "id": "jurgen-kluckert-2010",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "jurgen-kluckert",
-            "otto-mellies"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2010-11-10",
-          "runtime_min": 37,
-          "sources": [
             {
               "imported_at": "2027-01-01",
               "ref": "B00TMIPQNM",
@@ -2523,13 +2431,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "benjamin-blumchen-folge-87-das-laternenfest-ulf-thiem"
+          "work": "benjamin-blumchen-folge-87-das-laternenfest"
         }
       },
       "sources": [
         {
           "imported_at": "2027-01-01",
-          "ref": "B00TMIPQNM",
+          "ref": "B004JVJ83G",
           "type": "libex-import"
         }
       ],
@@ -2539,7 +2447,6 @@
       "added_at": "2027-01-01",
       "authors": [
         "ulli-herzog",
-        "klaus-p-weigand",
         "klaus-peter-weigand"
       ],
       "genres": [
@@ -2566,75 +2473,7 @@
             {
               "asin": "B00TNRZKVA",
               "region": "us"
-            }
-          ],
-          "chapters": [
-            {
-              "length_ms": 2513352,
-              "start_ms": 0,
-              "title": "Kapitel 1"
-            }
-          ],
-          "cover_url": "https://m.media-amazon.com/images/I/81A1caM6FVL.jpg",
-          "id": "jurgen-kluckert-2010",
-          "language": "de",
-          "license": "CC0-1.0",
-          "narrators": [
-            "jurgen-kluckert",
-            "gunter-schoss",
-            "katja-primel"
-          ],
-          "publisher": "Kiddinx",
-          "release_date": "2010-11-11",
-          "runtime_min": 41,
-          "sources": [
-            {
-              "imported_at": "2027-01-01",
-              "ref": "B004JVH4XW",
-              "type": "libex-import"
             },
-            {
-              "imported_at": "2027-01-01",
-              "ref": "B071DVW2QX",
-              "type": "libex-import"
-            },
-            {
-              "imported_at": "2027-01-01",
-              "ref": "B00TNRZKVA",
-              "type": "libex-import"
-            }
-          ],
-          "work": "benjamin-blumchen-folge-90-das-zoojubilaum"
-        }
-      },
-      "sources": [
-        {
-          "imported_at": "2027-01-01",
-          "ref": "B004JVH4XW",
-          "type": "libex-import"
-        }
-      ],
-      "title": "Benjamin Blümchen, Folge 90: Das Zoojubiläum"
-    },
-    "benjamin-blumchen-folge-90-das-zoojubilaum-ulli-herzog": {
-      "added_at": "2027-01-01",
-      "authors": [
-        "ulli-herzog",
-        "klaus-p-weigand"
-      ],
-      "genres": [
-        "childrens",
-        "coming-of-age",
-        "nature"
-      ],
-      "id": "benjamin-blumchen-folge-90-das-zoojubilaum-ulli-herzog",
-      "language": "de",
-      "license": "CC0-1.0",
-      "recordings": {
-        "jurgen-kluckert-2010": {
-          "abridged": false,
-          "added_at": "2027-01-01",
-          "asin": [
             {
               "asin": "B00TNS4BZ0",
               "region": "uk"
@@ -2677,12 +2516,28 @@
           "license": "CC0-1.0",
           "narrators": [
             "jurgen-kluckert",
-            "gunter-schoss"
+            "gunter-schoss",
+            "katja-primel"
           ],
           "publisher": "Kiddinx",
           "release_date": "2010-11-11",
           "runtime_min": 41,
           "sources": [
+            {
+              "imported_at": "2027-01-01",
+              "ref": "B004JVH4XW",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2027-01-01",
+              "ref": "B071DVW2QX",
+              "type": "libex-import"
+            },
+            {
+              "imported_at": "2027-01-01",
+              "ref": "B00TNRZKVA",
+              "type": "libex-import"
+            },
             {
               "imported_at": "2027-01-01",
               "ref": "B00TNS4BZ0",
@@ -2719,13 +2574,13 @@
               "type": "libex-import"
             }
           ],
-          "work": "benjamin-blumchen-folge-90-das-zoojubilaum-ulli-herzog"
+          "work": "benjamin-blumchen-folge-90-das-zoojubilaum"
         }
       },
       "sources": [
         {
           "imported_at": "2027-01-01",
-          "ref": "B00TNS4BZ0",
+          "ref": "B004JVH4XW",
           "type": "libex-import"
         }
       ],
