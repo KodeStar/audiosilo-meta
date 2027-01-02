@@ -7028,6 +7028,9 @@
       "authors": [
         "richard-p-feynman"
       ],
+      "genres": [
+        "science"
+      ],
       "id": "six-not-so-easy-pieces",
       "language": "en",
       "license": "CC0-1.0",
@@ -7041,6 +7044,39 @@
               "region": "us"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 3143889,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 3202728,
+              "start_ms": 3143889,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 2988362,
+              "start_ms": 6346617,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 3298766,
+              "start_ms": 9334979,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 3082263,
+              "start_ms": 12633745,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 3768506,
+              "start_ms": 15716008,
+              "title": "Chapter 6"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/71TGPGDZ6lL.jpg",
           "id": "richard-p-feynman-2005",
           "language": "en",
           "license": "CC0-1.0",
@@ -7055,6 +7091,11 @@
               "imported_at": "2026-09-24",
               "ref": "B002V8MQOW",
               "type": "audiosilo-books-import"
+            },
+            {
+              "imported_at": "2027-01-02",
+              "ref": "B002V8MQOW",
+              "type": "libex-import"
             }
           ],
           "work": "six-not-so-easy-pieces"
@@ -7065,6 +7106,11 @@
           "imported_at": "2026-09-24",
           "ref": "B002V8MQOW",
           "type": "audiosilo-books-import"
+        },
+        {
+          "imported_at": "2027-01-02",
+          "ref": "B002V8MQOW",
+          "type": "libex-import"
         }
       ],
       "title": "Six Not-So-Easy Pieces"
