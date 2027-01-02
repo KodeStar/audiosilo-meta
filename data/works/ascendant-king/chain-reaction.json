@@ -16259,6 +16259,9 @@
       "authors": [
         "n-t-wright"
       ],
+      "genres": [
+        "religion-spirituality"
+      ],
       "id": "challenge-of-jesus",
       "language": "en",
       "license": "CC0-1.0",
@@ -16271,6 +16274,49 @@
               "region": "us"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 3241459,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 2685341,
+              "start_ms": 3241459,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 2680883,
+              "start_ms": 5926800,
+              "title": "Chapter 3"
+            },
+            {
+              "length_ms": 2940575,
+              "start_ms": 8607683,
+              "title": "Chapter 4"
+            },
+            {
+              "length_ms": 3984730,
+              "start_ms": 11548258,
+              "title": "Chapter 5"
+            },
+            {
+              "length_ms": 3149787,
+              "start_ms": 15532988,
+              "title": "Chapter 6"
+            },
+            {
+              "length_ms": 3153177,
+              "start_ms": 18682775,
+              "title": "Chapter 7"
+            },
+            {
+              "length_ms": 3146164,
+              "start_ms": 21835952,
+              "title": "Chapter 8"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/61Ntr42ghKL.jpg",
           "id": "simon-vance-2009",
           "language": "en",
           "license": "CC0-1.0",
@@ -16285,6 +16331,11 @@
               "imported_at": "2026-09-24",
               "ref": "B002VA9A8K",
               "type": "audiosilo-books-import"
+            },
+            {
+              "imported_at": "2027-01-02",
+              "ref": "B002VA9A8K",
+              "type": "libex-import"
             }
           ],
           "work": "challenge-of-jesus"
@@ -16295,6 +16346,11 @@
           "imported_at": "2026-09-24",
           "ref": "B002VA9A8K",
           "type": "audiosilo-books-import"
+        },
+        {
+          "imported_at": "2027-01-02",
+          "ref": "B002VA9A8K",
+          "type": "libex-import"
         }
       ],
       "title": "Challenge of Jesus"

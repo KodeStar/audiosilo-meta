@@ -1590,6 +1590,9 @@
       "authors": [
         "ann-summers"
       ],
+      "genres": [
+        "erotica"
+      ],
       "id": "girls-on-film-ann-summers",
       "language": "en",
       "license": "CC0-1.0",
@@ -1602,6 +1605,14 @@
               "region": "us"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 1561820,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/41VWfGNz0eL.jpg",
           "id": "ann-summers-2008",
           "language": "en",
           "license": "CC0-1.0",
@@ -1616,6 +1627,11 @@
               "imported_at": "2026-10-14",
               "ref": "B0032N4N3W",
               "type": "audiosilo-books-import"
+            },
+            {
+              "imported_at": "2027-01-02",
+              "ref": "B0032N4N3W",
+              "type": "libex-import"
             }
           ],
           "work": "girls-on-film-ann-summers"
@@ -1626,6 +1642,11 @@
           "imported_at": "2026-10-14",
           "ref": "B0032N4N3W",
           "type": "audiosilo-books-import"
+        },
+        {
+          "imported_at": "2027-01-02",
+          "ref": "B0032N4N3W",
+          "type": "libex-import"
         }
       ],
       "title": "Girls on Film"

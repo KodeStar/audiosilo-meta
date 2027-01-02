@@ -8748,6 +8748,11 @@
       "authors": [
         "john-stott"
       ],
+      "genres": [
+        "parenting-relationships",
+        "religion-spirituality",
+        "self-help"
+      ],
       "id": "why-i-am-a-christian",
       "language": "en",
       "license": "CC0-1.0",
@@ -8760,6 +8765,24 @@
               "region": "us"
             }
           ],
+          "chapters": [
+            {
+              "length_ms": 3887206,
+              "start_ms": 0,
+              "title": "Chapter 1"
+            },
+            {
+              "length_ms": 3959374,
+              "start_ms": 3887206,
+              "title": "Chapter 2"
+            },
+            {
+              "length_ms": 3646554,
+              "start_ms": 7846580,
+              "title": "Chapter 3"
+            }
+          ],
+          "cover_url": "https://m.media-amazon.com/images/I/41IDSfZ3IjL.jpg",
           "id": "simon-vance-2009",
           "language": "en",
           "license": "CC0-1.0",
@@ -8774,6 +8797,11 @@
               "imported_at": "2026-09-24",
               "ref": "B002VA9QJ8",
               "type": "audiosilo-books-import"
+            },
+            {
+              "imported_at": "2027-01-02",
+              "ref": "B002VA9QJ8",
+              "type": "libex-import"
             }
           ],
           "work": "why-i-am-a-christian"
@@ -8784,6 +8812,11 @@
           "imported_at": "2026-09-24",
           "ref": "B002VA9QJ8",
           "type": "audiosilo-books-import"
+        },
+        {
+          "imported_at": "2027-01-02",
+          "ref": "B002VA9QJ8",
+          "type": "libex-import"
         }
       ],
       "title": "Why I Am a Christian"
